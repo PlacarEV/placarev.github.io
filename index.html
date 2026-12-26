@@ -18,7 +18,7 @@
 <script>{let t;try{t=localStorage.getItem("calcTema")}catch(e){}document.documentElement.dataset.theme=t==="dark"||t==="blue"?t:"light"}</script>
 <style>
 @font-face{font-family:Titulo;src:url(titulo.woff2) format("woff2");font-display:swap}
-:root{color-scheme:dark;--bg:#0e1211;--card:#161b1a;--bd:#27302d;--ink:#edf2f0;--mut:#9fada7;--gt:#35d79b;--n:#ff7583;--trk:#242c2a;--bt:#17614a;--bh:#1c7358;--ic:#12352a;--ici:#5fe0b0;--sb:none;--est:#054a45 url(estadio.svg?5);--tp:#052c26;--ti:#fff;--tm:#c9ded6;--ta:#2ee6a0;--tb:#ffffff14;--tl:#ffffff1f;--fo:#052c26;--fi:#c9ded6;--vp:linear-gradient(110deg,#0d5b43,#0a3a3c)}
+:root{color-scheme:dark;--bg:#0e1211;--card:#161b1a;--bd:#27302d;--ink:#edf2f0;--mut:#9fada7;--gt:#35d79b;--n:#ff7583;--trk:#242c2a;--bt:#17614a;--bh:#1c7358;--ic:#12352a;--ici:#5fe0b0;--sb:none;--est:#054a45 url(estadio.svg?5);--tp:#161b1a;--ti:#fff;--tm:#b7c3be;--ta:#2ee6a0;--tb:#ffffff14;--tl:#27302d;--fo:#161b1a;--fi:#9fada7;--vp:linear-gradient(110deg,#0d5b43,#0a3a3c)}
 :root[data-theme=blue]{color-scheme:dark;--bg:#111627;--card:#1a2033;--bd:#2c3549;--ink:#eef1f7;--mut:#a3adc0;--gt:#35d79b;--n:#ff7583;--trk:#2a3348;--bt:#17614a;--bh:#1c7358;--ic:#16383a;--ici:#5fe0b0;--sb:none;--est:#131a33 url(estadio-escuro.svg?5);--tp:#1a2033;--ti:#fff;--tm:#b9c2d3;--ta:#2ee6a0;--tb:#ffffff14;--tl:#2c3549;--fo:#1a2033;--fi:#a3adc0;--vp:#28334f}
 :root[data-theme=light]{color-scheme:light;--bg:#f0f5f2;--card:#fff;--bd:#dbe4df;--ink:#13201a;--mut:#55645c;--gt:#0b7049;--n:#c5303f;--trk:#e6edea;--bt:#0f7d53;--bh:#0c6b47;--ic:#e0f3ea;--ici:#0b7049;--sb:0 1px 2px #0b3d2a0d,0 12px 28px -18px #0b3d2a40;--est:#054a45 url(estadio.svg?5);--tp:#fff;--ti:#0a3528;--tm:#4d6158;--ta:#0f7d53;--tb:#eef4f1;--tl:#dbe4df;--fo:#052c26;--fi:#c9ded6;--vp:linear-gradient(110deg,#0d5b43,#0a3a3c)}
 *{box-sizing:border-box;min-width:0}
@@ -176,7 +176,7 @@ fetch("/ciclos/",{headers:{Range:"bytes=0-4095"},cache:"no-store"}).then(r=>r.te
 const vestir=q=>q.contentDocument.documentElement.dataset.theme=R.dataset.theme;
 const TM={light:"Claro",blue:"Azul",dark:"Escuro"},TB=document.getElementById("tema"),TO=TB.nextElementSibling,
 abre=v=>{TO.hidden=!v;TB.setAttribute("aria-expanded",v)},
-pinta=()=>{const t=document.documentElement.dataset.theme,s=TB.querySelector("span");if(s)s.textContent=TM[t];TB.setAttribute("aria-label","Cor do site: "+TM[t]);TO.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));um("[name=theme-color]").content={light:"#ffffff",blue:"#1a2033",dark:"#052c26"}[t]};pinta();
+pinta=()=>{const t=document.documentElement.dataset.theme,s=TB.querySelector("span");if(s)s.textContent=TM[t];TB.setAttribute("aria-label","Cor do site: "+TM[t]);TO.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));um("[name=theme-color]").content={light:"#ffffff",blue:"#1a2033",dark:"#161b1a"}[t]};pinta();
 TB.addEventListener("click",()=>abre(TO.hidden));
 TO.addEventListener("click",e=>{const t=e.target.dataset.t;if(!t)return;document.documentElement.dataset.theme=t;try{localStorage.setItem("calcTema",t)}catch(e){}pinta();abre(false);TB.focus({preventScroll:true});todos(".emb.ok").forEach(vestir)});
 document.addEventListener("click",e=>{if(!e.target.closest(".temas"))abre(false)});addEventListener("keydown",e=>{if(e.key==="Escape")abre(false)});addEventListener("blur",()=>abre(false));
