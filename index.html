@@ -29,7 +29,7 @@ a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--gt);outline-offset:3px}
 p,h1,h2,ol,dl,dd{margin:0}b{font-weight:600}
 .w{max-width:1320px;margin:0 auto;padding:0 16px}
-.btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;background:var(--bt);color:#fff;font-weight:600;margin-top:auto;transition:background .15s}.btn:hover{background:var(--bh)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:14.5px;border-radius:10px;background:var(--bt);color:#fff;font-weight:600;margin-top:auto;transition:background .15s}.btn:hover{background:var(--bh)}
 /* menu */
 .topo{position:sticky;top:0;z-index:5;background:var(--tp);color:var(--ti);box-shadow:0 1px 0 var(--tl)}
 .topo .w{display:flex;align-items:center;gap:28px;height:62px}
@@ -47,33 +47,32 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;str
 .opc button:hover,.opc [aria-pressed=true]{background:color-mix(in srgb,var(--gt) 14%,transparent)}.opc [aria-pressed=true]{font-weight:600}
 .opc button:before{content:"";width:20px;height:20px;border-radius:50%;border:2px solid #35d79b;background:#fff}.opc [data-t=blue]:before{background:#2b4482}.opc [data-t=dark]:before{background:#0e1211}
 /* estadio */
-.capa{height:264px;padding:13px 16px 0;text-align:center;color:#fff;background:var(--est) 0 0/100% 264px}
+.capa{height:264px;padding:21px 16px 0;text-align:center;color:#fff;background:var(--est) 0 0/100% 264px}
 .capa img{margin:0 auto 7px;box-shadow:0 4px 16px #0006}
-.capa h1{font:400 clamp(25px,9.6vw,41px)/1 Titulo,system-ui,sans-serif;letter-spacing:-.025em}
-.capa .l{font-size:clamp(20px,7vw,41px);line-height:1.15}
-.capa p{margin-top:9px;font-size:16.5px;line-height:1.3;color:#dcf3ea}
+.capa h1{font:400 clamp(19px,5.3vw,29px)/1.15 Titulo,system-ui,sans-serif;letter-spacing:-.025em}
+.capa p{margin-top:6px;font-size:14.5px;line-height:1.3;color:#dcf3ea}
 .capa~div>.sobe,.capa~div>.emb{position:relative;z-index:1;margin-top:-50px}
 /* paineis */
 .q{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:22px 24px 24px;box-shadow:var(--sb)}
-.q h2{font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.q h2{font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
 .painel{padding:28px 30px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px 52px}
-.total{font-size:clamp(32px,8.4vw,44px);font-weight:700;letter-spacing:-.035em;line-height:1.15;color:var(--gt);white-space:nowrap;font-variant-numeric:tabular-nums}
+.total{font-size:clamp(22px,2.5vw,30px);font-weight:700;letter-spacing:-.035em;line-height:1.15;color:var(--gt);white-space:nowrap;font-variant-numeric:tabular-nums}
 .nums{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:18px 0 24px}
-.nums div{border-top:1px solid var(--bd);padding:11px 0 13px}.nums dt{font-size:14px;color:var(--mut)}.nums dd{font-size:19px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nums div{border-top:1px solid var(--bd);padding:9px 0 10px}.nums dt{font-size:12.5px;color:var(--mut)}.nums dd{font-size:15px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .graf{display:flex;flex-direction:column}
 #pc{flex:1;display:flex;flex-direction:column;justify-content:space-between;margin-top:8px}
-.nota{font-size:14px;color:var(--mut);margin-top:16px}
+.nota{font-size:12.5px;color:var(--mut);margin-top:16px}
 .quadros{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.op{grid-column:1/-1}.quadros h2{margin-bottom:14px}
 #cv{width:100%;flex:1;min-height:250px;display:block;overflow:visible}
 #cv line{stroke:var(--bd)}#cv text{fill:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}#cv polyline{fill:none;stroke:var(--gt);stroke-width:2.25;stroke-linejoin:round;stroke-linecap:round}#cv circle{fill:var(--gt);stroke:var(--card);stroke-width:2.5}
 #ga stop{stop-color:var(--gt);stop-opacity:.24}#ga stop+stop{stop-opacity:0}
-.mr{display:grid;grid-template-columns:112px minmax(0,1fr) 172px;gap:16px;align-items:center;font-size:17px;line-height:1.35;padding:7px 0}
-.mr small,.di small{font-size:14.5px;color:var(--mut);white-space:nowrap}.mr small{display:block}
+.mr{display:grid;grid-template-columns:112px minmax(0,1fr) 172px;gap:16px;align-items:center;font-size:14px;line-height:1.35;padding:7px 0}
+.mr small,.di small{font-size:12.5px;color:var(--mut);white-space:nowrap}.mr small{display:block}
 .mr>:last-child{text-align:right;font-variant-numeric:tabular-nums}.mr b{color:var(--gt);white-space:nowrap}.mr b.neg{color:var(--n)}
 .trk{height:10px;border-radius:5px;background:var(--trk);overflow:hidden}.trk i{display:block;height:100%;border-radius:5px;background:var(--gt)}.trk .neg{background:var(--n)}
 .dw{display:grid;grid-template-columns:232px minmax(0,1fr);gap:20px 60px;align-items:center}.dw svg{width:100%;max-width:232px;display:block;margin:0 auto}
 .dw text{fill:var(--ink)}.dw text+text{fill:var(--mut)}
-.dl{columns:2;column-gap:52px}.di{display:flex;align-items:center;gap:11px;padding:7px 0;break-inside:avoid;font-variant-numeric:tabular-nums}.di i{width:10px;height:10px;border-radius:50%;flex:none}.di span{flex:1}.di small{width:32px;text-align:right}
+.dl{columns:2;column-gap:52px}.di{font-size:14px;display:flex;align-items:center;gap:11px;padding:7px 0;break-inside:avoid;font-variant-numeric:tabular-nums}.di i{width:10px;height:10px;border-radius:50%;flex:none}.di span{flex:1}.di small{width:32px;text-align:right}
 /* como funciona */
 .como{padding-top:68px;padding-bottom:76px}
 .como h2{font-size:clamp(25px,3.4vw,34px);line-height:1.15;letter-spacing:-.025em;font-weight:700;text-wrap:balance}.como p{color:var(--mut);margin-top:10px}
@@ -97,10 +96,10 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;str
 .grupos .vip i{background:#ffffff1c;color:#a5efd0}.grupos .vip b{font-size:21px}.grupos .vip small{color:#cdebdf}
 .vip em{font-style:normal;font-weight:500;border:1px solid #ffffff59;border-radius:99px;padding:5px 14px;font-size:14.5px;white-space:nowrap}
 footer{background:var(--fo);color:var(--fi);padding:9px 16px;font-size:14px;text-align:center}
-@media(max-width:820px){.painel,.quadros,.como ol{grid-template-columns:1fr}.painel{padding:22px 20px}.q:not(.painel){padding:20px 18px}#cv{min-height:210px}.mr{grid-template-columns:96px minmax(0,1fr) 142px;gap:10px;font-size:16px}.dw{grid-template-columns:1fr}.dl{columns:1}.como{padding-top:48px;padding-bottom:56px}}
+@media(max-width:820px){.painel,.quadros,.como ol{grid-template-columns:1fr}.painel{padding:22px 20px}.q:not(.painel){padding:20px 18px}#cv{min-height:210px}.mr{grid-template-columns:96px minmax(0,1fr) 142px;gap:10px}.dw{grid-template-columns:1fr}.dl{columns:1}.como{padding-top:48px;padding-bottom:56px}}
 @media(max-width:760px){.topo .w{flex-wrap:wrap;height:auto;gap:0 12px;padding-top:9px}.menu{order:3;width:100%;justify-content:space-between;font-size:clamp(13.5px,3.9vw,15.5px);gap:8px}.menu a{padding:9px 0 12px}}
 @media(max-width:700px){.grupos{grid-template-columns:1fr}.grupos .em{justify-content:flex-start}.cont .q{padding:16px 16px 4px}.vip{padding:16px 14px;gap:12px;margin-bottom:14px}.grupos .vip b{font-size:16.5px}.grupos .vip small{font-size:13.5px;white-space:nowrap}.grupos .vip i{width:42px;height:42px}.vip em{font-size:12.5px;padding:3px 9px}}
-@media(max-width:520px){.mr{grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;padding:10px 0}.mr .trk{order:3;grid-column:1/-1;height:8px}.capa p{font-size:15.5px}.pula div{gap:6px;padding:8px 14px}.pula button{font-size:14px;padding:0 10px;flex:1}}
+@media(max-width:520px){.mr{grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;padding:8px 0}.mr .trk{order:3;grid-column:1/-1;height:8px}.capa p{font-size:13.5px}.pula div{gap:6px;padding:8px 14px}.pula button{font-size:14px;padding:0 10px;flex:1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -184,7 +183,7 @@ document.addEventListener("click",e=>{if(!e.target.closest(".temas"))abre(false)
 // Telas: cada item do menu mostra só a sua. Ciclos e Calculadora são as próprias páginas /ciclos e /calculadora, em modo encaixado (classe "emb").
 const TELA={inicio:["PlacarEV+ | Análises e Dados sobre Futebol",$("ct").innerHTML,$("cs").textContent],ciclos:["Ciclos | PlacarEV+","Ciclos de Alavancagem","Resultados e entradas de cada ciclo."],calculadora:["Calculadora EV+ | PlacarEV+","Calculadora<b>EV+</b>",""],contato:["Grupos e Contato | PlacarEV+","Grupos e Contato","Acompanhe o PlacarEV+."]},calcu=um('.emb[data-src="/calculadora/"]');
 // Mudou o visual de /ciclos ou /calculadora? Aumente este número, para ninguém ver a versão antiga guardada no aparelho.
-const VER=4;
+const VER=5;
 function abrir(q){if(q.src)return;q.addEventListener("load",()=>{const d=q.contentDocument;d.documentElement.classList.add("emb");vestir(q);
 const h=()=>{const v=Math.ceil(d.body.getBoundingClientRect().height);if(v>50)q.style.height=v+"px"};new q.contentWindow.ResizeObserver(h).observe(d.body);h();q.classList.add("ok");q===calcu?crescer():pular(q)});q.src=q.dataset.src+"?v="+VER}
 // Botões para ir direto a cada ciclo, sempre visíveis abaixo do menu.
@@ -197,7 +196,7 @@ window.irCiclo=i=>{fixo=i;scrollTo(0,scrollY+y(A[i])-alt()-12);marca()};B.forEac
 // No computador, a calculadora cresce até o rodapé.
 function crescer(){if(!calcu.offsetParent||!calcu.classList.contains("ok"))return;const h=innerHeight-calcu.getBoundingClientRect().top-scrollY-um("footer").offsetHeight-12;calcu.contentDocument.documentElement.style.setProperty("--alt",Math.min(900,Math.max(0,Math.floor(h)))+"px")}
 addEventListener("resize",crescer);
-function ir(){let t=location.hash.slice(1);if(!TELA[t])t="inicio";const [a,b,c]=TELA[t];document.title=a;$("ct").innerHTML=b;$("ct").className=b.length>15&&!b.includes("<")?"l":"";$("cs").textContent=c;
+function ir(){let t=location.hash.slice(1);if(!TELA[t])t="inicio";const [a,b,c]=TELA[t];document.title=a;$("ct").innerHTML=b;$("cs").textContent=c;
 todos("[data-tela]").forEach(x=>{x.hidden=x.dataset.tela!==t;if(!x.hidden)todos(".emb",x).forEach(abrir)});
 todos(".menu a").forEach(a=>a.hash==="#"+t?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));scrollTo(0,0);crescer()}
 addEventListener("hashchange",ir);ir();
