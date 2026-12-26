@@ -3,99 +3,174 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PlacarEV+ · Links</title>
-<meta name="description" content="Análises e Dados sobre Futebol. Resultados dos ciclos, grupos, calculadora e YouTube do PlacarEV+.">
+<title>PlacarEV+ | Análises e Dados sobre Futebol</title>
+<meta name="description" content="Resultados reais dos ciclos de alavancagem, calculadora de trade, grupos e vídeos do PlacarEV+.">
 <meta property="og:title" content="PlacarEV+">
 <meta property="og:description" content="Análises e Dados sobre Futebol.">
+<meta property="og:type" content="website">
 <meta property="og:image" content="https://placarev.com.br/logo.png">
 <meta property="og:url" content="https://placarev.com.br/">
+<link rel="canonical" href="https://placarev.com.br/">
 <link rel="icon" href="logo.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>
-:root{color-scheme:dark;--bg:#0e1013;--card:#16191d;--bd:#2a3037;--ink:#eceff1;--mut:#9aa3ac;--g:#2ee6a0}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-main{max-width:520px;margin:0 auto;padding:0 16px 36px}
-a{color:inherit;text-decoration:none}
-a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-</style>
 <script>try{if(localStorage.getItem("calcTema")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<style>
+:root{color-scheme:dark;--bg:#0e1013;--card:#16191d;--bd:#2a3037;--ink:#eceff1;--mut:#a3acb4;--g:#2ee6a0;--gt:#2ee6a0;--faixa:#12161a;--bar:#1f5f49}
+:root[data-theme=light]{color-scheme:light;--bg:#eef4f1;--card:#fff;--bd:#d3dfd9;--ink:#14201a;--mut:#53615a;--gt:#0b6e49;--faixa:#e2ece7;--bar:#9fdcc1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--gt);outline-offset:3px}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+h2{font-size:clamp(28px,4.4vw,40px);line-height:1.12;letter-spacing:-.02em;font-weight:800;margin:0 0 14px;text-wrap:balance}
+p{margin:0 0 16px;text-wrap:pretty}
+.lead{color:var(--mut);max-width:56ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:12px;background:#2ee6a0;color:#06241a;font-weight:700}
+.btn:hover{background:#5af0b7}
+/* topo */
+.topo{position:sticky;top:0;z-index:5;background:#05302a;color:#fff}
+.topo .w{display:flex;align-items:center;gap:26px;height:62px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;margin-right:auto}
+.marca img{width:38px;height:38px;border-radius:50%;display:block}.marca b{color:#2ee6a0;font-weight:800}
+.menu{display:flex;gap:26px;font-size:16px;font-weight:600}.menu a{padding:8px 0;color:#d8efe6}.menu a:hover{color:#2ee6a0}
+.topo :focus-visible,.capa :focus-visible{outline-color:#fff}
+#tema{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid #ffffff4d;background:none;color:#fff;cursor:pointer;padding:0}
+#tema svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tema .lua{display:none}[data-theme=light] #tema .lua{display:inline}[data-theme=light] #tema .sol{display:none}
+@media(max-width:760px){html{scroll-padding-top:112px}.topo .w{flex-wrap:wrap;height:auto;gap:0 12px;padding-top:9px}.menu{order:3;width:100%;justify-content:space-between;font-size:clamp(13px,3.8vw,15.5px);gap:8px}.menu a{padding:9px 0 11px}}
+/* capa */
+.capa{position:relative;overflow:hidden;text-align:center;color:#fff;background:linear-gradient(125deg,#066245,#054a45 55%,#04303f);padding:34px 20px 100px}
+.capa svg.v{position:absolute;left:0;bottom:0;width:100%;height:364px}
+.capa>*:not(.v){position:relative}
+.capa .bola{position:absolute!important;left:calc(50% - 151px);bottom:55px}
+.capa .logo{width:126px;height:126px;border-radius:50%;display:block;margin:0 auto 12px}
+.capa h1{margin:0;font-size:clamp(46px,14.5vw,60px);font-weight:900;line-height:1;letter-spacing:-1px;text-shadow:0 3px 10px #0119}.capa h1 b{color:#2ee6a0}
+.capa p{margin:8px auto 0;color:#e4f7ef;font-size:18px;text-shadow:0 1px 4px #012}
+/* resultados */
+.painel{position:relative;z-index:1;margin-top:-38px;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:30px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px 44px}
+.painel h2{font-size:21px;letter-spacing:0;margin:0 0 4px;line-height:1.25}
+.total{font-size:clamp(38px,10vw,54px);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--gt);white-space:nowrap}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin:20px 0 26px}
+.nums div{border-top:1px solid var(--bd);padding-top:10px}.nums dt{font-size:14.5px;color:var(--mut)}.nums dd{margin:0;font-size:22px;font-weight:700;white-space:nowrap}
+.painel .btn{width:100%}
+.graf{display:flex;flex-direction:column}
+.graf svg{width:100%;flex:1;min-height:250px;display:block;overflow:visible}
+.graf p{margin:0;color:var(--mut);font-size:15px}
+.eixo{stroke:var(--bd)}.graf text{fill:var(--mut);font-size:13px}.linha{fill:none;stroke:var(--gt);stroke-width:2.5;stroke-linejoin:round}.area{fill:var(--gt);opacity:.12}.ponto{fill:var(--gt)}
+.graf .nota{font-size:14.5px;color:var(--mut);margin:14px 0 0}
+@media(max-width:420px){.nums dd{font-size:19px}}
+@media(max-width:820px){.painel{grid-template-columns:1fr;padding:24px 20px}.graf svg{min-height:210px}}
+/* ciclo */
+section{padding:84px 0}
+.duas{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 64px;align-items:center}
+@media(max-width:820px){section{padding:60px 0}.duas{grid-template-columns:1fr;gap:30px}}
+.passos{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+.passos li{padding-left:18px;border-left:3px solid var(--gt)}.passos b{display:block}.passos span{color:var(--mut);font-size:16px}
+.rod{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.rod caption{text-align:left;font-weight:700;font-size:19px;padding-bottom:10px}
+.rod th{font-size:14.5px;font-weight:600;color:var(--mut);text-align:left;padding:8px 0;border-bottom:1px solid var(--bd)}
+.rod td{padding:6px 0;height:44px}
+.rod td:first-child{width:72px;font-weight:700}.rod :is(td,th):last-child{text-align:right;width:128px;white-space:nowrap}
+.rod td:last-child{font-weight:700;color:var(--gt)}
+.rod .b{position:relative;z-index:0;display:flex;align-items:center;height:30px;padding:0 10px;font-size:15px;font-weight:600;white-space:nowrap}
+.rod .b::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:var(--w);border-radius:0 6px 6px 0;background:var(--bar)}
+.rod tfoot td{border-top:1px solid var(--bd);font-weight:700}
+/* calculadora */
+.faixa{background:var(--faixa)}
+.calc{justify-self:center;width:100%;max-width:400px;border:1px solid var(--bd);border-radius:22px;overflow:hidden;display:block;background:var(--bg)}
+.calc img{width:100%;height:auto;display:block}.calc .cl{display:none}[data-theme=light] .calc .cl{display:block}[data-theme=light] .calc .ce{display:none}
+/* grupos */
+.grupos{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin-top:26px}
+.grupos a{display:flex;align-items:center;gap:16px;padding:20px 0;border-top:1px solid var(--bd)}
+.grupos i{flex:none;width:50px;height:50px;border-radius:13px;display:grid;place-items:center;background:#0f3a2b;color:#2ee6a0}[data-theme=light] .grupos i{background:#d3f0e2;color:#0b6e49}
+.grupos svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.grupos b{display:block;font-size:19px;line-height:1.3}.grupos small{font-size:15.5px;color:var(--mut)}
+.grupos a:hover b{color:var(--gt)}
+.vip{grid-column:1/-1;display:flex;align-items:center;gap:20px;background:#2ee6a0;color:#06241a;border-radius:18px;padding:24px;margin-bottom:22px}
+.grupos .vip i{background:#06241a;color:#2ee6a0}.vip div{flex:1}.grupos .vip b{font-size:22px}.grupos .vip small{color:#0a3d2b;font-size:16px}
+.vip em{font-style:normal;font-weight:700;border:1.5px solid #06241a;border-radius:99px;padding:5px 14px;font-size:15px;white-space:nowrap}
+@media(max-width:700px){.grupos{grid-template-columns:1fr}.vip{padding:18px 14px;gap:12px}.grupos .vip b{font-size:16.5px;white-space:nowrap}.grupos .vip small{font-size:14.5px;display:block;line-height:1.35}.vip em{font-size:12.5px;padding:4px 8px}}
+/* rodape */
+footer{background:#05302a;color:#d8efe6;padding:46px 0 40px}
+footer .w{display:grid;grid-template-columns:1fr auto;gap:20px 40px;align-items:end}
+footer h2{font-size:24px;color:#fff;margin:0 0 4px}
+.mail{font-size:clamp(20px,5.6vw,28px);font-weight:700;color:#2ee6a0;letter-spacing:-.01em}.mail:hover{text-decoration:underline;text-underline-offset:5px}
+footer p{font-size:15px;margin:0;max-width:44ch}footer :focus-visible{outline-color:#fff}
+@media(max-width:700px){footer .w{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-<style>
-header{background:linear-gradient(125deg,#066245,#054a45 55%,#04303f);text-align:center;padding:34px 20px 100px;position:relative;overflow:hidden}
-header svg.v{position:absolute;left:0;bottom:0;width:100%;height:364px}.bola{position:absolute!important;left:calc(50% - 151px);bottom:55px}
-header>*:not(.v){position:relative}h1 b{color:var(--g)}
-.logo{width:126px;height:126px;border-radius:50%;display:block;margin:0 auto 12px}
-h1{margin:0;font-size:clamp(46px,14.5vw,60px);font-weight:900;line-height:1;letter-spacing:-1px;text-shadow:0 3px 10px #0119}
-header p{margin:8px auto 0;color:#e4f7ef;font-size:17px;text-shadow:0 1px 4px #012}
-</style>
-<header>
+<header class="topo"><div class="w">
+<a class="marca" href="#inicio"><img src="logo.png" alt="" width="38" height="38"><span>Placar<b>EV+</b></span></a>
+<nav class="menu" aria-label="Menu"><a href="#resultados">Resultados</a><a href="#ciclos">Ciclos</a><a href="#calculadora">Calculadora</a><a href="#grupos">Grupos</a><a href="#contato">Contato</a></nav>
+<button type="button" id="tema" aria-label="Mudar para a versão clara"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sol"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.700 1.700M5.300 18.700 7 17M17 7l1.700-1.700"/></g><path class="lua" d="M20 14.5A8.3 8.3 0 0 1 9.5 4 8.3 8.3 0 1 0 20 14.5z"/></svg></button>
+</div></header>
+<main>
+<div class="capa" id="inicio">
 <svg class="v" aria-hidden="true"><defs><pattern id="cr" width="114" height="34.400" patternUnits="userSpaceOnUse" y="134"><path d="M-2.1 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M-3.0 10.2q3-7 6 0z" fill="#2ee6a0" opacity="0.58"/><path d="M5.0 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M4.1 10.2q3-7 6 0z" fill="#0a7d5a" opacity="0.64"/><path d="M12.2 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M11.2 10.2q3-7 6 0z" fill="#2ee6a0" opacity="0.45"/><path d="M19.3 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M18.4 10.2q3-7 6 0z" fill="#2ee6a0" opacity="0.64"/><path d="M26.4 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M25.5 10.2q3-7 6 0z" fill="#fff" opacity="0.88"/><path d="M33.5 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M32.6 10.2q3-7 6 0z" fill="#2ee6a0" opacity="0.53"/><path d="M40.6 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M39.8 10.2q3-7 6 0z" fill="#ff5577" opacity="0.62"/><path d="M47.8 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M46.9 10.2q3-7 6 0z" fill="#2ee6a0" opacity="0.90"/><path d="M54.9 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M54.0 10.2q3-7 6 0z" fill="#fff" opacity="0.53"/><path d="M62.0 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M61.1 10.2q3-7 6 0z" fill="#2ee6a0" opacity="0.90"/><path d="M69.2 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M68.2 10.2q3-7 6 0z" fill="#fff" opacity="0.88"/><path d="M76.3 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M75.4 10.2q3-7 6 0z" fill="#2ee6a0" opacity="0.50"/><path d="M83.4 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M82.5 10.2q3-7 6 0z" fill="#fff" opacity="0.78"/><path d="M90.5 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M89.6 10.2q3-7 6 0z" fill="#0a7d5a" opacity="0.98"/><path d="M97.7 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M96.8 10.2q3-7 6 0z" fill="#fff" opacity="0.45"/><path d="M104.8 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M103.9 10.2q3-7 6 0z" fill="#ff5577" opacity="0.60"/><path d="M1.5 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M0.6 18.8q3-7 6 0z" fill="#8fe9c8" opacity="0.70"/><path d="M8.6 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M7.7 18.8q3-7 6 0z" fill="#2ee6a0" opacity="0.55"/><path d="M15.7 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M14.8 18.8q3-7 6 0z" fill="#fff" opacity="0.45"/><path d="M22.8 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M21.9 18.8q3-7 6 0z" fill="#ff5577" opacity="0.90"/><path d="M30.0 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M29.1 18.8q3-7 6 0z" fill="#2ee6a0" opacity="0.95"/><path d="M37.1 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M36.2 18.8q3-7 6 0z" fill="#ff5577" opacity="0.82"/><path d="M44.2 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M43.3 18.8q3-7 6 0z" fill="#fff" opacity="0.91"/><path d="M51.3 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M50.4 18.8q3-7 6 0z" fill="#ff5577" opacity="0.52"/><path d="M58.5 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M57.6 18.8q3-7 6 0z" fill="#8fe9c8" opacity="0.76"/><path d="M65.6 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M64.7 18.8q3-7 6 0z" fill="#8fe9c8" opacity="0.67"/><path d="M72.7 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M71.8 18.8q3-7 6 0z" fill="#2ee6a0" opacity="0.58"/><path d="M79.8 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M78.9 18.8q3-7 6 0z" fill="#2ee6a0" opacity="0.45"/><path d="M87.0 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M86.1 18.8q3-7 6 0z" fill="#8fe9c8" opacity="0.78"/><path d="M94.1 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M93.2 18.8q3-7 6 0z" fill="#fff" opacity="0.71"/><path d="M101.2 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M100.3 18.8q3-7 6 0z" fill="#0a7d5a" opacity="0.68"/><path d="M108.3 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M107.4 18.8q3-7 6 0z" fill="#fff" opacity="0.49"/><path d="M-5.7 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M-6.6 18.8q3-7 6 0z" fill="#fff" opacity="0.49"/><path d="M-2.1 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M-3.0 27.4q3-7 6 0z" fill="#0a7d5a" opacity="0.52"/><path d="M5.0 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M4.1 27.4q3-7 6 0z" fill="#8fe9c8" opacity="0.95"/><path d="M12.2 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M11.2 27.4q3-7 6 0z" fill="#0a7d5a" opacity="0.78"/><path d="M19.3 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M18.4 27.4q3-7 6 0z" fill="#fff" opacity="0.51"/><path d="M26.4 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M25.5 27.4q3-7 6 0z" fill="#8fe9c8" opacity="0.85"/><path d="M33.5 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M32.6 27.4q3-7 6 0z" fill="#fff" opacity="0.78"/><path d="M40.6 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M39.8 27.4q3-7 6 0z" fill="#2ee6a0" opacity="0.94"/><path d="M47.8 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M46.9 27.4q3-7 6 0z" fill="#2ee6a0" opacity="0.90"/><path d="M54.9 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M54.0 27.4q3-7 6 0z" fill="#0a7d5a" opacity="0.54"/><path d="M62.0 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M61.1 27.4q3-7 6 0z" fill="#ff5577" opacity="0.77"/><path d="M69.2 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M68.2 27.4q3-7 6 0z" fill="#2ee6a0" opacity="0.47"/><path d="M76.3 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M75.4 27.4q3-7 6 0z" fill="#2ee6a0" opacity="0.57"/><path d="M83.4 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M82.5 27.4q3-7 6 0z" fill="#2ee6a0" opacity="0.43"/><path d="M90.5 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M89.6 27.4q3-7 6 0z" fill="#0a7d5a" opacity="0.45"/><path d="M97.7 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M96.8 27.4q3-7 6 0z" fill="#fff" opacity="0.84"/><path d="M104.8 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M103.9 27.4q3-7 6 0z" fill="#fff" opacity="0.41"/><path d="M1.5 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M0.6 36.0q3-7 6 0z" fill="#fff" opacity="0.59"/><path d="M8.6 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M7.7 36.0q3-7 6 0z" fill="#2ee6a0" opacity="0.87"/><path d="M15.7 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M14.8 36.0q3-7 6 0z" fill="#8fe9c8" opacity="0.92"/><path d="M22.8 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M21.9 36.0q3-7 6 0z" fill="#ff5577" opacity="0.81"/><path d="M30.0 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M29.1 36.0q3-7 6 0z" fill="#2ee6a0" opacity="0.58"/><path d="M37.1 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M36.2 36.0q3-7 6 0z" fill="#2ee6a0" opacity="0.94"/><path d="M44.2 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M43.3 36.0q3-7 6 0z" fill="#fff" opacity="0.48"/><path d="M51.3 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M50.4 36.0q3-7 6 0z" fill="#8fe9c8" opacity="0.76"/><path d="M58.5 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M57.6 36.0q3-7 6 0z" fill="#2ee6a0" opacity="0.60"/><path d="M65.6 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M64.7 36.0q3-7 6 0z" fill="#2ee6a0" opacity="0.62"/><path d="M72.7 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M71.8 36.0q3-7 6 0z" fill="#8fe9c8" opacity="0.50"/><path d="M79.8 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M78.9 36.0q3-7 6 0z" fill="#fff" opacity="1.00"/><path d="M87.0 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M86.1 36.0q3-7 6 0z" fill="#ff5577" opacity="0.46"/><path d="M94.1 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M93.2 36.0q3-7 6 0z" fill="#2ee6a0" opacity="0.65"/><path d="M101.2 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M100.3 36.0q3-7 6 0z" fill="#2ee6a0" opacity="0.47"/><path d="M108.3 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M107.4 36.0q3-7 6 0z" fill="#2ee6a0" opacity="0.43"/><path d="M-5.7 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M-6.6 36.0q3-7 6 0z" fill="#2ee6a0" opacity="0.43"/></pattern><linearGradient id="be" x2="0" y2="1"><stop stop-color="#dffff2" stop-opacity=".3"/><stop offset=".9" stop-color="#dffff2" stop-opacity="0"/></linearGradient><linearGradient id="gs" x2="0" y2="1"><stop stop-color="#0a6548"/><stop offset="1" stop-color="#12a06d"/></linearGradient><radialGradient id="sh"><stop stop-color="#032b2a" stop-opacity=".92"/><stop offset=".55" stop-color="#032b2a" stop-opacity=".7"/><stop offset="1" stop-color="#032b2a" stop-opacity="0"/></radialGradient></defs>
 <rect y="134" width="100%" height="138" fill="#022a2b" opacity=".55"/><rect y="134" width="100%" height="138" fill="url(#cr)" opacity=".34"/><path d="M0 134H4000" stroke="#2ee6a0" stroke-width="1.500" opacity=".5"/>
 <svg x="50%" overflow="visible"><path d="M-178 194V168" stroke="#fff" stroke-width="1.300" opacity=".55"/><path d="M-178 168q7-4 12 0t11 0v11q-6 4-11 0t-12 0z" fill="#2ee6a0" opacity=".7"/><path d="M150 186V160" stroke="#fff" stroke-width="1.300" opacity=".55"/><path d="M150 160q7-4 12 0t11 0v11q-6 4-11 0t-12 0z" fill="#ff5577" opacity=".7"/><path d="M-330 216V190" stroke="#fff" stroke-width="1.300" opacity=".55"/><path d="M-330 190q7-4 12 0t11 0v11q-6 4-11 0t-12 0z" fill="#ff5577" opacity=".7"/><path d="M320 222V196" stroke="#fff" stroke-width="1.300" opacity=".55"/><path d="M320 196q7-4 12 0t11 0v11q-6 4-11 0t-12 0z" fill="#2ee6a0" opacity=".7"/><path d="M-560 196V170" stroke="#fff" stroke-width="1.300" opacity=".55"/><path d="M-560 170q7-4 12 0t11 0v11q-6 4-11 0t-12 0z" fill="#2ee6a0" opacity=".7"/><path d="M580 202V176" stroke="#fff" stroke-width="1.300" opacity=".55"/><path d="M580 176q7-4 12 0t11 0v11q-6 4-11 0t-12 0z" fill="#ff5577" opacity=".7"/><g transform="translate(-150)"><path d="M-9 14L-1 290H91L9 14z" fill="url(#be)"/><g fill="#f2fffa"><circle cx="-12" cy="6" r="2.300"/><circle cx="-12" cy="13.5" r="2.300"/><circle cx="-4" cy="6" r="2.300"/><circle cx="-4" cy="13.5" r="2.300"/><circle cx="4" cy="6" r="2.300"/><circle cx="4" cy="13.5" r="2.300"/><circle cx="12" cy="6" r="2.300"/><circle cx="12" cy="13.5" r="2.300"/></g></g><g transform="translate(150)"><path d="M-9 14L-91 290H1L9 14z" fill="url(#be)"/><g fill="#f2fffa"><circle cx="-12" cy="6" r="2.300"/><circle cx="-12" cy="13.5" r="2.300"/><circle cx="-4" cy="6" r="2.300"/><circle cx="-4" cy="13.5" r="2.300"/><circle cx="4" cy="6" r="2.300"/><circle cx="4" cy="13.5" r="2.300"/><circle cx="12" cy="6" r="2.300"/><circle cx="12" cy="13.5" r="2.300"/></g></g><g transform="translate(-440)"><path d="M-9 14L14 290H106L9 14z" fill="url(#be)"/><g fill="#f2fffa"><circle cx="-12" cy="6" r="2.300"/><circle cx="-12" cy="13.5" r="2.300"/><circle cx="-4" cy="6" r="2.300"/><circle cx="-4" cy="13.5" r="2.300"/><circle cx="4" cy="6" r="2.300"/><circle cx="4" cy="13.5" r="2.300"/><circle cx="12" cy="6" r="2.300"/><circle cx="12" cy="13.5" r="2.300"/></g></g><g transform="translate(440)"><path d="M-9 14L-106 290H-14L9 14z" fill="url(#be)"/><g fill="#f2fffa"><circle cx="-12" cy="6" r="2.300"/><circle cx="-12" cy="13.5" r="2.300"/><circle cx="-4" cy="6" r="2.300"/><circle cx="-4" cy="13.5" r="2.300"/><circle cx="4" cy="6" r="2.300"/><circle cx="4" cy="13.5" r="2.300"/><circle cx="12" cy="6" r="2.300"/><circle cx="12" cy="13.5" r="2.300"/></g></g><g transform="translate(-760)"><path d="M-9 14L14 290H106L9 14z" fill="url(#be)"/><g fill="#f2fffa"><circle cx="-12" cy="6" r="2.300"/><circle cx="-12" cy="13.5" r="2.300"/><circle cx="-4" cy="6" r="2.300"/><circle cx="-4" cy="13.5" r="2.300"/><circle cx="4" cy="6" r="2.300"/><circle cx="4" cy="13.5" r="2.300"/><circle cx="12" cy="6" r="2.300"/><circle cx="12" cy="13.5" r="2.300"/></g></g><g transform="translate(760)"><path d="M-9 14L-106 290H-14L9 14z" fill="url(#be)"/><g fill="#f2fffa"><circle cx="-12" cy="6" r="2.300"/><circle cx="-12" cy="13.5" r="2.300"/><circle cx="-4" cy="6" r="2.300"/><circle cx="-4" cy="13.5" r="2.300"/><circle cx="4" cy="6" r="2.300"/><circle cx="4" cy="13.5" r="2.300"/><circle cx="12" cy="6" r="2.300"/><circle cx="12" cy="13.5" r="2.300"/></g></g><ellipse cy="226" rx="185" ry="70" fill="url(#sh)"/></svg>
 <rect y="272" width="100%" height="12" fill="#041a16"/><path d="M0 272H4000" stroke="#2ee6a0" stroke-width="1.500"/><rect y="284" width="100%" height="80" fill="url(#gs)"/>
 <svg x="50%" overflow="visible"><g fill="#3dffb0" opacity=".14"><path d="M-1380 284h46L-3468 364H-3588z"/><path d="M-1288 284h46L-3229 364H-3349z"/><path d="M-1196 284h46L-2990 364H-3110z"/><path d="M-1104 284h46L-2751 364H-2870z"/><path d="M-1012 284h46L-2512 364H-2631z"/><path d="M-920 284h46L-2272 364H-2392z"/><path d="M-828 284h46L-2033 364H-2153z"/><path d="M-736 284h46L-1794 364H-1914z"/><path d="M-644 284h46L-1555 364H-1674z"/><path d="M-552 284h46L-1316 364H-1435z"/><path d="M-460 284h46L-1076 364H-1196z"/><path d="M-368 284h46L-837 364H-957z"/><path d="M-276 284h46L-598 364H-718z"/><path d="M-184 284h46L-359 364H-478z"/><path d="M-92 284h46L-120 364H-239z"/><path d="M0 284h46L120 364H0z"/><path d="M92 284h46L359 364H239z"/><path d="M184 284h46L598 364H478z"/><path d="M276 284h46L837 364H718z"/><path d="M368 284h46L1076 364H957z"/><path d="M460 284h46L1316 364H1196z"/><path d="M552 284h46L1555 364H1435z"/><path d="M644 284h46L1794 364H1674z"/><path d="M736 284h46L2033 364H1914z"/><path d="M828 284h46L2272 364H2153z"/><path d="M920 284h46L2512 364H2392z"/><path d="M1012 284h46L2751 364H2631z"/><path d="M1104 284h46L2990 364H2870z"/><path d="M1196 284h46L3229 364H3110z"/><path d="M1288 284h46L3468 364H3349z"/></g><g fill="none" stroke="#fff"><path d="M-2000 302H2000" stroke-width="2" opacity=".85"/><path d="M92 302l-9 9h102l-9-9" stroke-width="1.600" opacity=".8"/><path d="M116.1 277V302M121.2 277V302M126.3 277V302M131.4 277V302M136.6 277V302M141.7 277V302M146.8 277V302M151.9 277V302M111.0 282.0H157.0M111.0 287.0H157.0M111.0 292.0H157.0M111.0 297.0H157.0" stroke-width=".6" opacity=".55"/><path d="M111.0 302V277H157.0V302" stroke-width="2.700" stroke-linecap="round" stroke-linejoin="round"/></g><ellipse cx="-139" cy="309" rx="11" ry="2.500" fill="#00150f" opacity=".5"/></svg></svg>
-<img class="bola" src="logo-bola.png" alt="" width="20" height="20">
+<img class="bola" src="links/logo-bola.png" alt="" width="20" height="20">
 <img class="logo" src="logo.png" alt="Logo do PlacarEV+: bola de futebol sobre o gol com barras verdes e vermelhas" width="150" height="150">
 <h1>Placar<b>EV+</b></h1>
 <p>Análises e Dados sobre Futebol.</p>
-<button type="button" id="tema" aria-label="Mudar para a versão clara"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sol"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300 7 7M17 17l1.700 1.700M5.300 18.700 7 17M17 7l1.700-1.700"/></g><path class="lua" d="M20 14.500A8.300 8.300 0 0 1 9.500 4 8.300 8.300 0 1 0 20 14.500z"/></svg></button></header>
-<style>
-#tema{position:absolute!important;right:14px;top:34px;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid #ffffff4d;background:#03302bb3;color:#fff;cursor:pointer;padding:0}
-#tema:focus-visible{outline:2px solid #fff;outline-offset:2px}
-#tema svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#tema .lua{display:none}[data-theme=light] #tema .lua{display:inline}[data-theme=light] #tema .sol{display:none}
-</style>
-<main>
-<style>
-nav{display:grid;gap:12px;margin-top:-40px;position:relative}
-nav a,nav div.l{display:flex;align-items:center;gap:14px;min-height:80px;padding:14px 16px;background:var(--card);border:1px solid var(--bd);border-radius:18px}
-nav a:hover{border-color:var(--g)}
-nav a:active{transform:scale(.985)}
-nav i{flex:none;width:50px;height:50px;border-radius:13px;display:grid;place-items:center;background:#0f3a2b;color:var(--g)}
-nav i svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-nav span{flex:1}
-nav b{display:block;font-size:17px;line-height:1.25}
-nav small{display:block;font-size:14px;color:var(--mut);margin-top:2px}
-nav em{flex:none;white-space:nowrap;font-style:normal;font-size:13px;font-weight:600;color:var(--mut);border:1px solid var(--bd);padding:4px 10px;border-radius:99px}
-nav a.vip,nav div.vip{background:var(--g);border-color:var(--g);color:#06241a}
-nav a.dest{background:linear-gradient(110deg,#0d5b43,#0a3a3c);border:1.5px solid var(--g);box-shadow:0 6px 22px #2ee6a026}
-nav .dest b{color:#fff;font-size:min(17px,calc(5vw - 4.2px));white-space:nowrap;letter-spacing:-.2px}nav .dest small{color:#c4ecdc;font-size:min(14px,calc(4.3vw - 3.2px));white-space:nowrap}nav .dest i{background:var(--g);color:#06241a}
-@media(max-width:380px){nav small{font-size:12.5px;letter-spacing:-.1px}nav em{font-size:11.5px;padding:3px 7px}nav .vip b,nav .vip small{white-space:nowrap}nav .vip b{font-size:15.5px}nav .l{gap:10px}}
-nav .vip small{color:#0b4a34}nav .vip i{background:#06241a}
-nav .vip em{color:#06241a;border-color:#06241a66}
-@media(prefers-reduced-motion:reduce){nav a:active{transform:none}}
-</style>
-<nav id="nav" aria-label="Links"></nav>
+</div>
+<div class="w"><div class="painel" id="resultados">
+<div><h2>Lucro Total dos Ciclos</h2><div class="total" id="lp"></div>
+<dl class="nums"><div><dt>Tx. de Acerto</dt><dd id="acc"></dd></div><div><dt>Entradas</dt><dd id="n"></dd></div><div><dt>Saques</dt><dd id="sq"></dd></div><div><dt>Ciclos Completos</dt><dd id="cc"></dd></div></dl>
+<a class="btn" href="/ciclos/">Ver Todas as Entradas</a></div>
+<div class="graf"><p>Lucro acumulado por dia operado</p><svg id="cv" role="img" aria-label="Curva do lucro acumulado dos ciclos"></svg><p class="nota" id="upd"></p></div>
+</div></div>
+<section id="ciclos"><div class="w duas">
+<div><h2>Como Funciona um Ciclo de Alavancagem</h2>
+<p class="lead">O ciclo é dividido em rodadas. A meta de cada rodada é dobrar a stake.</p>
+<ul class="passos">
+<li><b>Bateu a meta, a rodada termina.</b><span>O lucro da rodada chegou ao valor da stake.</span></li>
+<li><b>Uma parte é sacada.</b><span>O dinheiro do saque sai do ciclo.</span></li>
+<li><b>O que sobra vira a próxima stake.</b><span>E começa a rodada seguinte, até fechar o ciclo.</span></li>
+</ul></div>
+<table class="rod" id="rod"></table>
+</div></section>
+<section id="calculadora" class="faixa"><div class="w duas">
+<div><h2>Calculadora EV+</h2><p class="lead">Coloque a stake, a odd de entrada e a odd de saída. Ela mostra o resultado em Back ou Lay, já com a taxa da exchange descontada.</p><a class="btn" href="/calculadora/">Abrir a Calculadora</a></div>
+<a class="calc" href="/calculadora/" aria-label="Abrir a Calculadora EV+"><img class="ce" src="img/calc-dark.webp" alt="" width="780" height="892"><img class="cl" src="img/calc-light.webp" alt="" width="780" height="892"></a>
+</div></section>
+<section id="grupos"><div class="w">
+<h2>Acompanhe o PlacarEV+</h2>
+<div class="grupos">
+<div class="vip"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l4 4 4-7 4 7 4-4-2 10H6z"/></svg></i><div><b>Grupo VIP Discord</b><small>Comunidade PlacarEV+.</small></div><em>Em breve</em></div>
+<a href="https://t.me/placarev_free" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 4 3z"/><path d="M9 13l12-9"/></svg></i><span><b>Grupo Telegram</b><small>Canal aberto no Telegram.</small></span></a>
+<a href="https://chat.whatsapp.com/JY2qxYnPcYmEy5kPqOo7z8" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.700 13.600L3 21l4.500-1.200A9 9 0 1 0 12 3z"/><path d="M8.500 10h7M8.500 14h4.500"/></svg></i><span><b>Grupo WhatsApp</b><small>Entre no grupo aberto.</small></span></a>
+<a href="https://www.youtube.com/@placarev" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></i><span><b>YouTube</b><small>Vídeos do PlacarEV+.</small></span></a>
+</div></div></section>
 </main>
-<style>
-:root[data-theme=light]{color-scheme:light;--bg:#eaf2ee;--card:#fff;--bd:#d3dfd9;--ink:#14201a;--mut:#56645c}
-header h1{color:#fff}header h1 b{color:#2ee6a0}
-[data-theme=light] nav :is(a,div.l):not(.vip,.dest){box-shadow:0 5px 16px #0b3d2a14}
-[data-theme=light] nav i{background:#d9f3e6;color:#0b6e49}
-[data-theme=light] nav a.dest{background:linear-gradient(110deg,#0d6b4d,#0a4a4a);border-color:#0d6b4d;box-shadow:0 8px 20px #0b3d2a33}[data-theme=light] nav .dest i{background:#2ee6a0;color:#06241a}
-[data-theme=light] nav :is(a,div).vip{background:#2ee6a0;border-color:#2ee6a0;box-shadow:0 8px 20px #12a06d33}[data-theme=light] nav .vip i{background:#06241a;color:#2ee6a0}
-</style>
+<footer id="contato"><div class="w"><div><h2>Contato</h2><a class="mail" href="mailto:contato@placarev.com.br">contato@placarev.com.br</a></div>
+<p>Resultados passados não garantem resultados futuros. Trading esportivo envolve risco de perda.</p></div></footer>
 <script>
 {
-// Para ativar um botão, cole o endereço em "url". Vazio = aparece "Em breve".
-const LINKS=[
-{t:"Resultados Ciclos de Alavancagem",s:"Ciclos, rodadas e operações realizadas.",dest:1,url:"https://placarev.com.br/ciclos/",i:'<path d="M4 19h16M7 15v-4M12 15V6M17 15V9"/>'},
-{t:"Grupo VIP Discord",s:"Comunidade PlacarEV+.",url:"",vip:1,i:'<path d="M4 8l4 4 4-7 4 7 4-4-2 10H6z"/>'},
-{t:"Grupo Telegram",s:"Canal aberto no Telegram.",url:"https://t.me/placarev_free",i:'<path d="M21 4 3 11l6 2 2 6 3-4 4 3z"/><path d="M9 13l12-9"/>'},
-{t:"Grupo WhatsApp",s:"Entre no grupo aberto.",url:"https://chat.whatsapp.com/JY2qxYnPcYmEy5kPqOo7z8",i:'<path d="M12 3a9 9 0 0 0-7.700 13.600L3 21l4.500-1.200A9 9 0 1 0 12 3z"/><path d="M8.500 10h7M8.500 14h4.500"/>'},
-{t:"Calculadora EV+",s:"Calcule suas entradas em Back e Lay.",url:"https://placarev.com.br/calculadora/",i:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.500 7h7M8.500 12h.01M12 12h.01M15.500 12h.01M8.500 16.500h.01M12 16.500h.01M15.500 16.500h.01"/>'},
-{t:"YouTube",s:"Vídeos do PlacarEV+.",url:"https://www.youtube.com/@placarev",i:'<rect x="2.500" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/>'}
-];
-document.getElementById('nav').innerHTML=LINKS.map(l=>{
-const c=`<i><svg viewBox="0 0 24 24" aria-hidden="true">${l.i}</svg></i><span><b>${l.t}</b><small>${l.s}</small></span>`;
-return l.url?`<a class="${l.vip?'vip':l.dest?'dest':''}" href="${l.url}" target="_blank" rel="noopener">${c}</a>`:`<div class="l ${l.vip?'vip':''}">${c}<em>Em breve</em></div>`}).join('');
+// Números de reserva. Os atuais são lidos da página /ciclos, que se atualiza sozinha.
+const RES={"upd":"2026-12-26T07:13:01.337Z","T":{"n":623,"ab":0,"g":524,"r":98,"lp":53617.8657,"acc":0.8424,"roi":0.0378,"epd":7.506,"dias":83,"ciclos":5,"completos":4,"saque":50708.0516},"curve":[["2026-07-27",46.29],["2026-07-28",102.47],["2026-07-29",408.14],["2026-07-30",344.88],["2026-07-31",412.04],["2026-08-01",505.09],["2026-08-02",598.74],["2026-08-03",710.8],["2026-08-04",889.24],["2026-08-05",1159.42],["2026-08-06",1550.95],["2026-08-07",1875.04],["2026-08-08",1654.47],["2026-08-09",2042.41],["2026-08-10",2218.21],["2026-08-11",2688.01],["2026-08-12",3049.1],["2026-08-15",3505.2],["2026-08-16",3690.83],["2026-08-17",4651.65],["2026-08-18",4898.83],["2026-08-19",5783.35],["2026-08-20",6179.92],["2026-08-21",7182.7],["2026-08-22",7425.24],["2026-08-23",6888.14],["2026-08-24",8446.64],["2026-08-26",10334.02],["2026-08-27",10589.02],["2026-08-28",10964.13],["2026-08-29",11234.74],["2026-08-30",11681.66],["2026-08-31",12023.37],["2026-09-02",12283.84],["2026-09-03",12582.89],["2026-09-09",12936.49],["2026-09-10",13353.67],["2026-09-11",13787.57],["2026-09-12",14181.65],["2026-09-13",14807.7],["2026-09-14",15324.24],["2026-09-15",15640.84],["2026-09-16",16171.52],["2026-09-17",17941.62],["2026-09-18",19144],["2026-09-19",20806.96],["2026-09-20",22204.17],["2026-09-21",22474.91],["2026-09-26",22802.45],["2026-09-27",22976.3],["2026-11-20",23734.51],["2026-11-21",24090.32],["2026-11-22",25066.63],["2026-11-23",26106.89],["2026-11-24",26437.63],["2026-11-25",27372.26],["2026-11-26",27731.65],["2026-11-27",28330.24],["2026-11-28",28955.23],["2026-11-29",30995.24],["2026-11-30",30607.71],["2026-12-01",31261.36],["2026-12-02",33971.95],["2026-12-03",33901.03],["2026-12-04",34695.72],["2026-12-05",36548],["2026-12-06",36723.09],["2026-12-07",37049.81],["2026-12-08",37408.86],["2026-12-09",37790.33],["2026-12-10",39224.4],["2026-12-11",39456.97],["2026-12-12",41078.98],["2026-12-13",42410.35],["2026-12-14",42618.07],["2026-12-15",43070.64],["2026-12-16",44048.67],["2026-12-17",45286.46],["2026-12-18",46415.84],["2026-12-19",49884.01],["2026-12-20",53131.66],["2026-12-21",53381.95],["2026-12-23",53617.87]],"C":[{"nome":"Ciclo 1","status":"encerrado","stake":500.0,"taxa":2.8,"rodadas":7,"rodAtual":7,"ini":"2026-07-27","fim":"2026-08-26","n":157,"g":133,"r":24,"lp":10334.0247,"acc":0.8471,"roi":0.031,"epd":5.6071,"dias":28,"saque":10234.0247,"R":[{"n":1,"rs":500.0,"alvo":1000.0,"res":1027.2298,"lp":527.2298,"saquePct":50,"saque":527.2298,"ok":true,"ent":18},{"n":2,"rs":500.0,"alvo":1000.0,"res":1064.4889,"lp":564.4889,"saquePct":25,"saque":314.4889,"ok":true,"ent":18},{"n":3,"rs":750,"alvo":1500,"res":1533.3183,"lp":783.3183,"saquePct":33.3333,"saque":533.3183,"ok":true,"ent":12},{"n":4,"rs":1000.0,"alvo":2000.0,"res":2069.9224,"lp":1069.9224,"saquePct":25,"saque":569.9224,"ok":true,"ent":24},{"n":5,"rs":1500.0,"alvo":3000.0,"res":3125.6879,"lp":1625.6879,"saquePct":33.3333,"saque":1125.688,"ok":true,"ent":19},{"n":6,"rs":2000.0,"alvo":4000.0,"res":4231.5314,"lp":2231.5314,"saquePct":25,"saque":1231.5314,"ok":true,"ent":27},{"n":7,"rs":3000.0,"alvo":6000.0,"res":6531.846,"lp":3531.846,"saquePct":90,"saque":5931.846,"ok":true,"ent":39}]},{"nome":"Ciclo 2","status":"encerrado","stake":500.0,"taxa":2.8,"rodadas":7,"rodAtual":7,"ini":"2026-08-27","fim":"2026-09-19","n":125,"g":106,"r":19,"lp":10081.3278,"acc":0.848,"roi":0.0431,"epd":6.9444,"dias":18,"saque":9988.7378,"R":[{"n":1,"rs":500.0,"alvo":1000.0,"res":1041.8544,"lp":541.8544,"saquePct":50,"saque":541.8544,"ok":true,"ent":14},{"n":2,"rs":500.0,"alvo":1000.0,"res":1044.7626,"lp":544.7626,"saquePct":25,"saque":294.7626,"ok":true,"ent":16},{"n":3,"rs":750,"alvo":1500,"res":1576.7026,"lp":826.7026,"saquePct":33.3333,"saque":576.7026,"ok":true,"ent":16},{"n":4,"rs":1000.0,"alvo":2000.0,"res":2106.3239,"lp":1106.3239,"saquePct":25,"saque":606.3239,"ok":true,"ent":13},{"n":5,"rs":1500.0,"alvo":3000.0,"res":3161.0994,"lp":1661.0994,"saquePct":33.3333,"saque":1161.0994,"ok":true,"ent":21},{"n":6,"rs":2000.0,"alvo":4000.0,"res":4193.997,"lp":2193.997,"saquePct":25,"saque":1193.997,"ok":true,"ent":35},{"n":7,"rs":3000.0,"alvo":6000.0,"res":6206.588,"lp":3206.588,"saquePct":90.1235,"saque":5613.998,"ok":true,"ent":10}]},{"nome":"Ciclo 3","status":"encerrado","stake":750,"taxa":2.8,"rodadas":8,"rodAtual":8,"ini":"2026-09-19","fim":"2026-12-05","n":176,"g":146,"r":29,"lp":16124.1318,"acc":0.8343,"roi":0.0334,"epd":8.381,"dias":21,"saque":16274.1318,"R":[{"n":1,"rs":750,"alvo":1500,"res":1580.9433,"lp":830.9433,"saquePct":33.3333,"saque":580.9433,"ok":true,"ent":22},{"n":2,"rs":1000.0,"alvo":2000.0,"res":2116.4615,"lp":1116.4615,"saquePct":25,"saque":616.4615,"ok":true,"ent":18},{"n":3,"rs":1500.0,"alvo":3000.0,"res":3114.4748,"lp":1614.4748,"saquePct":33.3333,"saque":1114.4748,"ok":true,"ent":12},{"n":4,"rs":2000.0,"alvo":4000.0,"res":4032.4573,"lp":2032.4573,"saquePct":50,"saque":2032.4573,"ok":true,"ent":22},{"n":5,"rs":2000.0,"alvo":4000.0,"res":4169.8235,"lp":2169.8235,"saquePct":37.5,"saque":1669.8235,"ok":true,"ent":17},{"n":6,"rs":2500.0,"alvo":5000.0,"res":5065.5287,"lp":2565.5286,"saquePct":50,"saque":2565.5286,"ok":true,"ent":39},{"n":7,"rs":2500.0,"alvo":5000.0,"res":5012.5347,"lp":2512.5347,"saquePct":40,"saque":2012.5347,"ok":true,"ent":18},{"n":8,"rs":3000.0,"alvo":6000.0001,"res":6281.9081,"lp":3281.9081,"saquePct":90,"saque":5681.9081,"ok":true,"ent":28}]},{"nome":"Ciclo 4","status":"encerrado","stake":750,"taxa":5,"rodadas":8,"rodAtual":8,"ini":"2026-12-05","fim":"2026-12-20","n":153,"g":129,"r":24,"lp":16461.1573,"acc":0.8431,"roi":0.0461,"epd":9.5625,"dias":16,"saque":14211.1573,"R":[{"n":1,"rs":750,"alvo":1500,"res":1542.639,"lp":792.639,"saquePct":33.3333,"saque":542.639,"ok":true,"ent":34},{"n":2,"rs":1000.0,"alvo":2000.0,"res":2040.889,"lp":1040.889,"saquePct":25,"saque":540.8889,"ok":true,"ent":15},{"n":3,"rs":1500.0,"alvo":3000.0,"res":3099.7765,"lp":1599.7765,"saquePct":33.3333,"saque":1099.7765,"ok":true,"ent":19},{"n":4,"rs":2000.0,"alvo":4000.0,"res":4227.5598,"lp":2227.5598,"saquePct":50,"saque":2227.5598,"ok":true,"ent":19},{"n":5,"rs":2000.0,"alvo":4000.0,"res":4000.6544,"lp":2000.6544,"saquePct":37.5,"saque":1500.6544,"ok":true,"ent":25},{"n":6,"rs":2500.0,"alvo":5000.0,"res":5156.1121,"lp":2656.1121,"saquePct":50,"saque":2656.1121,"ok":true,"ent":17},{"n":7,"rs":2500.0,"alvo":5000.0,"res":5288.6293,"lp":2788.6292,"saquePct":40,"saque":2288.6292,"ok":true,"ent":13},{"n":8,"rs":3000.0,"alvo":6000.0001,"res":6354.8974,"lp":3354.8973,"saquePct":50,"saque":3354.8973,"ok":true,"ent":11}]},{"nome":"Ciclo 5","status":"ativo","stake":750,"taxa":5,"rodadas":8,"rodAtual":1,"ini":"2026-12-20","fim":"2026-12-23","n":12,"g":10,"r":2,"lp":617.2241,"acc":0.8333,"roi":0.0543,"epd":4,"dias":3,"saque":0,"R":[{"n":1,"rs":750,"alvo":1500,"res":null,"lp":617.2241,"saquePct":33.3333,"saque":0,"ok":false,"ent":12},{"n":2,"rs":1000.0,"alvo":2000.0,"res":null,"lp":null,"saquePct":25,"saque":0,"ok":false,"ent":0},{"n":3,"rs":1500.0,"alvo":3000.0,"res":null,"lp":null,"saquePct":33.3333,"saque":0,"ok":false,"ent":0},{"n":4,"rs":2000.0,"alvo":4000.0,"res":null,"lp":null,"saquePct":50,"saque":0,"ok":false,"ent":0},{"n":5,"rs":2000.0,"alvo":4000.0,"res":null,"lp":null,"saquePct":37.5,"saque":0,"ok":false,"ent":0},{"n":6,"rs":2500.0,"alvo":5000.0,"res":null,"lp":null,"saquePct":50,"saque":0,"ok":false,"ent":0},{"n":7,"rs":2500.0,"alvo":5000.0,"res":null,"lp":null,"saquePct":40,"saque":0,"ok":false,"ent":0},{"n":8,"rs":3000.0,"alvo":6000.0001,"res":null,"lp":null,"saquePct":50,"saque":0,"ok":false,"ent":0}]}]};
+const $=i=>document.getElementById(i),f=(v,d=2)=>v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d}),us=(v,d=2)=>"US$ "+f(v,d);
+let D=RES;
+function curva(){const s=$("cv"),W=s.clientWidth||600,H=s.clientHeight||250,c=D.curve,mx=Math.ceil(Math.max(...c.map(p=>p[1]))/20000)*20000,mn=Math.min(0,...c.map(p=>p[1])),L=38,T=14,B=26,
+x=i=>L+i/(c.length-1)*(W-L-8),y=v=>T+(1-(v-mn)/(mx-mn))*(H-T-B);
+s.setAttribute("viewBox",`0 0 ${W} ${H}`);let h="";for(let v=0;v<=mx;v+=20000)h+=`<line class="eixo" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="0" y="${y(v)+4}">${v/1000} mil</text>`.replace(">0 mil<",">0<");
+const P=c.map((p,i)=>x(i).toFixed(1)+","+y(p[1]).toFixed(1)),dt=d=>d.slice(8)+"/"+d.slice(5,7)+"/"+d.slice(0,4),u=c.length-1;
+s.innerHTML=h+`<polygon class="area" points="${x(0)},${y(0)} ${P.join(" ")} ${x(u)},${y(0)}"/><polyline class="linha" points="${P.join(" ")}"/><circle class="ponto" cx="${x(u)}" cy="${y(c[u][1])}" r="5"/><text x="${L}" y="${H-4}">${dt(c[0][0])}</text><text x="${W}" y="${H-4}" text-anchor="end">${dt(c[u][0])}</text>`}
+function mostra(){const T=D.T;$("lp").textContent=us(T.lp);$("acc").textContent=f(T.acc*100,1)+"%";$("n").textContent=T.n.toLocaleString("pt-BR");$("sq").textContent=us(T.saque);$("cc").textContent=T.completos+" de "+T.ciclos;
+$("upd").textContent="Valores em dólar (US$). Atualizado em "+new Date(D.upd).toLocaleDateString("pt-BR")+".";
+const C=D.C.filter(c=>c.status==="encerrado").pop();if(C){const m=Math.max(...C.R.map(r=>r.rs));
+$("rod").innerHTML=`<caption>${C.nome}, rodada por rodada</caption><thead><tr><th scope="col">Rodada</th><th scope="col">Stake</th><th scope="col">Saque</th></tr></thead><tbody>`+C.R.map(r=>`<tr><td>${r.n}</td><td><div class="b" style="--w:${(r.rs/m*100).toFixed(1)}%">${us(r.rs,0)}</div></td><td>${us(r.saque)}</td></tr>`).join("")+`</tbody><tfoot><tr><td>Total</td><td></td><td>${us(C.saque)}</td></tr></tfoot>`}
+curva()}
+mostra();new ResizeObserver(curva).observe($("cv").parentNode);
+fetch("/ciclos/").then(r=>r.text()).then(t=>{const m=t.match(/const D=(\{.*\});?\s*\n/);const N=m&&JSON.parse(m[1]);if(N&&N.T.n>0&&N.curve.length>1){D=N;mostra()}}).catch(()=>{});
+const b=$("tema"),R=document.documentElement,p=()=>b.setAttribute("aria-label","Mudar para a versão "+(R.dataset.theme==="light"?"escura":"clara"));p();
+b.addEventListener("click",()=>{const c=R.dataset.theme==="light";if(c)delete R.dataset.theme;else R.dataset.theme="light";p();try{localStorage.setItem("calcTema",c?"dark":"light")}catch(e){}})
 }
-</script>
-<script>
-{const b=document.getElementById("tema"),R=document.documentElement,p=()=>b.setAttribute("aria-label","Mudar para a versão "+(R.dataset.theme==="light"?"escura":"clara"));p();
-b.addEventListener("click",()=>{const c=R.dataset.theme==="light";if(c)delete R.dataset.theme;else R.dataset.theme="light";p();try{localStorage.setItem("calcTema",c?"dark":"light")}catch(e){}})}
 </script>
 </body>
 </html>
