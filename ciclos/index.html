@@ -45,8 +45,8 @@ b,.n{font-variant-numeric:tabular-nums}
 <section class="hero" id="resumo">
   <div><small>Lucro Total dos Ciclos</small><div class="bv" id="hLp"></div><span class="pill" id="hSq"></span></div>
   <div class="st" id="hSt"></div>
-  <nav class="pulos" id="pulos" aria-label="Ir para o ciclo"></nav>
 </section>
+<nav class="pulos" id="pulos" aria-label="Ir para o ciclo"></nav>
 
 <style>
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
@@ -126,10 +126,10 @@ th:first-child,td:first-child{text-align:left}
 @media(min-width:1280px){main{max-width:1320px}.te{font-size:13.5px}.te th{white-space:normal;line-height:1.25;font-size:11px;letter-spacing:.3px}.te th,.te td{padding-left:5px;padding-right:5px}.te th:nth-child(-n+3){white-space:nowrap}.rs{min-width:64px}}
 :root:not([data-theme=light]) details:not([open]) summary{background:#17614a;color:#eafff6;box-shadow:none;border:1px solid #23805f}
 :root:not([data-theme=light]) details[open] summary{color:#7fd9b4;border:1px solid #2a6d55}
-.pulos{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid #ffffff2e;padding-top:16px}
-.pulos button{font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:42px;padding:0 18px;border-radius:10px;border:1px solid #ffffff40;background:#ffffff1c;color:#fff;cursor:pointer}
-.pulos button:hover{background:#ffffff33}.pulos button:focus-visible{outline:3px solid #fff;outline-offset:2px}.cic{scroll-margin-top:12px}
-@media(max-width:480px){.pulos{gap:6px}.pulos button{flex:0 1 calc(33.33% - 4px);padding:0 6px}}
+.pulos{display:flex;gap:10px;margin:0 0 14px}
+.pulos button{flex:1;font:700 16px/1 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:50px;padding:0 10px;border-radius:12px;border:1px solid #1f7a62;background:linear-gradient(125deg,#05553a,#04464a);color:#fff;cursor:pointer}
+.pulos button:hover{background:#0b6b4e}.pulos button:focus-visible{outline:3px solid var(--g);outline-offset:2px}.cic{scroll-margin-top:12px}
+@media(max-width:480px){.pulos{gap:6px}.pulos button{font-size:14px;padding:0 2px;min-height:46px}}@media(max-width:360px){.pulos button{font-size:12.5px}}
 .foot{color:var(--mut);font-size:13px;text-align:center;margin-top:20px}
 </style>
 <style>

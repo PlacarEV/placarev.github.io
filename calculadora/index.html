@@ -192,8 +192,7 @@ main{align-items:stretch}
 </div>
 </div>
 <section class="esc" aria-label="Escada de odds">
-<div class="et"><h2>Escada de Odds</h2><label class="ir">Ir para a odd<input id="eI" inputmode="decimal" placeholder="Ex.: 15"></label></div>
-<p id="edica" aria-live="polite"></p>
+<div class="et"><div><h2>Escada de Odds</h2><p id="edica" aria-live="polite"></p></div><label class="ir">Ir para a odd<input id="eI" inputmode="decimal" placeholder="Ex.: 15"></label></div>
 <div class="eg" id="eG" tabindex="0" aria-label="Odds de 1,01 a 1000"><div class="er eh"><span>P/L</span><span>Back</span><span>Odd</span><span>Lay</span></div></div>
 </section>
 <p class="nota">Ferramenta de cálculo. Trading esportivo envolve risco de perda. Para maiores de 18 anos.</p>
@@ -201,7 +200,7 @@ main{align-items:stretch}
 /* escada de odds */
 .esc{order:5;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px 12px;margin-top:6px;margin-bottom:14px;display:flex;flex-direction:column}
 .det{order:6}.clr{order:7}main .nota{order:8}
-.et{display:flex;align-items:center;justify-content:space-between;gap:12px}.esc h2{margin:0;font-size:18px;line-height:1.25}.esc p{margin:8px 0 12px;font-size:14px;color:var(--mut);min-height:1.45em}
+.et{display:flex;align-items:center;justify-content:space-between;gap:12px}.esc h2{margin:0;font-size:18px;line-height:1.25}.et{margin-bottom:10px}.esc p{margin:2px 0 0;font-size:14px;color:var(--mut);min-height:1.45em}
 .ir{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);font-weight:600;white-space:nowrap}
 .ir input{width:84px;height:40px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--ink);font:600 16px system-ui,-apple-system,"Segoe UI",sans-serif;padding:0 8px;text-align:center}.ir input:focus{outline:2px solid var(--g);outline-offset:0}
 .eg{height:430px;overflow-y:auto;border:1px solid var(--ln);border-radius:12px;font-variant-numeric:tabular-nums;position:relative;--eb:#17334f;--el:#48222f;--eo:#2a3440}
@@ -220,8 +219,8 @@ main{align-items:stretch}
 main{grid-template-columns:minmax(0,6fr) minmax(0,7fr)!important}.cM.cM{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px;align-content:start}.cM .res{margin:0!important}.cM .det.det{margin:0!important;gap:8px}.cM .clr.clr{margin:0!important;grid-column:1/-1}
 main{max-width:1288px!important;gap:10px 18px!important}.seg{margin-bottom:10px!important}.seg label{height:46px!important}.box{height:44px!important}.f{padding:12px 16px 14px!important;gap:10px!important}.f label,.aj label{gap:4px!important}
 .aj{margin-top:10px!important}.aj .row{padding:12px 16px 14px!important}.cM .res{padding:7px 14px!important;min-height:86px!important;margin-bottom:0}.cM .res #rv{font-size:27px!important;white-space:nowrap;line-height:1.1!important}
-.cM .det{margin-top:10px!important;flex:none!important;grid-auto-rows:auto!important}.cM .det>div{padding:7px 14px!important;min-height:0!important}.cM .det small{line-height:1.3;font-size:13px}.cM .det b{line-height:1.25}.cM .clr.clr{height:44px!important;min-height:0!important;padding:0!important}
-.esc{padding:12px 18px 16px}.esc p{margin:4px 0 8px}.ir input{height:36px}.eg{min-height:380px}}
+.cM .det{margin-top:10px!important;flex:none!important;grid-auto-rows:auto!important}.cM .det>div{padding:7px 14px!important;min-height:0!important}@media(min-width:1160px){.cM .det>div{padding:7px 12px!important}.cM .det small{white-space:nowrap;font-size:12px;letter-spacing:-.15px}}.cM .det small{line-height:1.3}.cM .det b{line-height:1.25}.cM .clr.clr{height:44px!important;min-height:0!important;padding:0!important}
+.esc{padding:12px 18px 16px}html body .er{height:32px}html body .er.eh{height:36px}.cM.cM{grid-template-rows:1fr auto;align-content:stretch!important}.cM .det.det{grid-auto-rows:1fr!important}.cM .det>div{align-content:center}.ir input{height:36px}.eg{min-height:380px}}
 @media(max-width:899px){
 .seg label,.f,.det div,.tb,.res{background-color:#141b1c;border-color:#263334}
 .f,.det div,.tb,.res{box-shadow:0 10px 26px #0005}
@@ -287,7 +286,7 @@ const O=[];for(let o=1.01;o<=1000;){O.push(o);const p=TK.find(x=>o<x[0]-1e-9)[1]
 const fo=o=>o.toLocaleString("pt-BR",{minimumFractionDigits:o<10?2:o<20?1:0,maximumFractionDigits:2}),fs=v=>v.toLocaleString("pt-BR",{minimumFractionDigits:v%1>.004&&v%1<.996?2:0,maximumFractionDigits:2}),G=$("eG");
 G.insertAdjacentHTML("beforeend",O.map((o,i)=>`<div class="er" data-i="${i}"><span></span><button type="button" data-t="back" aria-label="Back em ${fo(o)}"></button><span>${fo(o)}</span><button type="button" data-t="lay" aria-label="Lay em ${fo(o)}"></button></div>`).join(""));
 const LN=[...G.querySelectorAll("[data-i]")],perto=o=>{let k=0;O.forEach((x,i)=>{if(Math.abs(x-o)<Math.abs(O[k]-o))k=i});return k};
-const vai=o=>{G.scrollTop=LN[perto(o)].offsetTop-G.clientHeight/2+18};
+const vai=o=>{G.scrollTop=LN[perto(o)].offsetTop-G.clientHeight/2+16};
 function tabela(){
   const st=num($("valor").value),od=num($("odd").value),sa=num($("saida").value),lay=tipo()==="lay";let tx=num($("taxa").value);if(!(tx>=0))tx=0;
   const ok=st>0&&od>1&&od<=1000,ls=lay?st/(od-1):st,ie=ok?perto(od):-1,is=ok&&sa>1&&sa<=1000?perto(sa):-1,N=lay?["Lay","Back"]:["Back","Lay"],zero=$("moeda").value+" 0,00";
