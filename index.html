@@ -27,8 +27,8 @@ a{color:inherit;text-decoration:none}
 h2{font-size:clamp(28px,4.4vw,40px);line-height:1.12;letter-spacing:-.02em;font-weight:800;margin:0 0 14px;text-wrap:balance}
 p{margin:0 0 16px;text-wrap:pretty}
 .lead{color:var(--mut);max-width:56ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:12px;background:#2ee6a0;color:#06241a;font-weight:700}
-.btn:hover{background:#5af0b7}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:12px;background:#0f7d53;color:#fff;font-weight:700}
+.btn:hover{background:#12915f}
 :root:not([data-theme=light]) .btn{background:#17614a;color:#eafff6}:root:not([data-theme=light]) .btn:hover{background:#1f7f5e}
 /* topo */
 .topo{position:sticky;top:0;z-index:5;background:#05302a;color:#fff}
@@ -80,9 +80,7 @@ section{padding:84px 0}
 .passos{margin:26px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px 36px}@media(max-width:820px){.passos{grid-template-columns:1fr}}
 .passos li{padding-left:18px;border-left:3px solid var(--gt)}.passos b{display:block}.passos span{color:var(--mut);font-size:16px}
 /* telas */
-.capac{display:none}@media(min-width:900px){.capac{display:block}.capac+.emb{position:relative;z-index:1;margin-top:-14px}
-.capa.capac{height:138px;min-height:0;padding:0 20px;display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;justify-content:center;align-content:start;column-gap:18px;padding-top:9px;text-align:left}
-.capa.capac svg.v{bottom:-42px}.capa.capac .bola{bottom:13px}.capa.capac .logo{grid-row:1/3;width:68px;height:68px;margin:0}.capa.capac h1{font-size:42px;grid-column:2;align-self:end}.capa.capac p{margin:2px 0 0;font-size:16px;grid-column:2}}
+.capac{display:none}@media(min-width:900px){.capac{display:block}.capac{zoom:var(--k,.66)}.capac+.emb{position:relative;z-index:1;margin-top:calc(-38px*var(--k,.66))}}
 .tit h1{font-size:clamp(28px,4.4vw,40px);line-height:1.12;letter-spacing:-.02em;font-weight:800;margin:0;color:var(--gt)}
 .tit{padding-top:34px;max-width:1320px}.cont{position:relative;z-index:1;margin-top:-38px;padding-bottom:48px}.caixa{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:24px 24px 10px}.capa.capag{padding-top:20px}.capa.capag h1{font-size:clamp(34px,9.6vw,56px);color:#fff}
 .emb{display:block;width:100%;height:80vh;border:0;opacity:0}.emb.ok{opacity:1}
@@ -198,16 +196,19 @@ const telas=[...document.querySelectorAll("[data-tela]")],TIT={inicio:"PlacarEV+
 function vestir(q){const d=q.contentDocument;if(R.dataset.theme==="light")d.documentElement.dataset.theme="light";else if(q.dataset.src==="/calculadora/")d.documentElement.dataset.theme="dark";else delete d.documentElement.dataset.theme}
 function abrir(q){if(q.src)return;q.addEventListener("load",()=>{const d=q.contentDocument;
 const e=d.createElement("style");e.textContent="html{overflow-y:hidden}body{min-height:0!important;background:none!important}.top,#tema,.campo,#pciclo,#meses,#curva,#metodos{display:none!important}main{padding-top:20px!important}";if(q.dataset.src==="/calculadora/")e.textContent=e.textContent.replace("main{padding-top:20px!important}","")+"@media(min-width:900px){h1,.nota{display:none!important}body{padding:0 16px 10px!important}html body main{padding:14px 16px 14px!important;row-gap:0!important}.cM{margin-top:10px}}.nota{display:none!important}";d.head.append(e);vestir(q);
-const h=()=>{const v=Math.ceil(d.body.getBoundingClientRect().height);if(v>50)q.style.height=v+"px"};new q.contentWindow.ResizeObserver(h).observe(d.body);h();q.classList.add("ok");if(q.dataset.src==="/ciclos/")pular(q)});q.src=q.dataset.src+"?v="+Math.floor(Date.now()/6e4)}
+const h=()=>{const v=Math.ceil(d.body.getBoundingClientRect().height);if(v>50)q.style.height=v+"px";alturaTopo()};new q.contentWindow.ResizeObserver(h).observe(d.body);h();q.classList.add("ok");if(q.dataset.src==="/ciclos/")pular(q)});q.src=q.dataset.src+"?v="+Math.floor(Date.now()/6e4)}
 // Botões para ir direto a cada ciclo, sempre visíveis abaixo do menu.
 function pular(q){const N=$("pula"),T=document.querySelector(".topo"),A=[...q.contentDocument.querySelectorAll(".cic")];if(A.length<2)return;
 N.innerHTML="<div>"+A.map(a=>`<button type="button">${esc(a.querySelector("h3").textContent)}</button>`).join("")+"</div>";const H=q.contentDocument.querySelector("#pulos");const B=[...N.querySelectorAll("button")];
 const alt=()=>{R.style.setProperty("--topo",T.offsetHeight+"px");return T.offsetHeight+N.offsetHeight},y=a=>q.getBoundingClientRect().top+a.getBoundingClientRect().top;let atual=-2,fixo=-1;["wheel","touchmove","keydown"].forEach(e=>[window,q.contentWindow].forEach(w=>w.addEventListener(e,()=>{fixo=-1},{passive:true})));
 const marca=()=>{if(q.offsetParent===null)return;const l=alt()+40;let k=-1;N.classList.toggle("on",!H||q.getBoundingClientRect().top+H.getBoundingClientRect().bottom<T.offsetHeight);A.forEach((a,i)=>{if(y(a)<=l)k=i});if(fixo>=0)k=fixo;if(k===atual)return;atual=k;B.forEach((b,i)=>i===k?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"));if(k>=0){const b=B[k];N.scrollLeft=b.offsetLeft-N.clientWidth/2+b.offsetWidth/2}};
 window.irCiclo=i=>{fixo=i;scrollTo(0,scrollY+y(A[i])-alt()-12);marca()};B.forEach((b,i)=>b.addEventListener("click",()=>irCiclo(i)));addEventListener("scroll",marca,{passive:true});addEventListener("resize",marca);marca()}
+// Calculadora: o estádio aparece inteiro, do maior tamanho que ainda deixa a calculadora caber na tela.
+const alturaTopo=()=>{const q=document.querySelector('.emb[data-src="/calculadora/"]');if(!q||!q.offsetParent)return;const k=(innerHeight-document.querySelector(".topo").offsetHeight-document.querySelector("footer").offsetHeight-q.offsetHeight)/254;R.style.setProperty("--k",Math.min(1,Math.max(.66,k)).toFixed(3))};
+addEventListener("resize",alturaTopo);
 {const V=document.querySelector(".capa svg.v").outerHTML;document.querySelectorAll(".capac,.capag").forEach((e,n)=>e.insertAdjacentHTML("afterbegin",V.replace(/id="(\w+)"/g,`id="$1k${n}"`).replace(/url\(#(\w+)\)/g,`url(#$1k${n})`).replace(/href="#(\w+)"/g,`href="#$1k${n}"`)))}
 function ir(){let t=location.hash.slice(1);if(!TIT[t])t="inicio";telas.forEach(x=>{x.hidden=x.dataset.tela!==t;if(!x.hidden)x.querySelectorAll(".emb").forEach(abrir)});
-document.querySelectorAll(".menu a").forEach(a=>a.getAttribute("href")==="#"+t?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));document.title=TIT[t];scrollTo(0,0)}
+document.querySelectorAll(".menu a").forEach(a=>a.getAttribute("href")==="#"+t?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));document.title=TIT[t];scrollTo(0,0);alturaTopo()}
 addEventListener("hashchange",ir);ir();
 }
 </script>
