@@ -10,129 +10,105 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://placarev.com.br/logo.png">
 <meta property="og:url" content="https://placarev.com.br/">
+<meta name="theme-color" content="#052c26">
 <link rel="canonical" href="https://placarev.com.br/">
-<link rel="icon" href="logo.png">
+<link rel="icon" href="logo.webp">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="titulo.woff2" as="font" type="font/woff2" crossorigin>
 <script>{let t;try{t=localStorage.getItem("calcTema")}catch(e){}if(t!=="dark")document.documentElement.dataset.theme="light"}</script>
 <style>
-:root{color-scheme:dark;--bg:#0e1013;--card:#16191d;--bd:#2a3037;--ink:#eceff1;--mut:#a3acb4;--g:#2ee6a0;--gt:#2ee6a0;--faixa:#12161a;--bar:#1f5f49;--trk:#23292f}
-:root[data-theme=light]{color-scheme:light;--bg:#eef4f1;--card:#fff;--bd:#d3dfd9;--ink:#14201a;--mut:#53615a;--gt:#0b6e49;--faixa:#e2ece7;--bar:#9fdcc1;--trk:#e1e9e5}
+@font-face{font-family:Titulo;src:url(titulo.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--bg:#0e1211;--card:#161b1a;--bd:#27302d;--ink:#edf2f0;--mut:#9fada7;--gt:#35d79b;--n:#ff7583;--trk:#242c2a;--bt:#17614a;--bh:#1c7358;--ic:#12352a;--ici:#5fe0b0;--sb:none}
+:root[data-theme=light]{color-scheme:light;--bg:#f0f5f2;--card:#fff;--bd:#dbe4df;--ink:#13201a;--mut:#55645c;--gt:#0b7049;--n:#c5303f;--trk:#e6edea;--bt:#0f7d53;--bh:#0c6b47;--ic:#e0f3ea;--ici:#0b7049;--sb:0 1px 2px #0b3d2a0d,0 12px 28px -18px #0b3d2a40}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
-main{flex:1}[data-tela][hidden]{display:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}[hidden]{display:none!important}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--gt);outline-offset:3px}
+p,h1,h2,ol,dl,dd{margin:0}b{font-weight:600}
 .w{max-width:1320px;margin:0 auto;padding:0 16px}
-h2{font-size:clamp(28px,4.4vw,40px);line-height:1.12;letter-spacing:-.02em;font-weight:800;margin:0 0 14px;text-wrap:balance}
-p{margin:0 0 16px;text-wrap:pretty}
-.lead{color:var(--mut);max-width:56ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:12px;background:#0f7d53;color:#fff;font-weight:700}
-.btn:hover{background:#12915f}
-:root:not([data-theme=light]) .btn{background:#17614a;color:#eafff6}:root:not([data-theme=light]) .btn:hover{background:#1f7f5e}
-/* topo */
-.topo{position:sticky;top:0;z-index:5;background:#05302a;color:#fff}
-.topo .w{display:flex;align-items:center;gap:26px;height:62px}
-.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;margin-right:auto}
-.marca img{width:38px;height:38px;border-radius:50%;display:block}.marca b{color:#2ee6a0;font-weight:800}
-.menu{display:flex;gap:26px;font-size:16px;font-weight:600}.menu a{padding:8px 0;color:#d8efe6}.menu a:hover,.menu a[aria-current]{color:#2ee6a0}.menu a[aria-current]{box-shadow:0 3px 0 #2ee6a0}
-.topo :focus-visible,.capa :focus-visible{outline-color:#fff}
-#tema{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid #ffffff4d;background:none;color:#fff;cursor:pointer;padding:0}
-#tema svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#tema .lua{display:none}[data-theme=light] #tema .lua{display:inline}[data-theme=light] #tema .sol{display:none}
-@media(max-width:760px){.topo .w{flex-wrap:wrap;height:auto;gap:0 12px;padding-top:9px}.menu{order:3;width:100%;justify-content:space-between;font-size:clamp(13px,3.8vw,15.5px);gap:8px}.menu a{padding:9px 0 11px}}
-/* capa */
-.capa{position:relative;overflow:hidden;text-align:center;color:#fff;background:linear-gradient(125deg,#066245,#054a45 55%,#04303f);padding:13px 20px 92px;height:264px}
-.capa svg.v{position:absolute;left:0;bottom:0;width:100%;height:364px}
-.capa>*:not(.v){position:relative}
-.capa .bola{position:absolute!important;left:calc(50% - 151px);bottom:55px}
-.capa .logo{width:74px;height:74px;border-radius:50%;display:block;margin:0 auto 5px}
-.capa h1{margin:0;font-size:clamp(34px,10vw,42px);font-weight:900;line-height:1;letter-spacing:-1px;text-shadow:0 3px 10px #0119}.capa h1 b{color:#2ee6a0}
-.capa p{margin:4px auto 0;color:#e4f7ef;font-size:16.5px;text-shadow:0 1px 4px #012}
-/* resultados */
-.painel{position:relative;z-index:1;margin-top:-50px;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:30px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px 44px}
-.painel h2{font-size:19px;letter-spacing:0;margin:0 0 4px;line-height:1.25}
-.total{font-size:clamp(30px,7.8vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--gt);white-space:nowrap}
-.nums{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin:20px 0 26px}
-.nums div{border-top:1px solid var(--bd);padding-top:10px}.nums dt{font-size:13.5px;color:var(--mut)}.nums dd{margin:0;font-size:18px;font-weight:700;white-space:nowrap}
-.painel .btn{width:100%}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;background:var(--bt);color:#fff;font-weight:600;margin-top:auto;transition:background .15s}.btn:hover{background:var(--bh)}
+/* menu */
+.topo{position:sticky;top:0;z-index:5;background:#052c26;color:#fff}
+.topo .w{display:flex;align-items:center;gap:28px;height:62px}
+.marca{display:flex;align-items:center;gap:11px;font:19px/1 Titulo,system-ui,sans-serif;letter-spacing:-.02em;margin-right:auto}
+.marca img,.capa img{border-radius:50%;display:block}.marca b,.capa b{color:#2ee6a0;font-weight:400}
+.menu{display:flex;gap:28px;align-self:stretch;font-size:15.5px;font-weight:500}
+.menu a{display:flex;align-items:center;color:#c9ded6;transition:color .15s}.menu a:hover{color:#fff}.menu a[aria-current]{color:#fff;box-shadow:inset 0 -3px #2ee6a0}
+.topo :focus-visible{outline-color:#fff;outline-offset:-2px}
+#tema{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid #ffffff38;background:none;color:#fff;cursor:pointer;padding:0}#tema:hover{background:#ffffff1a}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.lua,[data-theme=light] .sol{display:none}[data-theme=light] .lua{display:inline}
+/* estadio */
+.capa{height:264px;padding:13px 16px 0;text-align:center;color:#fff;background:#054a45 url(estadio.svg) 0 0/100% 264px}
+.capa img{margin:0 auto 7px;box-shadow:0 4px 16px #0006}
+.capa h1{font:400 clamp(25px,9.6vw,41px)/1 Titulo,system-ui,sans-serif;letter-spacing:-.025em}
+.capa .l{font-size:clamp(20px,7vw,41px);line-height:1.15}
+.capa p{margin-top:9px;font-size:16.5px;line-height:1.3;color:#dcf3ea}
+.capa~div>.sobe,.capa~div>.emb{position:relative;z-index:1;margin-top:-50px}
+/* paineis */
+.q{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:22px 24px 24px;box-shadow:var(--sb)}
+.q h2{font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.painel{padding:28px 30px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px 52px}
+.total{font-size:clamp(32px,8.4vw,44px);font-weight:700;letter-spacing:-.035em;line-height:1.15;color:var(--gt);white-space:nowrap;font-variant-numeric:tabular-nums}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:18px 0 24px}
+.nums div{border-top:1px solid var(--bd);padding:11px 0 13px}.nums dt{font-size:14px;color:var(--mut)}.nums dd{font-size:19px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .graf{display:flex;flex-direction:column}
-.graf svg{width:100%;flex:1;min-height:250px;display:block;overflow:visible}
-.graf p{margin:0;color:var(--mut);font-size:15px}
-.eixo{stroke:var(--bd)}.graf text{fill:var(--mut);font-size:13px}.linha{fill:none;stroke:var(--gt);stroke-width:2.5;stroke-linejoin:round}.area{fill:var(--gt);opacity:.12}.ponto{fill:var(--gt)}
-.graf .nota{font-size:14.5px;color:var(--mut);margin:14px 0 0}
-@media(max-width:820px){.painel{grid-template-columns:1fr;padding:24px 20px}.graf svg{min-height:210px}}
-/* quadros */
-#pc{flex:1;display:flex;flex-direction:column;justify-content:space-between;margin-top:4px}
-.quadros{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.op{grid-column:1/-1}
-.q{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px 24px 24px}
-.q h2{font-size:19px;letter-spacing:0;line-height:1.25;margin:0 0 16px}
-.mr{display:grid;grid-template-columns:118px minmax(0,1fr) 176px;gap:14px;align-items:center;font-size:17.5px;line-height:1.35;padding:6px 0}
-.mr small{display:block;font-size:15px;color:var(--mut);white-space:nowrap}.mr>div:last-child{text-align:right}.mr b{color:var(--gt);white-space:nowrap}.mr b.neg{color:#d0404c}
-.trk{height:16px;border-radius:4px;background:var(--trk);overflow:hidden}.trk i{display:block;height:100%;border-radius:4px;background:var(--gt)}.trk i.neg{background:#d0404c}
-.dw{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px 56px;align-items:center}.dw svg{width:100%;max-width:240px;display:block;margin:0 auto}
-.dw text{fill:var(--ink)}.dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 44px}
-.di{display:flex;align-items:center;gap:10px;font-size:16.5px}.di i{width:14px;height:14px;border-radius:4px;flex:none}.di span{flex:1}.di small{width:32px;text-align:right;color:var(--mut);font-size:14.5px}
-@media(max-width:820px){.quadros{grid-template-columns:1fr}.q{padding:20px 16px}.mr{grid-template-columns:96px minmax(0,1fr) 142px;gap:8px;font-size:16px}.mr small{font-size:13.5px}.dw{grid-template-columns:1fr}.dl{grid-template-columns:1fr}}
-@media(max-width:520px){.mr{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:9px 0}.mr .trk{order:3;grid-column:1/-1;height:12px}.mr small{font-size:14px}}
-/* ciclo */
-section{padding:84px 0}
-@media(max-width:820px){section{padding:60px 0}}
-.passos{margin:26px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px 36px}@media(max-width:820px){.passos{grid-template-columns:1fr}}
-.passos li{padding-left:18px;border-left:3px solid var(--gt)}.passos b{display:block}.passos span{color:var(--mut);font-size:16px}
-/* telas */
-.emb[data-src="/ciclos/"]{position:relative;z-index:1;margin-top:-50px}
-.capac+.emb{position:relative;z-index:1;margin-top:-50px}
-.tit h1{font-size:clamp(28px,4.4vw,40px);line-height:1.12;letter-spacing:-.02em;font-weight:800;margin:0;color:var(--gt)}
-.tit{padding-top:34px;max-width:1320px}.cont{position:relative;z-index:1;margin-top:-50px;padding-bottom:48px}.caixa{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:24px 24px 10px}@media(max-width:480px){.capa.capag p{font-size:15.5px}}.capa.capag h1{font-size:clamp(25px,7.4vw,42px);color:#fff}
+#pc{flex:1;display:flex;flex-direction:column;justify-content:space-between;margin-top:8px}
+.nota{font-size:14px;color:var(--mut);margin-top:16px}
+.quadros{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.op{grid-column:1/-1}.quadros h2{margin-bottom:14px}
+#cv{width:100%;flex:1;min-height:250px;display:block;overflow:visible}
+#cv line{stroke:var(--bd)}#cv text{fill:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}#cv polyline{fill:none;stroke:var(--gt);stroke-width:2.25;stroke-linejoin:round;stroke-linecap:round}#cv circle{fill:var(--gt);stroke:var(--card);stroke-width:2.5}
+#ga stop{stop-color:var(--gt);stop-opacity:.24}#ga stop+stop{stop-opacity:0}
+.mr{display:grid;grid-template-columns:112px minmax(0,1fr) 172px;gap:16px;align-items:center;font-size:17px;line-height:1.35;padding:7px 0}
+.mr small,.di small{font-size:14.5px;color:var(--mut);white-space:nowrap}.mr small{display:block}
+.mr>:last-child{text-align:right;font-variant-numeric:tabular-nums}.mr b{color:var(--gt);white-space:nowrap}.mr b.neg{color:var(--n)}
+.trk{height:10px;border-radius:5px;background:var(--trk);overflow:hidden}.trk i{display:block;height:100%;border-radius:5px;background:var(--gt)}.trk .neg{background:var(--n)}
+.dw{display:grid;grid-template-columns:232px minmax(0,1fr);gap:20px 60px;align-items:center}.dw svg{width:100%;max-width:232px;display:block;margin:0 auto}
+.dw text{fill:var(--ink)}.dw text+text{fill:var(--mut)}
+.dl{columns:2;column-gap:52px}.di{display:flex;align-items:center;gap:11px;padding:7px 0;break-inside:avoid;font-variant-numeric:tabular-nums}.di i{width:10px;height:10px;border-radius:50%;flex:none}.di span{flex:1}.di small{width:32px;text-align:right}
+/* como funciona */
+.como{padding-top:68px;padding-bottom:76px}
+.como h2{font-size:clamp(25px,3.4vw,34px);line-height:1.15;letter-spacing:-.025em;font-weight:700;text-wrap:balance}.como p{color:var(--mut);margin-top:10px}
+.como ol{margin-top:30px;padding:0;list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(3,1fr);gap:24px 44px}
+.como li{counter-increment:p;display:grid;grid-template-columns:auto 1fr;gap:0 16px;line-height:1.45}.como li:before{content:counter(p);grid-row:span 2;font:38px/1 Titulo,system-ui,sans-serif;color:var(--gt);padding-top:3px}.como span{color:var(--mut);font-size:15.5px}
+/* ciclos e calculadora */
 .emb{display:block;width:100%;height:80vh;border:0;opacity:0}.emb.ok{opacity:1}
-@media(max-width:760px){.tit{padding-top:24px}.caixa{padding:16px 16px 6px}.tit h1{font-size:27px}}
-.pula{position:fixed;left:0;right:0;top:var(--topo,62px);z-index:4;background:#064038;border-top:1px solid #ffffff24;box-shadow:0 6px 16px #0003;overflow-x:auto;scrollbar-width:none;visibility:hidden}.pula.on{visibility:visible}
-.pula>div{display:flex;gap:8px;margin:0 auto;padding:9px 16px;width:max-content;min-width:min(100%,1320px)}
-.pula button{font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:40px;padding:0 18px;border-radius:10px;border:1px solid #ffffff40;background:#ffffff1c;color:#fff;cursor:pointer;white-space:nowrap}
-.pula button:hover{background:#ffffff33}.pula button:focus-visible{outline-color:#fff;outline-offset:-3px}.pula button[aria-current]{background:#e9f7f0;border-color:#e9f7f0;color:#06402f}
-@media(max-width:480px){.pula>div{gap:6px;padding:8px 14px}.pula button{font-size:14px;padding:0 10px;flex:1}}
+.pula{position:fixed;left:0;right:0;top:var(--topo,62px);z-index:4;background:#083a33;border-top:1px solid #ffffff1f;box-shadow:0 8px 18px -8px #0006;overflow-x:auto;scrollbar-width:none;visibility:hidden}.pula.on{visibility:visible}
+.pula div{display:flex;gap:8px;margin:0 auto;padding:9px 16px;width:max-content;min-width:min(100%,1320px)}
+.pula button{font:500 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:40px;padding:0 18px;border-radius:9px;border:1px solid #ffffff2e;background:#ffffff14;color:#fff;cursor:pointer;white-space:nowrap}
+.pula button:hover{background:#ffffff2b}.pula button:focus-visible{outline-color:#fff;outline-offset:-3px}.pula [aria-current]{background:#eaf7f1;color:#06402f}
 /* grupos */
-.grupos{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:0}
-.grupos a{display:flex;align-items:center;gap:16px;padding:20px 0;border-top:1px solid var(--bd)}
-.grupos i{flex:none;width:50px;height:50px;border-radius:13px;display:grid;place-items:center;background:#0f3a2b;color:#2ee6a0}[data-theme=light] .grupos i{background:#d3f0e2;color:#0b6e49}
-.grupos svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.grupos b{display:block;font-size:19px;line-height:1.3}.grupos small{font-size:15.5px;color:var(--mut)}
+.cont{padding-bottom:48px}.cont .q{padding:24px 24px 8px}
+.grupos{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.grupos a{display:flex;align-items:center;gap:16px;padding:19px 0;border-top:1px solid var(--bd)}
+.grupos i{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--ic);color:var(--ici)}
+.grupos svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.grupos b{display:block;font-size:18px;line-height:1.3;transition:color .15s}.grupos a:hover b{color:var(--gt)}.grupos small{font-size:15px;color:var(--mut)}
 .grupos .em{grid-column:1/-1;justify-content:center}
-.grupos a:hover b{color:var(--gt)}
-.vip{grid-column:1/-1;display:flex;align-items:center;gap:20px;background:linear-gradient(110deg,#0d5b43,#0a3a3c);color:#fff;border-radius:14px;padding:22px 24px;margin-bottom:22px}
-.grupos .vip i,[data-theme=light] .grupos .vip i{background:#ffffff1f;color:#8fe8c2}.vip div{flex:1}.grupos .vip b{font-size:22px}.grupos .vip small{color:#cdebdf;font-size:16px}
-.vip em{font-style:normal;font-weight:600;border:1px solid #ffffff66;border-radius:99px;padding:5px 14px;font-size:15px;white-space:nowrap}
-
-@media(max-width:700px){.grupos{grid-template-columns:1fr}.vip{padding:18px 14px;gap:12px}.grupos .vip b{font-size:16.5px;white-space:nowrap}.grupos .vip small{font-size:14.5px;display:block;line-height:1.35}.vip em{font-size:12.5px;padding:4px 8px}}
-@media(max-width:700px){.grupos .em{justify-content:flex-start}}
-@media(max-width:430px){.vip{padding:16px 12px;gap:10px}.grupos .vip i{width:42px;height:42px}.vip em{font-size:12px;padding:3px 7px}.grupos .vip small{font-size:13.5px}}
-@media(max-width:370px){.grupos .vip b{white-space:normal}}
-/* rodape */
-footer{background:#05302a;color:#d8efe6;padding:8px 0}footer p{font-size:14.5px;margin:0;max-width:none;text-align:center}
+.vip{grid-column:1/-1;display:flex;align-items:center;gap:18px;background:linear-gradient(110deg,#0d5b43,#0a3a3c);color:#fff;border-radius:10px;padding:20px 24px;margin-bottom:22px}.vip div{flex:1}
+.grupos .vip i{background:#ffffff1c;color:#a5efd0}.grupos .vip b{font-size:21px}.grupos .vip small{color:#cdebdf}
+.vip em{font-style:normal;font-weight:500;border:1px solid #ffffff59;border-radius:99px;padding:5px 14px;font-size:14.5px;white-space:nowrap}
+footer{background:#052c26;color:#c9ded6;padding:9px 16px;font-size:14px;text-align:center}
+@media(max-width:820px){.painel,.quadros,.como ol{grid-template-columns:1fr}.painel{padding:22px 20px}.q:not(.painel){padding:20px 18px}#cv{min-height:210px}.mr{grid-template-columns:96px minmax(0,1fr) 142px;gap:10px;font-size:16px}.dw{grid-template-columns:1fr}.dl{columns:1}.como{padding-top:48px;padding-bottom:56px}}
+@media(max-width:760px){.topo .w{flex-wrap:wrap;height:auto;gap:0 12px;padding-top:9px}.menu{order:3;width:100%;justify-content:space-between;font-size:clamp(13.5px,3.9vw,15.5px);gap:8px}.menu a{padding:9px 0 12px}}
+@media(max-width:700px){.grupos{grid-template-columns:1fr}.grupos .em{justify-content:flex-start}.cont .q{padding:16px 16px 4px}.vip{padding:16px 14px;gap:12px;margin-bottom:14px}.grupos .vip b{font-size:16.5px}.grupos .vip small{font-size:13.5px;white-space:nowrap}.grupos .vip i{width:42px;height:42px}.vip em{font-size:12.5px;padding:3px 9px}}
+@media(max-width:520px){.mr{grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;padding:10px 0}.mr .trk{order:3;grid-column:1/-1;height:8px}.capa p{font-size:15.5px}.pula div{gap:6px;padding:8px 14px}.pula button{font-size:14px;padding:0 10px;flex:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header class="topo"><div class="w">
-<a class="marca" href="#inicio"><img src="logo.png" alt="" width="38" height="38"><span>Placar<b>EV+</b></span></a>
+<a class="marca" href="#inicio"><img src="logo.webp" alt="" width="38" height="38"><span>Placar<b>EV+</b></span></a>
 <nav class="menu" aria-label="Menu"><a href="#inicio">Início</a><a href="#ciclos">Ciclos</a><a href="#calculadora">Calculadora</a><a href="#contato">Contato</a></nav>
-<button type="button" id="tema" aria-label="Mudar para a versão clara"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sol"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.700 1.700M5.300 18.700 7 17M17 7l1.700-1.700"/></g><path class="lua" d="M20 14.5A8.3 8.3 0 0 1 9.5 4 8.3 8.3 0 1 0 20 14.5z"/></svg></button>
+<button type="button" id="tema"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><g class="sol"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></g><path class="lua" d="M20 14.5A8.3 8.3 0 0 1 9.5 4 8.3 8.3 0 1 0 20 14.5z"/></svg></button>
 </div></header>
 <main>
+<div class="capa"><img src="logo.webp" alt="" width="74" height="74"><h1 id="ct">Placar<b>EV+</b></h1><p id="cs">Análises e Dados sobre Futebol.</p></div>
 <div data-tela="inicio">
-<div class="capa">
-<svg class="v" aria-hidden="true"><defs><pattern id="cr" width="114" height="34.400" patternUnits="userSpaceOnUse" y="162"><path d="M-2.1 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M-3.0 10.2q3-7 6 0z" fill="#2ee6a0" opacity="0.58"/><path d="M5.0 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M4.1 10.2q3-7 6 0z" fill="#0a7d5a" opacity="0.64"/><path d="M12.2 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M11.2 10.2q3-7 6 0z" fill="#2ee6a0" opacity="0.45"/><path d="M19.3 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M18.4 10.2q3-7 6 0z" fill="#2ee6a0" opacity="0.64"/><path d="M26.4 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M25.5 10.2q3-7 6 0z" fill="#fff" opacity="0.88"/><path d="M33.5 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M32.6 10.2q3-7 6 0z" fill="#2ee6a0" opacity="0.53"/><path d="M40.6 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M39.8 10.2q3-7 6 0z" fill="#ff5577" opacity="0.62"/><path d="M47.8 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M46.9 10.2q3-7 6 0z" fill="#2ee6a0" opacity="0.90"/><path d="M54.9 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M54.0 10.2q3-7 6 0z" fill="#fff" opacity="0.53"/><path d="M62.0 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M61.1 10.2q3-7 6 0z" fill="#2ee6a0" opacity="0.90"/><path d="M69.2 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M68.2 10.2q3-7 6 0z" fill="#fff" opacity="0.88"/><path d="M76.3 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M75.4 10.2q3-7 6 0z" fill="#2ee6a0" opacity="0.50"/><path d="M83.4 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M82.5 10.2q3-7 6 0z" fill="#fff" opacity="0.78"/><path d="M90.5 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M89.6 10.2q3-7 6 0z" fill="#0a7d5a" opacity="0.98"/><path d="M97.7 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M96.8 10.2q3-7 6 0z" fill="#fff" opacity="0.45"/><path d="M104.8 4.0a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M103.9 10.2q3-7 6 0z" fill="#ff5577" opacity="0.60"/><path d="M1.5 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M0.6 18.8q3-7 6 0z" fill="#8fe9c8" opacity="0.70"/><path d="M8.6 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M7.7 18.8q3-7 6 0z" fill="#2ee6a0" opacity="0.55"/><path d="M15.7 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M14.8 18.8q3-7 6 0z" fill="#fff" opacity="0.45"/><path d="M22.8 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M21.9 18.8q3-7 6 0z" fill="#ff5577" opacity="0.90"/><path d="M30.0 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M29.1 18.8q3-7 6 0z" fill="#2ee6a0" opacity="0.95"/><path d="M37.1 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M36.2 18.8q3-7 6 0z" fill="#ff5577" opacity="0.82"/><path d="M44.2 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M43.3 18.8q3-7 6 0z" fill="#fff" opacity="0.91"/><path d="M51.3 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M50.4 18.8q3-7 6 0z" fill="#ff5577" opacity="0.52"/><path d="M58.5 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M57.6 18.8q3-7 6 0z" fill="#8fe9c8" opacity="0.76"/><path d="M65.6 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M64.7 18.8q3-7 6 0z" fill="#8fe9c8" opacity="0.67"/><path d="M72.7 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M71.8 18.8q3-7 6 0z" fill="#2ee6a0" opacity="0.58"/><path d="M79.8 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M78.9 18.8q3-7 6 0z" fill="#2ee6a0" opacity="0.45"/><path d="M87.0 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M86.1 18.8q3-7 6 0z" fill="#8fe9c8" opacity="0.78"/><path d="M94.1 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M93.2 18.8q3-7 6 0z" fill="#fff" opacity="0.71"/><path d="M101.2 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M100.3 18.8q3-7 6 0z" fill="#0a7d5a" opacity="0.68"/><path d="M108.3 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M107.4 18.8q3-7 6 0z" fill="#fff" opacity="0.49"/><path d="M-5.7 12.6a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M-6.6 18.8q3-7 6 0z" fill="#fff" opacity="0.49"/><path d="M-2.1 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M-3.0 27.4q3-7 6 0z" fill="#0a7d5a" opacity="0.52"/><path d="M5.0 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M4.1 27.4q3-7 6 0z" fill="#8fe9c8" opacity="0.95"/><path d="M12.2 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M11.2 27.4q3-7 6 0z" fill="#0a7d5a" opacity="0.78"/><path d="M19.3 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M18.4 27.4q3-7 6 0z" fill="#fff" opacity="0.51"/><path d="M26.4 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M25.5 27.4q3-7 6 0z" fill="#8fe9c8" opacity="0.85"/><path d="M33.5 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M32.6 27.4q3-7 6 0z" fill="#fff" opacity="0.78"/><path d="M40.6 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M39.8 27.4q3-7 6 0z" fill="#2ee6a0" opacity="0.94"/><path d="M47.8 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M46.9 27.4q3-7 6 0z" fill="#2ee6a0" opacity="0.90"/><path d="M54.9 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M54.0 27.4q3-7 6 0z" fill="#0a7d5a" opacity="0.54"/><path d="M62.0 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M61.1 27.4q3-7 6 0z" fill="#ff5577" opacity="0.77"/><path d="M69.2 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M68.2 27.4q3-7 6 0z" fill="#2ee6a0" opacity="0.47"/><path d="M76.3 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M75.4 27.4q3-7 6 0z" fill="#2ee6a0" opacity="0.57"/><path d="M83.4 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M82.5 27.4q3-7 6 0z" fill="#2ee6a0" opacity="0.43"/><path d="M90.5 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M89.6 27.4q3-7 6 0z" fill="#0a7d5a" opacity="0.45"/><path d="M97.7 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M96.8 27.4q3-7 6 0z" fill="#fff" opacity="0.84"/><path d="M104.8 21.2a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M103.9 27.4q3-7 6 0z" fill="#fff" opacity="0.41"/><path d="M1.5 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M0.6 36.0q3-7 6 0z" fill="#fff" opacity="0.59"/><path d="M8.6 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M7.7 36.0q3-7 6 0z" fill="#2ee6a0" opacity="0.87"/><path d="M15.7 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M14.8 36.0q3-7 6 0z" fill="#8fe9c8" opacity="0.92"/><path d="M22.8 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M21.9 36.0q3-7 6 0z" fill="#ff5577" opacity="0.81"/><path d="M30.0 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M29.1 36.0q3-7 6 0z" fill="#2ee6a0" opacity="0.58"/><path d="M37.1 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M36.2 36.0q3-7 6 0z" fill="#2ee6a0" opacity="0.94"/><path d="M44.2 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M43.3 36.0q3-7 6 0z" fill="#fff" opacity="0.48"/><path d="M51.3 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M50.4 36.0q3-7 6 0z" fill="#8fe9c8" opacity="0.76"/><path d="M58.5 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M57.6 36.0q3-7 6 0z" fill="#2ee6a0" opacity="0.60"/><path d="M65.6 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M64.7 36.0q3-7 6 0z" fill="#2ee6a0" opacity="0.62"/><path d="M72.7 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M71.8 36.0q3-7 6 0z" fill="#8fe9c8" opacity="0.50"/><path d="M79.8 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M78.9 36.0q3-7 6 0z" fill="#fff" opacity="1.00"/><path d="M87.0 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M86.1 36.0q3-7 6 0z" fill="#ff5577" opacity="0.46"/><path d="M94.1 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M93.2 36.0q3-7 6 0z" fill="#2ee6a0" opacity="0.65"/><path d="M101.2 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M100.3 36.0q3-7 6 0z" fill="#2ee6a0" opacity="0.47"/><path d="M108.3 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M107.4 36.0q3-7 6 0z" fill="#2ee6a0" opacity="0.43"/><path d="M-5.7 29.799999999999997a2.1 2.1 0 1 0 4.200 0a2.1 2.1 0 1 0-4.200 0M-6.6 36.0q3-7 6 0z" fill="#2ee6a0" opacity="0.43"/></pattern><linearGradient id="be" x2="0" y2="1"><stop stop-color="#dffff2" stop-opacity=".3"/><stop offset=".9" stop-color="#dffff2" stop-opacity="0"/></linearGradient><linearGradient id="gs" x2="0" y2="1"><stop stop-color="#0a6548"/><stop offset="1" stop-color="#12a06d"/></linearGradient><radialGradient id="sh"><stop stop-color="#032b2a" stop-opacity=".92"/><stop offset=".55" stop-color="#032b2a" stop-opacity=".7"/><stop offset="1" stop-color="#032b2a" stop-opacity="0"/></radialGradient></defs>
-<rect y="162" width="100%" height="110" fill="#022a2b" opacity=".55"/><rect y="162" width="100%" height="110" fill="url(#cr)" opacity=".34"/><path d="M0 162H4000" stroke="#2ee6a0" stroke-width="1.500" opacity=".5"/>
-<svg x="50%" overflow="visible"><path d="M-178 212V186" stroke="#fff" stroke-width="1.300" opacity=".55"/><path d="M-178 186q7-4 12 0t11 0v11q-6 4-11 0t-12 0z" fill="#2ee6a0" opacity=".7"/><path d="M150 204V178" stroke="#fff" stroke-width="1.300" opacity=".55"/><path d="M150 178q7-4 12 0t11 0v11q-6 4-11 0t-12 0z" fill="#ff5577" opacity=".7"/><path d="M-330 234V208" stroke="#fff" stroke-width="1.300" opacity=".55"/><path d="M-330 208q7-4 12 0t11 0v11q-6 4-11 0t-12 0z" fill="#ff5577" opacity=".7"/><path d="M320 240V214" stroke="#fff" stroke-width="1.300" opacity=".55"/><path d="M320 214q7-4 12 0t11 0v11q-6 4-11 0t-12 0z" fill="#2ee6a0" opacity=".7"/><path d="M-560 214V188" stroke="#fff" stroke-width="1.300" opacity=".55"/><path d="M-560 188q7-4 12 0t11 0v11q-6 4-11 0t-12 0z" fill="#2ee6a0" opacity=".7"/><path d="M580 220V194" stroke="#fff" stroke-width="1.300" opacity=".55"/><path d="M580 194q7-4 12 0t11 0v11q-6 4-11 0t-12 0z" fill="#ff5577" opacity=".7"/><g transform="translate(-150 106)"><path d="M-9 14L-1 190H91L9 14z" fill="url(#be)"/><g fill="#f2fffa"><circle cx="-12" cy="6" r="2.300"/><circle cx="-12" cy="13.5" r="2.300"/><circle cx="-4" cy="6" r="2.300"/><circle cx="-4" cy="13.5" r="2.300"/><circle cx="4" cy="6" r="2.300"/><circle cx="4" cy="13.5" r="2.300"/><circle cx="12" cy="6" r="2.300"/><circle cx="12" cy="13.5" r="2.300"/></g></g><g transform="translate(150 106)"><path d="M-9 14L-91 190H1L9 14z" fill="url(#be)"/><g fill="#f2fffa"><circle cx="-12" cy="6" r="2.300"/><circle cx="-12" cy="13.5" r="2.300"/><circle cx="-4" cy="6" r="2.300"/><circle cx="-4" cy="13.5" r="2.300"/><circle cx="4" cy="6" r="2.300"/><circle cx="4" cy="13.5" r="2.300"/><circle cx="12" cy="6" r="2.300"/><circle cx="12" cy="13.5" r="2.300"/></g></g><g transform="translate(-440 106)"><path d="M-9 14L14 190H106L9 14z" fill="url(#be)"/><g fill="#f2fffa"><circle cx="-12" cy="6" r="2.300"/><circle cx="-12" cy="13.5" r="2.300"/><circle cx="-4" cy="6" r="2.300"/><circle cx="-4" cy="13.5" r="2.300"/><circle cx="4" cy="6" r="2.300"/><circle cx="4" cy="13.5" r="2.300"/><circle cx="12" cy="6" r="2.300"/><circle cx="12" cy="13.5" r="2.300"/></g></g><g transform="translate(440 106)"><path d="M-9 14L-106 190H-14L9 14z" fill="url(#be)"/><g fill="#f2fffa"><circle cx="-12" cy="6" r="2.300"/><circle cx="-12" cy="13.5" r="2.300"/><circle cx="-4" cy="6" r="2.300"/><circle cx="-4" cy="13.5" r="2.300"/><circle cx="4" cy="6" r="2.300"/><circle cx="4" cy="13.5" r="2.300"/><circle cx="12" cy="6" r="2.300"/><circle cx="12" cy="13.5" r="2.300"/></g></g><g transform="translate(-760 106)"><path d="M-9 14L14 190H106L9 14z" fill="url(#be)"/><g fill="#f2fffa"><circle cx="-12" cy="6" r="2.300"/><circle cx="-12" cy="13.5" r="2.300"/><circle cx="-4" cy="6" r="2.300"/><circle cx="-4" cy="13.5" r="2.300"/><circle cx="4" cy="6" r="2.300"/><circle cx="4" cy="13.5" r="2.300"/><circle cx="12" cy="6" r="2.300"/><circle cx="12" cy="13.5" r="2.300"/></g></g><g transform="translate(760 106)"><path d="M-9 14L-106 190H-14L9 14z" fill="url(#be)"/><g fill="#f2fffa"><circle cx="-12" cy="6" r="2.300"/><circle cx="-12" cy="13.5" r="2.300"/><circle cx="-4" cy="6" r="2.300"/><circle cx="-4" cy="13.5" r="2.300"/><circle cx="4" cy="6" r="2.300"/><circle cx="4" cy="13.5" r="2.300"/><circle cx="12" cy="6" r="2.300"/><circle cx="12" cy="13.5" r="2.300"/></g></g><ellipse cy="226" rx="185" ry="70" fill="url(#sh)"/></svg>
-<rect y="272" width="100%" height="12" fill="#041a16"/><path d="M0 272H4000" stroke="#2ee6a0" stroke-width="1.500"/><rect y="284" width="100%" height="80" fill="url(#gs)"/>
-<svg x="50%" overflow="visible"><g fill="#3dffb0" opacity=".14"><path d="M-1380 284h46L-3468 364H-3588z"/><path d="M-1288 284h46L-3229 364H-3349z"/><path d="M-1196 284h46L-2990 364H-3110z"/><path d="M-1104 284h46L-2751 364H-2870z"/><path d="M-1012 284h46L-2512 364H-2631z"/><path d="M-920 284h46L-2272 364H-2392z"/><path d="M-828 284h46L-2033 364H-2153z"/><path d="M-736 284h46L-1794 364H-1914z"/><path d="M-644 284h46L-1555 364H-1674z"/><path d="M-552 284h46L-1316 364H-1435z"/><path d="M-460 284h46L-1076 364H-1196z"/><path d="M-368 284h46L-837 364H-957z"/><path d="M-276 284h46L-598 364H-718z"/><path d="M-184 284h46L-359 364H-478z"/><path d="M-92 284h46L-120 364H-239z"/><path d="M0 284h46L120 364H0z"/><path d="M92 284h46L359 364H239z"/><path d="M184 284h46L598 364H478z"/><path d="M276 284h46L837 364H718z"/><path d="M368 284h46L1076 364H957z"/><path d="M460 284h46L1316 364H1196z"/><path d="M552 284h46L1555 364H1435z"/><path d="M644 284h46L1794 364H1674z"/><path d="M736 284h46L2033 364H1914z"/><path d="M828 284h46L2272 364H2153z"/><path d="M920 284h46L2512 364H2392z"/><path d="M1012 284h46L2751 364H2631z"/><path d="M1104 284h46L2990 364H2870z"/><path d="M1196 284h46L3229 364H3110z"/><path d="M1288 284h46L3468 364H3349z"/></g><g fill="none" stroke="#fff"><path d="M-2000 302H2000" stroke-width="2" opacity=".85"/><path d="M92 302l-9 9h102l-9-9" stroke-width="1.600" opacity=".8"/><path d="M116.1 277V302M121.2 277V302M126.3 277V302M131.4 277V302M136.6 277V302M141.7 277V302M146.8 277V302M151.9 277V302M111.0 282.0H157.0M111.0 287.0H157.0M111.0 292.0H157.0M111.0 297.0H157.0" stroke-width=".6" opacity=".55"/><path d="M111.0 302V277H157.0V302" stroke-width="2.700" stroke-linecap="round" stroke-linejoin="round"/></g><ellipse cx="-139" cy="309" rx="11" ry="2.500" fill="#00150f" opacity=".5"/></svg></svg>
-<img class="bola" src="links/logo-bola.png" alt="" width="20" height="20">
-<img class="logo" src="logo.png" alt="Logo do PlacarEV+: bola de futebol sobre o gol com barras verdes e vermelhas" width="150" height="150">
-<h1>Placar<b>EV+</b></h1>
-<p>Análises e Dados sobre Futebol.</p>
-</div>
-<div class="w"><div class="painel">
-<div><h2>Lucro Total dos Ciclos</h2><div class="total" id="lp"></div>
+<div class="w sobe"><div class="q painel">
+<div class="graf"><h2>Lucro Total dos Ciclos</h2><div class="total" id="lp"></div>
 <dl class="nums"><div><dt>Tx. de Acerto</dt><dd id="acc"></dd></div><div><dt>Entradas</dt><dd id="n"></dd></div><div><dt>Saques</dt><dd id="sq"></dd></div><div><dt>Ciclos Completos</dt><dd id="cc"></dd></div></dl>
 <a class="btn" href="#ciclos">Ver Todos os Ciclos</a></div>
 <div class="graf"><h2>Lucro por Ciclo</h2><div id="pc"></div><p class="nota" id="upd"></p></div>
@@ -142,75 +118,75 @@ footer{background:#05302a;color:#d8efe6;padding:8px 0}footer p{font-size:14.5px;
 <div class="q"><h2>Lucro por Mês</h2><div id="pm"></div></div>
 <div class="q op"><h2>Entradas por Operação</h2><div class="dw"><svg id="dn" viewBox="0 0 200 200" role="img" aria-label="Entradas por operação"></svg><div class="dl" id="dl"></div></div></div>
 </div></div>
-<section><div class="w">
+<section class="w como">
 <h2>Como Funciona um Ciclo de Alavancagem</h2>
-<p class="lead">O ciclo é dividido em rodadas. A meta de cada rodada é dobrar a stake.</p>
-<ul class="passos">
+<p>O ciclo é dividido em rodadas. A meta de cada rodada é dobrar a stake.</p>
+<ol>
 <li><b>Bateu a meta, a rodada termina.</b><span>O lucro da rodada chegou ao valor da stake.</span></li>
 <li><b>Uma parte é sacada.</b><span>O dinheiro do saque sai do ciclo.</span></li>
 <li><b>O que sobra vira a próxima stake.</b><span>E começa a rodada seguinte, até fechar o ciclo.</span></li>
-</ul>
-</div></section>
+</ol>
+</section>
 </div>
-<div data-tela="ciclos" hidden><div class="capa capag"><img class="bola" src="links/logo-bola.png" alt="" width="20" height="20"><img class="logo" src="logo.png" alt="" width="150" height="150"><h1>Ciclos de Alavancagem</h1><p>Resultados e entradas de cada ciclo.</p></div><nav class="pula" id="pula" aria-label="Ir para o ciclo"></nav><iframe class="emb" data-src="/ciclos/" title="Todos os ciclos com as entradas"></iframe></div>
-<div data-tela="calculadora" hidden><div class="capa capac" id="capac"><img class="bola" src="links/logo-bola.png" alt="" width="20" height="20"><img class="logo" src="logo.png" alt="" width="150" height="150"><h1>Calculadora<b>EV+</b></h1></div><iframe class="emb" data-src="/calculadora/" title="Calculadora EV+"></iframe></div>
-<div data-tela="contato" hidden><div class="capa capag"><img class="bola" src="links/logo-bola.png" alt="" width="20" height="20"><img class="logo" src="logo.png" alt="" width="150" height="150"><h1>Grupos e Contato</h1><p>Acompanhe o PlacarEV+.</p></div>
-<div class="w cont"><div class="caixa">
+<div data-tela="ciclos" hidden><nav class="pula" id="pula" aria-label="Ir para o ciclo"></nav><iframe class="emb" data-src="/ciclos/" title="Todos os ciclos com as entradas"></iframe></div>
+<div data-tela="calculadora" hidden><iframe class="emb" data-src="/calculadora/" title="Calculadora EV+"></iframe></div>
+<div data-tela="contato" hidden><div class="w sobe cont"><div class="q">
 <div class="grupos">
 <div class="vip"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l4 4 4-7 4 7 4-4-2 10H6z"/></svg></i><div><b>Grupo VIP Discord</b><small>Comunidade PlacarEV+.</small></div><em>Em breve</em></div>
 <a href="https://t.me/placarev_free" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 4 3z"/><path d="M9 13l12-9"/></svg></i><span><b>Grupo Telegram</b><small>Canal aberto no Telegram.</small></span></a>
-<a href="https://chat.whatsapp.com/JY2qxYnPcYmEy5kPqOo7z8" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.700 13.600L3 21l4.500-1.200A9 9 0 1 0 12 3z"/><path d="M8.500 10h7M8.500 14h4.500"/></svg></i><span><b>Grupo WhatsApp</b><small>Entre no grupo aberto.</small></span></a>
-<a href="https://www.instagram.com/placar.ev/" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M16.800 7.200h.01"/></svg></i><span><b>Instagram</b><small>@placar.ev</small></span></a>
-<a href="https://www.youtube.com/@placarev" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></i><span><b>YouTube</b><small>Vídeos do PlacarEV+.</small></span></a>
-<a class="em" href="mailto:contato@placarev.com.br"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.500l8 6 8-6"/></svg></i><span><b>E-mail</b><small>contato@placarev.com.br</small></span></a>
+<a href="https://chat.whatsapp.com/JY2qxYnPcYmEy5kPqOo7z8" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M8.5 10h7M8.5 14h4.5"/></svg></i><span><b>Grupo WhatsApp</b><small>Entre no grupo aberto.</small></span></a>
+<a href="https://www.instagram.com/placar.ev/" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M16.8 7.2h.01"/></svg></i><span><b>Instagram</b><small>@placar.ev</small></span></a>
+<a href="https://www.youtube.com/@placarev" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></i><span><b>YouTube</b><small>Vídeos do PlacarEV+.</small></span></a>
+<a class="em" href="mailto:contato@placarev.com.br"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 6 8-6"/></svg></i><span><b>E-mail</b><small>contato@placarev.com.br</small></span></a>
 </div></div></div></div>
 </main>
-<footer><div class="w"><p>Resultados passados não garantem resultados futuros. Trading esportivo envolve risco de perda.</p></div></footer>
+<footer>Resultados passados não garantem resultados futuros. Trading esportivo envolve risco de perda.</footer>
 <script>
 {
-// Números de reserva. Os atuais são lidos da página /ciclos, que se atualiza sozinha.
-const RES={"upd":"2026-12-26T07:13:01.337Z","T":{"n":623,"ab":0,"g":524,"r":98,"lp":53617.8657,"acc":0.8424,"roi":0.0378,"epd":7.506,"dias":83,"ciclos":5,"completos":4,"saque":50708.0516},"curve":[["2026-07-27",46.29],["2026-07-28",102.47],["2026-07-29",408.14],["2026-07-30",344.88],["2026-07-31",412.04],["2026-08-01",505.09],["2026-08-02",598.74],["2026-08-03",710.8],["2026-08-04",889.24],["2026-08-05",1159.42],["2026-08-06",1550.95],["2026-08-07",1875.04],["2026-08-08",1654.47],["2026-08-09",2042.41],["2026-08-10",2218.21],["2026-08-11",2688.01],["2026-08-12",3049.1],["2026-08-15",3505.2],["2026-08-16",3690.83],["2026-08-17",4651.65],["2026-08-18",4898.83],["2026-08-19",5783.35],["2026-08-20",6179.92],["2026-08-21",7182.7],["2026-08-22",7425.24],["2026-08-23",6888.14],["2026-08-24",8446.64],["2026-08-26",10334.02],["2026-08-27",10589.02],["2026-08-28",10964.13],["2026-08-29",11234.74],["2026-08-30",11681.66],["2026-08-31",12023.37],["2026-09-02",12283.84],["2026-09-03",12582.89],["2026-09-09",12936.49],["2026-09-10",13353.67],["2026-09-11",13787.57],["2026-09-12",14181.65],["2026-09-13",14807.7],["2026-09-14",15324.24],["2026-09-15",15640.84],["2026-09-16",16171.52],["2026-09-17",17941.62],["2026-09-18",19144],["2026-09-19",20806.96],["2026-09-20",22204.17],["2026-09-21",22474.91],["2026-09-26",22802.45],["2026-09-27",22976.3],["2026-11-20",23734.51],["2026-11-21",24090.32],["2026-11-22",25066.63],["2026-11-23",26106.89],["2026-11-24",26437.63],["2026-11-25",27372.26],["2026-11-26",27731.65],["2026-11-27",28330.24],["2026-11-28",28955.23],["2026-11-29",30995.24],["2026-11-30",30607.71],["2026-12-01",31261.36],["2026-12-02",33971.95],["2026-12-03",33901.03],["2026-12-04",34695.72],["2026-12-05",36548],["2026-12-06",36723.09],["2026-12-07",37049.81],["2026-12-08",37408.86],["2026-12-09",37790.33],["2026-12-10",39224.4],["2026-12-11",39456.97],["2026-12-12",41078.98],["2026-12-13",42410.35],["2026-12-14",42618.07],["2026-12-15",43070.64],["2026-12-16",44048.67],["2026-12-17",45286.46],["2026-12-18",46415.84],["2026-12-19",49884.01],["2026-12-20",53131.66],["2026-12-21",53381.95],["2026-12-23",53617.87]],"C":[{"nome":"Ciclo 1","status":"encerrado","stake":500.0,"taxa":2.8,"rodadas":7,"rodAtual":7,"ini":"2026-07-27","fim":"2026-08-26","n":157,"g":133,"r":24,"lp":10334.0247,"acc":0.8471,"roi":0.031,"epd":5.6071,"dias":28,"saque":10234.0247,"R":[{"n":1,"rs":500.0,"alvo":1000.0,"res":1027.2298,"lp":527.2298,"saquePct":50,"saque":527.2298,"ok":true,"ent":18},{"n":2,"rs":500.0,"alvo":1000.0,"res":1064.4889,"lp":564.4889,"saquePct":25,"saque":314.4889,"ok":true,"ent":18},{"n":3,"rs":750,"alvo":1500,"res":1533.3183,"lp":783.3183,"saquePct":33.3333,"saque":533.3183,"ok":true,"ent":12},{"n":4,"rs":1000.0,"alvo":2000.0,"res":2069.9224,"lp":1069.9224,"saquePct":25,"saque":569.9224,"ok":true,"ent":24},{"n":5,"rs":1500.0,"alvo":3000.0,"res":3125.6879,"lp":1625.6879,"saquePct":33.3333,"saque":1125.688,"ok":true,"ent":19},{"n":6,"rs":2000.0,"alvo":4000.0,"res":4231.5314,"lp":2231.5314,"saquePct":25,"saque":1231.5314,"ok":true,"ent":27},{"n":7,"rs":3000.0,"alvo":6000.0,"res":6531.846,"lp":3531.846,"saquePct":90,"saque":5931.846,"ok":true,"ent":39}]},{"nome":"Ciclo 2","status":"encerrado","stake":500.0,"taxa":2.8,"rodadas":7,"rodAtual":7,"ini":"2026-08-27","fim":"2026-09-19","n":125,"g":106,"r":19,"lp":10081.3278,"acc":0.848,"roi":0.0431,"epd":6.9444,"dias":18,"saque":9988.7378,"R":[{"n":1,"rs":500.0,"alvo":1000.0,"res":1041.8544,"lp":541.8544,"saquePct":50,"saque":541.8544,"ok":true,"ent":14},{"n":2,"rs":500.0,"alvo":1000.0,"res":1044.7626,"lp":544.7626,"saquePct":25,"saque":294.7626,"ok":true,"ent":16},{"n":3,"rs":750,"alvo":1500,"res":1576.7026,"lp":826.7026,"saquePct":33.3333,"saque":576.7026,"ok":true,"ent":16},{"n":4,"rs":1000.0,"alvo":2000.0,"res":2106.3239,"lp":1106.3239,"saquePct":25,"saque":606.3239,"ok":true,"ent":13},{"n":5,"rs":1500.0,"alvo":3000.0,"res":3161.0994,"lp":1661.0994,"saquePct":33.3333,"saque":1161.0994,"ok":true,"ent":21},{"n":6,"rs":2000.0,"alvo":4000.0,"res":4193.997,"lp":2193.997,"saquePct":25,"saque":1193.997,"ok":true,"ent":35},{"n":7,"rs":3000.0,"alvo":6000.0,"res":6206.588,"lp":3206.588,"saquePct":90.1235,"saque":5613.998,"ok":true,"ent":10}]},{"nome":"Ciclo 3","status":"encerrado","stake":750,"taxa":2.8,"rodadas":8,"rodAtual":8,"ini":"2026-09-19","fim":"2026-12-05","n":176,"g":146,"r":29,"lp":16124.1318,"acc":0.8343,"roi":0.0334,"epd":8.381,"dias":21,"saque":16274.1318,"R":[{"n":1,"rs":750,"alvo":1500,"res":1580.9433,"lp":830.9433,"saquePct":33.3333,"saque":580.9433,"ok":true,"ent":22},{"n":2,"rs":1000.0,"alvo":2000.0,"res":2116.4615,"lp":1116.4615,"saquePct":25,"saque":616.4615,"ok":true,"ent":18},{"n":3,"rs":1500.0,"alvo":3000.0,"res":3114.4748,"lp":1614.4748,"saquePct":33.3333,"saque":1114.4748,"ok":true,"ent":12},{"n":4,"rs":2000.0,"alvo":4000.0,"res":4032.4573,"lp":2032.4573,"saquePct":50,"saque":2032.4573,"ok":true,"ent":22},{"n":5,"rs":2000.0,"alvo":4000.0,"res":4169.8235,"lp":2169.8235,"saquePct":37.5,"saque":1669.8235,"ok":true,"ent":17},{"n":6,"rs":2500.0,"alvo":5000.0,"res":5065.5287,"lp":2565.5286,"saquePct":50,"saque":2565.5286,"ok":true,"ent":39},{"n":7,"rs":2500.0,"alvo":5000.0,"res":5012.5347,"lp":2512.5347,"saquePct":40,"saque":2012.5347,"ok":true,"ent":18},{"n":8,"rs":3000.0,"alvo":6000.0001,"res":6281.9081,"lp":3281.9081,"saquePct":90,"saque":5681.9081,"ok":true,"ent":28}]},{"nome":"Ciclo 4","status":"encerrado","stake":750,"taxa":5,"rodadas":8,"rodAtual":8,"ini":"2026-12-05","fim":"2026-12-20","n":153,"g":129,"r":24,"lp":16461.1573,"acc":0.8431,"roi":0.0461,"epd":9.5625,"dias":16,"saque":14211.1573,"R":[{"n":1,"rs":750,"alvo":1500,"res":1542.639,"lp":792.639,"saquePct":33.3333,"saque":542.639,"ok":true,"ent":34},{"n":2,"rs":1000.0,"alvo":2000.0,"res":2040.889,"lp":1040.889,"saquePct":25,"saque":540.8889,"ok":true,"ent":15},{"n":3,"rs":1500.0,"alvo":3000.0,"res":3099.7765,"lp":1599.7765,"saquePct":33.3333,"saque":1099.7765,"ok":true,"ent":19},{"n":4,"rs":2000.0,"alvo":4000.0,"res":4227.5598,"lp":2227.5598,"saquePct":50,"saque":2227.5598,"ok":true,"ent":19},{"n":5,"rs":2000.0,"alvo":4000.0,"res":4000.6544,"lp":2000.6544,"saquePct":37.5,"saque":1500.6544,"ok":true,"ent":25},{"n":6,"rs":2500.0,"alvo":5000.0,"res":5156.1121,"lp":2656.1121,"saquePct":50,"saque":2656.1121,"ok":true,"ent":17},{"n":7,"rs":2500.0,"alvo":5000.0,"res":5288.6293,"lp":2788.6292,"saquePct":40,"saque":2288.6292,"ok":true,"ent":13},{"n":8,"rs":3000.0,"alvo":6000.0001,"res":6354.8974,"lp":3354.8973,"saquePct":50,"saque":3354.8973,"ok":true,"ent":11}]},{"nome":"Ciclo 5","status":"ativo","stake":750,"taxa":5,"rodadas":8,"rodAtual":1,"ini":"2026-12-20","fim":"2026-12-23","n":12,"g":10,"r":2,"lp":617.2241,"acc":0.8333,"roi":0.0543,"epd":4,"dias":3,"saque":0,"R":[{"n":1,"rs":750,"alvo":1500,"res":null,"lp":617.2241,"saquePct":33.3333,"saque":0,"ok":false,"ent":12},{"n":2,"rs":1000.0,"alvo":2000.0,"res":null,"lp":null,"saquePct":25,"saque":0,"ok":false,"ent":0},{"n":3,"rs":1500.0,"alvo":3000.0,"res":null,"lp":null,"saquePct":33.3333,"saque":0,"ok":false,"ent":0},{"n":4,"rs":2000.0,"alvo":4000.0,"res":null,"lp":null,"saquePct":50,"saque":0,"ok":false,"ent":0},{"n":5,"rs":2000.0,"alvo":4000.0,"res":null,"lp":null,"saquePct":37.5,"saque":0,"ok":false,"ent":0},{"n":6,"rs":2500.0,"alvo":5000.0,"res":null,"lp":null,"saquePct":50,"saque":0,"ok":false,"ent":0},{"n":7,"rs":2500.0,"alvo":5000.0,"res":null,"lp":null,"saquePct":40,"saque":0,"ok":false,"ent":0},{"n":8,"rs":3000.0,"alvo":6000.0001,"res":null,"lp":null,"saquePct":50,"saque":0,"ok":false,"ent":0}]}],"M":{"2026-11":{"lp":7631.4142053201285,"n":86,"g":68,"r":17},"2026-12":{"lp":23010.153498864598,"n":208,"g":177,"r":31},"2026-07":{"lp":412.0378371909335,"n":16,"g":14,"r":2},"2026-08":{"lp":11611.336427746226,"n":184,"g":158,"r":26},"2026-09":{"lp":10952.923765118649,"n":129,"g":107,"r":22}},"ops":[["Lay 0x1",199],["Lay 1x0",147],["Lay Zebra",130],["Lay Placar Atual",92],["Lay Goleada",26],["Back Favorito",22],["Back Goleada Favorito",4],["Lay Empate",2],["Correção",1]]};
-const $=i=>document.getElementById(i),f=(v,d=2)=>v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d}),us=(v,d=2)=>"US$ "+f(v,d);
-let D=RES;
-function curva(){const s=$("cv"),W=s.clientWidth||600,H=s.clientHeight||250,c=D.curve,mx=Math.ceil(Math.max(...c.map(p=>p[1]))/20000)*20000,mn=Math.min(0,...c.map(p=>p[1])),L=38,T=14,B=26,
-x=i=>L+i/(c.length-1)*(W-L-8),y=v=>T+(1-(v-mn)/(mx-mn))*(H-T-B);
-s.setAttribute("viewBox",`0 0 ${W} ${H}`);let h="";for(let v=0;v<=mx;v+=20000)h+=`<line class="eixo" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="0" y="${y(v)+4}">${v/1000} mil</text>`.replace(">0 mil<",">0<");
-const P=c.map((p,i)=>x(i).toFixed(1)+","+y(p[1]).toFixed(1)),dt=d=>d.slice(8)+"/"+d.slice(5,7)+"/"+d.slice(0,4),u=c.length-1;
-s.innerHTML=h+`<polygon class="area" points="${x(0)},${y(0)} ${P.join(" ")} ${x(u)},${y(0)}"/><polyline class="linha" points="${P.join(" ")}"/><circle class="ponto" cx="${x(u)}" cy="${y(c[u][1])}" r="5"/><text x="${L}" y="${H-4}">${dt(c[0][0])}</text><text x="${W}" y="${H-4}" text-anchor="end">${dt(c[u][0])}</text>`}
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const MES=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"],COR=["#5fbf87","#7aa7ff","#e3bb5c","#f0909f","#a98bff","#74cfe0","#f0a455","#a6d154","#f472b6","#94a3b8"];
-const barras=L=>{const m=Math.max(1,...L.map(x=>Math.abs(x.lp)));return L.map(x=>{const g=x.lp<0?' class="neg"':"";return`<div class="mr"><span>${esc(x.t)}${x.s?`<small>${x.s}</small>`:""}</span><div class="trk"><i${g} style="width:${(Math.abs(x.lp)/m*100).toFixed(1)}%"></i></div><div><b${g}>${x.lp<0?"-":""}${us(Math.abs(x.lp))}</b><small>${x.n} entradas, ${f(x.a*100,1)}%</small></div></div>`}).join("")};
-function quadros(){$("pc").innerHTML=barras(D.C.map(c=>({t:c.nome,s:c.status==="ativo"?"Em andamento":"Concluído",lp:c.lp,n:c.n,a:c.acc})));
-$("pm").innerHTML=barras(Object.keys(D.M).sort().map(k=>{const m=D.M[k];return{t:MES[+k.slice(5)-1]+"/"+k.slice(2,4),lp:m.lp,n:m.n,a:m.g+m.r?m.g/(m.g+m.r):0}}));
-const O=D.ops,t=O.reduce((a,x)=>a+x[1],0),C=2*Math.PI*78;let o=0;
-$("dn").innerHTML=O.map(([n,v],i)=>{const l=v/t*C,h=`<circle cx="100" cy="100" r="78" fill="none" stroke="${COR[i%10]}" stroke-width="32" stroke-dasharray="${Math.max(l-1.5,.5)} ${C}" stroke-dashoffset="${-o}" transform="rotate(-90 100 100)"><title>${esc(n)}: ${v}</title></circle>`;o+=l;return h}).join("")+`<text x="100" y="102" text-anchor="middle" font-size="30" font-weight="700">${t}</text><text x="100" y="120" text-anchor="middle" font-size="12.5">entradas</text>`;
-$("dl").innerHTML=O.map(([n,v],i)=>`<div class="di"><i style="background:${COR[i%10]}"></i><span>${esc(n)}</span><b>${f(v/t*100,1)}%</b><small>${v}</small></div>`).join("")}
-function mostra(){quadros();const T=D.T;$("lp").textContent=us(T.lp);$("acc").textContent=f(T.acc*100,1)+"%";$("n").textContent=T.n.toLocaleString("pt-BR");$("sq").textContent=us(T.saque);$("cc").textContent=T.completos+" de "+T.ciclos;
-$("upd").textContent="Valores em dólar (US$). Atualizado em "+new Date(D.upd).toLocaleDateString("pt-BR")+".";
-curva()}
+// Números de reserva. Os atuais vêm do resumo no começo da página /ciclos, que se atualiza sozinha.
+let D={"upd":"2026-12-26T07:13:01.337Z","T":{"lp":53617.865734,"acc":0.842444,"n":623,"saque":50708.051611,"completos":4,"ciclos":5},"C":[["Ciclo 1",0,10334.02472,157,0.847134],["Ciclo 2",0,10081.327781,125,0.848],["Ciclo 3",0,16124.131824,176,0.834286],["Ciclo 4",0,16461.157316,153,0.843137],["Ciclo 5",1,617.224093,12,0.833333]],"M":[["2026-07",412.037837,16,0.875],["2026-08",11611.336428,184,0.858696],["2026-09",10952.923765,129,0.829457],["2026-11",7631.414205,86,0.8],["2026-12",23010.153499,208,0.850962]],"ops":[["Lay 0x1",199],["Lay 1x0",147],["Lay Zebra",130],["Lay Placar Atual",92],["Lay Goleada",26],["Back Favorito",22],["Back Goleada Favorito",4],["Lay Empate",2],["Correção",1]],"cv":["2026-07-27","2026-12-23",[46,102,408,345,412,505,599,711,889,1159,1551,1875,1654,2042,2218,2688,3049,3505,3691,4652,4899,5783,6180,7183,7425,6888,8447,10334,10589,10964,11235,11682,12023,12284,12583,12936,13354,13788,14182,14808,15324,15641,16172,17942,19144,20807,22204,22475,22802,22976,23735,24090,25067,26107,26438,27372,27732,28330,28955,30995,30608,31261,33972,33901,34696,36548,36723,37050,37409,37790,39224,39457,41079,42410,42618,43071,44049,45286,46416,49884,53132,53382,53618]]};
+const $=i=>document.getElementById(i),R=document.documentElement,um=(q,e=document)=>e.querySelector(q),todos=(q,e=document)=>[...e.querySelectorAll(q)],
+f=(v,d=2)=>v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d}),us=v=>(v<0?"-":"")+"US$ "+f(Math.abs(v)),dt=d=>d.split("-").reverse().join("/"),
+esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`),
+MES=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"],COR=["#12986a","#3b7ddd","#e5ad3f","#e4687f","#8472e3","#35b0c4","#e58a4b","#8abc42","#cc66ae","#8c9aa7"];
+function curva(){const s=$("cv"),W=s.clientWidth,H=s.clientHeight;if(!W)return;const [d0,d1,c]=D.cv,mx=Math.ceil(Math.max(...c)/20000)*20000,mn=Math.min(0,...c),L=46,T=14,B=26,u=c.length-1,
+x=i=>L+i/u*(W-L-8),y=v=>+(T+(1-(v-mn)/(mx-mn))*(H-T-B)).toFixed(1);
+s.setAttribute("viewBox",`0 0 ${W} ${H}`);let h="";for(let v=0;v<=mx;v+=20000)h+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text y="${y(v)+4}">${v?v/1000+" mil":0}</text>`;
+const P=c.map((v,i)=>x(i).toFixed(1)+","+y(v)).join(" ");
+s.innerHTML=`<linearGradient id="ga" x2="0" y2="1"><stop/><stop offset="1"/></linearGradient>${h}<polygon fill="url(#ga)" points="${L},${y(0)} ${P} ${x(u)},${y(0)}"/><polyline points="${P}"/><circle cx="${x(u)}" cy="${y(c[u])}" r="5.5"/><text x="${L}" y="${H-4}">${dt(d0)}</text><text x="${W}" y="${H-4}" text-anchor="end">${dt(d1)}</text>`}
+const barras=L=>{const m=Math.max(1,...L.map(x=>Math.abs(x[2])));return L.map(([t,s,lp,n,a])=>{const g=lp<0?' class="neg"':"";return`<div class="mr"><span>${esc(t)}${s&&`<small>${s}</small>`}</span><div class="trk"><i${g} style="width:${(Math.abs(lp)/m*100).toFixed(1)}%"></i></div><div><b${g}>${us(lp)}</b><small>${n} entradas, ${f(a*100,1)}%</small></div></div>`}).join("")};
+function mostra(){const T=D.T,O=D.ops,t=O.reduce((a,x)=>a+x[1],0),C=2*Math.PI*80;let o=0;
+$("lp").textContent=us(T.lp);$("acc").textContent=f(T.acc*100,1)+"%";$("n").textContent=T.n.toLocaleString("pt-BR");$("sq").textContent=us(T.saque);$("cc").textContent=T.completos+" de "+T.ciclos;
+$("upd").textContent=`Valores em dólar (US$). Atualizado em ${new Date(D.upd).toLocaleDateString("pt-BR")}.`;
+$("pc").innerHTML=barras(D.C.map(([n,on,...r])=>[n,on?"Em andamento":"Concluído",...r]));
+$("pm").innerHTML=barras(D.M.map(([k,...r])=>[MES[k.slice(5)-1]+"/"+k.slice(2,4),"",...r]));
+$("dn").innerHTML=O.map(([n,v],i)=>{const l=v/t*C,h=`<circle cx="100" cy="100" r="80" fill="none" stroke="${COR[i%10]}" stroke-width="26" stroke-dasharray="${Math.max(l-1.8,.5)} ${C}" stroke-dashoffset="${-o}" transform="rotate(-90 100 100)"><title>${esc(n)}: ${v}</title></circle>`;o+=l;return h}).join("")+`<text x="100" y="104" text-anchor="middle" font-size="34" font-weight="700" letter-spacing="-1">${t}</text><text x="100" y="122" text-anchor="middle" font-size="13">entradas</text>`;
+$("dl").innerHTML=O.map(([n,v],i)=>`<div class="di"><i style="background:${COR[i%10]}"></i><span>${esc(n)}</span><b>${f(v/t*100,1)}%</b><small>${v}</small></div>`).join("");curva()}
 mostra();new ResizeObserver(curva).observe($("cv").parentNode);
-fetch("/ciclos/",{cache:"no-cache"}).then(r=>r.text()).then(t=>{const m=t.match(/const D=(\{.*\});?\s*\n/);const N=m&&JSON.parse(m[1]);if(N&&N.T.n>0&&N.curve.length>1){D=N;mostra()}}).catch(()=>{});
-const b=$("tema"),R=document.documentElement,p=()=>b.setAttribute("aria-label","Mudar para a versão "+(R.dataset.theme==="light"?"escura":"clara"));p();
-b.addEventListener("click",()=>{const c=R.dataset.theme==="light";if(c)delete R.dataset.theme;else R.dataset.theme="light";p();try{localStorage.setItem("calcTema",c?"dark":"light")}catch(e){}document.querySelectorAll(".emb.ok").forEach(vestir)});
+// Pede só o começo da página dos ciclos, onde fica o resumo.
+fetch("/ciclos/",{headers:{Range:"bytes=0-4095"},cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/id="resumo">(.*?)<\/script>/),N=m&&JSON.parse(m[1]);if(N&&N.T.n>0&&N.cv[2].length>1){D=N;mostra()}}).catch(()=>{});
 
-// Telas: cada item do menu mostra só a sua. Ciclos e Calculadora são as próprias páginas /ciclos e /calculadora.
-const telas=[...document.querySelectorAll("[data-tela]")],TIT={inicio:"PlacarEV+ | Análises e Dados sobre Futebol",ciclos:"Ciclos | PlacarEV+",calculadora:"Calculadora EV+ | PlacarEV+",contato:"Grupos e Contato | PlacarEV+"};
-function vestir(q){const d=q.contentDocument;if(R.dataset.theme==="light")d.documentElement.dataset.theme="light";else if(q.dataset.src==="/calculadora/")d.documentElement.dataset.theme="dark";else delete d.documentElement.dataset.theme}
-function abrir(q){if(q.src)return;q.addEventListener("load",()=>{const d=q.contentDocument;
-const e=d.createElement("style");e.textContent="html{overflow-y:hidden}body{min-height:0!important;background:none!important}.top,#tema,.campo,#pciclo,#meses,#curva,#metodos{display:none!important}main{padding-top:0!important}";if(q.dataset.src==="/calculadora/")e.textContent=e.textContent.replace("main{padding-top:0!important}","")+"h1,.nota{display:none!important}html body{padding:0 16px 10px!important}html body main{padding:14px 10px!important;row-gap:0!important}@media(min-width:900px){html body main{padding:14px 16px!important;min-height:var(--alt,0)}.cM{margin-top:10px}}";d.head.append(e);vestir(q);
-const h=()=>{const v=Math.ceil(d.body.getBoundingClientRect().height);if(v>50)q.style.height=v+"px"};new q.contentWindow.ResizeObserver(h).observe(d.body);h();q.classList.add("ok");crescer();if(q.dataset.src==="/ciclos/")pular(q)});q.src=q.dataset.src+"?v="+Math.floor(Date.now()/6e4)}
+// Tema claro e escuro.
+const claro=()=>R.dataset.theme==="light",rot=()=>$("tema").setAttribute("aria-label","Mudar para a versão "+(claro()?"escura":"clara")),vestir=q=>q.contentDocument.documentElement.dataset.theme=R.dataset.theme;rot();
+$("tema").addEventListener("click",()=>{R.dataset.theme=claro()?"dark":"light";rot();try{localStorage.setItem("calcTema",R.dataset.theme)}catch(e){}todos(".emb.ok").forEach(vestir)});
+
+// Telas: cada item do menu mostra só a sua. Ciclos e Calculadora são as próprias páginas /ciclos e /calculadora, em modo encaixado (classe "emb").
+const TELA={inicio:["PlacarEV+ | Análises e Dados sobre Futebol",$("ct").innerHTML,$("cs").textContent],ciclos:["Ciclos | PlacarEV+","Ciclos de Alavancagem","Resultados e entradas de cada ciclo."],calculadora:["Calculadora EV+ | PlacarEV+","Calculadora<b>EV+</b>",""],contato:["Grupos e Contato | PlacarEV+","Grupos e Contato","Acompanhe o PlacarEV+."]},calcu=um('.emb[data-src="/calculadora/"]');
+function abrir(q){if(q.src)return;q.addEventListener("load",()=>{const d=q.contentDocument;d.documentElement.classList.add("emb");vestir(q);
+const h=()=>{const v=Math.ceil(d.body.getBoundingClientRect().height);if(v>50)q.style.height=v+"px"};new q.contentWindow.ResizeObserver(h).observe(d.body);h();q.classList.add("ok");q===calcu?crescer():pular(q)});q.src=q.dataset.src}
 // Botões para ir direto a cada ciclo, sempre visíveis abaixo do menu.
-function pular(q){const N=$("pula"),T=document.querySelector(".topo"),A=[...q.contentDocument.querySelectorAll(".cic")];if(A.length<2)return;
-N.innerHTML="<div>"+A.map(a=>`<button type="button">${esc(a.querySelector("h3").textContent)}</button>`).join("")+"</div>";const H=q.contentDocument.querySelector("#pulos");const B=[...N.querySelectorAll("button")];
-const alt=()=>{R.style.setProperty("--topo",T.offsetHeight+"px");return T.offsetHeight+N.offsetHeight},y=a=>q.getBoundingClientRect().top+a.getBoundingClientRect().top;let atual=-2,fixo=-1;["wheel","touchmove","keydown"].forEach(e=>[window,q.contentWindow].forEach(w=>w.addEventListener(e,()=>{fixo=-1},{passive:true})));
-const marca=()=>{if(q.offsetParent===null)return;const l=alt()+40;let k=-1;N.classList.toggle("on",!H||q.getBoundingClientRect().top+H.getBoundingClientRect().bottom<T.offsetHeight);A.forEach((a,i)=>{if(y(a)<=l)k=i});if(fixo>=0)k=fixo;if(k===atual)return;atual=k;B.forEach((b,i)=>i===k?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"));if(k>=0){const b=B[k];N.scrollLeft=b.offsetLeft-N.clientWidth/2+b.offsetWidth/2}};
+function pular(q){const N=$("pula"),T=um(".topo"),d=q.contentDocument,A=todos(".cic",d),H=um("#pulos",d);if(A.length<2)return;
+N.innerHTML=`<div>${A.map(a=>`<button type="button">${esc(um("h3",a).textContent)}</button>`).join("")}</div>`;const B=todos("button",N),
+alt=()=>{R.style.setProperty("--topo",T.offsetHeight+"px");return T.offsetHeight+N.offsetHeight},y=a=>q.getBoundingClientRect().top+a.getBoundingClientRect().top;let atual=-2,fixo=-1;
+["wheel","touchmove","keydown"].forEach(e=>[window,q.contentWindow].forEach(w=>w.addEventListener(e,()=>{fixo=-1},{passive:true})));
+const marca=()=>{if(!q.offsetParent)return;const l=alt()+40;let k=fixo;N.classList.toggle("on",y(H)+H.offsetHeight<T.offsetHeight);if(k<0)A.forEach((a,i)=>{if(y(a)<=l)k=i});if(k===atual)return;atual=k;B.forEach((b,i)=>i===k?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"));if(k>=0)N.scrollLeft=B[k].offsetLeft-N.clientWidth/2+B[k].offsetWidth/2};
 window.irCiclo=i=>{fixo=i;scrollTo(0,scrollY+y(A[i])-alt()-12);marca()};B.forEach((b,i)=>b.addEventListener("click",()=>irCiclo(i)));addEventListener("scroll",marca,{passive:true});addEventListener("resize",marca);marca()}
 // No computador, a calculadora cresce até o rodapé.
-const crescer=()=>{const q=document.querySelector('.emb[data-src="/calculadora/"]');if(!q||!q.offsetParent||!q.contentDocument||!q.classList.contains("ok"))return;const h=innerHeight-q.getBoundingClientRect().top-scrollY-document.querySelector("footer").offsetHeight-10;q.contentDocument.documentElement.style.setProperty("--alt",Math.min(900,Math.max(0,Math.floor(h)-2))+"px")};
+function crescer(){if(!calcu.offsetParent||!calcu.classList.contains("ok"))return;const h=innerHeight-calcu.getBoundingClientRect().top-scrollY-um("footer").offsetHeight-12;calcu.contentDocument.documentElement.style.setProperty("--alt",Math.min(900,Math.max(0,Math.floor(h)))+"px")}
 addEventListener("resize",crescer);
-{const V=document.querySelector(".capa svg.v").outerHTML;document.querySelectorAll(".capac,.capag").forEach((e,n)=>e.insertAdjacentHTML("afterbegin",V.replace(/id="(\w+)"/g,`id="$1k${n}"`).replace(/url\(#(\w+)\)/g,`url(#$1k${n})`).replace(/href="#(\w+)"/g,`href="#$1k${n}"`)))}
-function ir(){let t=location.hash.slice(1);if(!TIT[t])t="inicio";telas.forEach(x=>{x.hidden=x.dataset.tela!==t;if(!x.hidden)x.querySelectorAll(".emb").forEach(abrir)});
-document.querySelectorAll(".menu a").forEach(a=>a.getAttribute("href")==="#"+t?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));document.title=TIT[t];scrollTo(0,0);crescer()}
+function ir(){let t=location.hash.slice(1);if(!TELA[t])t="inicio";const [a,b,c]=TELA[t];document.title=a;$("ct").innerHTML=b;$("ct").className=b.length>15&&!b.includes("<")?"l":"";$("cs").textContent=c;
+todos("[data-tela]").forEach(x=>{x.hidden=x.dataset.tela!==t;if(!x.hidden)todos(".emb",x).forEach(abrir)});
+todos(".menu a").forEach(a=>a.hash==="#"+t?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));scrollTo(0,0);crescer()}
 addEventListener("hashchange",ir);ir();
 }
 </script>
