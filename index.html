@@ -93,6 +93,12 @@ section{padding:84px 0}
 .emb{display:block;width:100%;height:80vh;border:0;opacity:0}.emb.ok{opacity:1}
 @media(min-width:1160px){.tit{max-width:1320px;padding-left:16px;padding-right:16px}}
 @media(max-width:760px){.tit{padding-top:24px}.cont{padding-top:30px}.tit h1,.cont h1{font-size:27px}}
+.pula{position:sticky;top:var(--topo,62px);z-index:4;background:var(--bg);border-bottom:1px solid var(--bd);margin-top:14px;overflow-x:auto;scrollbar-width:none}.pula[hidden]{display:none}
+.pula>div{display:flex;gap:8px;max-width:1108px;margin:0 auto;padding:10px 16px;width:max-content;min-width:min(100%,1108px)}
+.pula button{font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.pula button:hover{border-color:var(--gt)}.pula button[aria-current]{background:#2ee6a0;border-color:#2ee6a0;color:#06241a}
+@media(min-width:1160px){.pula>div{max-width:1320px;min-width:min(100%,1320px)}}
+@media(max-width:480px){.pula>div{gap:6px;padding:9px 14px}.pula button{font-size:14px;padding:0 10px;flex:1}}
 /* grupos */
 .grupos{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:26px}
 .grupos a{display:flex;align-items:center;gap:16px;padding:20px 0;border-top:1px solid var(--bd)}
@@ -150,7 +156,7 @@ footer{background:#05302a;color:#d8efe6;padding:22px 0}footer p{font-size:14.5px
 <table class="rod" id="rod"></table>
 </div></section>
 </div>
-<div data-tela="ciclos" hidden><div class="w tit"><h1>Ciclos de Alavancagem</h1></div><iframe class="emb" data-src="/ciclos/" title="Todos os ciclos com as entradas"></iframe></div>
+<div data-tela="ciclos" hidden><div class="w tit"><h1>Ciclos de Alavancagem</h1></div><nav class="pula" id="pula" aria-label="Ir para o ciclo" hidden></nav><iframe class="emb" data-src="/ciclos/" title="Todos os ciclos com as entradas"></iframe></div>
 <div data-tela="calculadora" hidden><iframe class="emb" data-src="/calculadora/" title="Calculadora EV+"></iframe></div>
 <div data-tela="contato" hidden><div class="w cont"><h1>Grupos e Contato</h1>
 <div class="grupos">
@@ -197,7 +203,13 @@ const telas=[...document.querySelectorAll("[data-tela]")],TIT={inicio:"PlacarEV+
 function vestir(q){const d=q.contentDocument;if(R.dataset.theme==="light")d.documentElement.dataset.theme="light";else if(q.dataset.src==="/calculadora/")d.documentElement.dataset.theme="dark";else delete d.documentElement.dataset.theme}
 function abrir(q){if(q.src)return;q.addEventListener("load",()=>{const d=q.contentDocument;
 const e=d.createElement("style");e.textContent="html{overflow-y:hidden}body{min-height:0!important;background:none!important}.top,#tema,.campo,#pciclo,#meses,#curva,#metodos{display:none!important}main{padding-top:20px!important}";d.head.append(e);vestir(q);
-const h=()=>{const v=Math.ceil(d.body.getBoundingClientRect().height);if(v>50)q.style.height=v+"px"};new q.contentWindow.ResizeObserver(h).observe(d.body);h();q.classList.add("ok")});q.src=q.dataset.src}
+const h=()=>{const v=Math.ceil(d.body.getBoundingClientRect().height);if(v>50)q.style.height=v+"px"};new q.contentWindow.ResizeObserver(h).observe(d.body);h();q.classList.add("ok");if(q.dataset.src==="/ciclos/")pular(q)});q.src=q.dataset.src}
+// Botões para ir direto a cada ciclo, sempre visíveis abaixo do menu.
+function pular(q){const N=$("pula"),T=document.querySelector(".topo"),A=[...q.contentDocument.querySelectorAll(".cic")];if(A.length<2)return;
+N.innerHTML="<div>"+A.map(a=>`<button type="button">${esc(a.querySelector("h3").textContent)}</button>`).join("")+"</div>";N.hidden=false;const B=[...N.querySelectorAll("button")];
+const alt=()=>{R.style.setProperty("--topo",T.offsetHeight+"px");return T.offsetHeight+N.offsetHeight},y=a=>q.getBoundingClientRect().top+a.getBoundingClientRect().top;let atual=-2;
+const marca=()=>{if(N.offsetParent===null)return;const l=alt()+40;let k=-1;A.forEach((a,i)=>{if(y(a)<=l)k=i});if(k===atual)return;atual=k;B.forEach((b,i)=>i===k?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"));if(k>=0){const b=B[k];N.scrollLeft=b.offsetLeft-N.clientWidth/2+b.offsetWidth/2}};
+B.forEach((b,i)=>b.addEventListener("click",()=>{scrollTo(0,scrollY+y(A[i])-alt()-12);marca()}));addEventListener("scroll",marca,{passive:true});addEventListener("resize",marca);marca()}
 function ir(){let t=location.hash.slice(1);if(!TIT[t])t="inicio";telas.forEach(x=>{x.hidden=x.dataset.tela!==t;if(!x.hidden)x.querySelectorAll(".emb").forEach(abrir)});
 document.querySelectorAll(".menu a").forEach(a=>a.getAttribute("href")==="#"+t?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));document.title=TIT[t];scrollTo(0,0)}
 addEventListener("hashchange",ir);ir();
