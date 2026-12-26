@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora EV · PlacarEV+</title>
+<meta name="description" content="Calculadora grátis de trade esportivo: Back e Lay, com lucro, prejuízo e stake de saída.">
+<meta property="og:title" content="Calculadora EV · PlacarEV+">
+<meta property="og:description" content="Calcule suas entradas em Back e Lay.">
+<style>
+:root{color-scheme:dark;--bg:#0e1013;--card:#16191d;--bd:#24282e;--ink:#eceff1;--mut:#8b939c;--g:#2ee6a0;--acc:#2ee6a0;--r:#ff6b6b;--back:#5aa9ff;--lay:#ff8fb1}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f5f4;--card:#fff;--bd:#dde2df;--ink:#14201a;--mut:#5d6b63;--g:#13895c;--r:#c62828;--back:#1f6fd1;--lay:#c2306a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{max-width:520px;margin:0 auto;padding:20px 16px 32px}
+h1{font-size:24px;line-height:1.1;margin:4px 0 18px;font-weight:800}
+h1{display:flex;align-items:center;gap:12px}h1 .logo{width:52px;height:52px;flex:none}h1>span{display:flex;flex-direction:column}h1 .nm{font-size:22px;font-weight:800;letter-spacing:1px}h1 .rs{color:var(--g);font-weight:900}h1 small{font-size:14px;font-weight:600;color:var(--mut);letter-spacing:0;margin-top:3px}
+</style>
+</head>
+<body>
+<main>
+<h1><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#17233f" stroke="#2fbf82" stroke-width="3.5"/><clipPath id="e3"><circle cx="50" cy="50" r="44"/></clipPath><g clip-path="url(#e3)"><rect x="14" y="70" width="11" height="16" rx="2.5" fill="#2fbf82"/><rect x="29" y="74" width="11" height="12" rx="2.5" fill="#ff5c7c"/><rect x="44" y="62" width="11" height="24" rx="2.5" fill="#2fbf82"/><rect x="59" y="66" width="11" height="20" rx="2.5" fill="#ff5c7c"/><rect x="74" y="52" width="11" height="34" rx="2.5" fill="#2fbf82"/><rect x="89" y="42" width="11" height="44" rx="2.5" fill="#2fbf82"/><rect x="0" y="80" width="100" height="20" fill="#17233f"/><g stroke="#e8ecf8" stroke-width="1" opacity=".35"><line x1="30.0" y1="60" x2="30.0" y2="86"/><line x1="40.0" y1="60" x2="40.0" y2="86"/><line x1="50.0" y1="60" x2="50.0" y2="86"/><line x1="60.0" y1="60" x2="60.0" y2="86"/><line x1="70.0" y1="60" x2="70.0" y2="86"/><line x1="20" y1="66.5" x2="80" y2="66.5"/><line x1="20" y1="73.0" x2="80" y2="73.0"/><line x1="20" y1="79.5" x2="80" y2="79.5"/></g><path d="M20 86V60H80V86" fill="none" stroke="#e8ecf8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(50 34) scale(0.5) translate(-50 -50)"><defs><radialGradient id="sh3" cx="34%" cy="28%" r="85%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#f3f5fa"/><stop offset="1" stop-color="#9fa9bf"/></radialGradient><radialGradient id="sd3" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#3a4258"/><stop offset="1" stop-color="#0b1020"/></radialGradient><clipPath id="cl3"><circle cx="50" cy="50" r="40"/></clipPath></defs><circle cx="50" cy="50" r="40" fill="url(#sh3)"/><g clip-path="url(#cl3)" stroke="#121a2e" stroke-width="1.8" stroke-linejoin="round"><polygon points="83.66,71.60 85.39,68.65 89.53,56.11 89.83,53.39 89.64,44.68" fill="url(#sd3)"/><polygon points="83.92,28.80 79.29,22.91 75.74,19.38 66.30,13.49 62.28,11.93" fill="url(#sd3)"/><polygon points="60.67,88.55 65.20,86.51 71.12,83.97 83.66,71.60 85.39,68.65 77.70,77.09" fill="none"/><polygon points="45.21,10.29 34.62,13.07 39.63,12.53 55.38,12.53 66.30,13.49 62.28,11.93" fill="none"/><polygon points="15.61,70.43 20.63,77.16 17.51,70.31 12.24,55.07 10.14,46.61 10.17,53.69" fill="none"/><polygon points="86.63,46.61 89.83,53.39 89.64,44.68 83.92,28.80 79.29,22.91 81.37,31.37" fill="none"/><polygon points="60.67,88.55 65.20,86.51 54.28,85.55 38.53,85.55 33.69,86.53 44.31,89.59" fill="none"/><polygon points="21.40,22.03 14.64,31.37 19.47,30.41 31.96,20.99 39.63,12.53 34.62,13.07" fill="none"/><polygon points="33.69,86.53 38.53,85.55 28.53,75.54 17.51,70.31 20.63,77.16" fill="url(#sd3)"/><polygon points="10.14,46.61 12.24,55.07 17.99,45.06 19.47,30.41 14.64,31.37" fill="url(#sd3)"/><polygon points="74.50,70.31 77.70,77.09 85.39,68.65 89.83,53.39 86.63,46.61 78.97,55.07" fill="none"/><polygon points="57.45,20.99 70.45,30.41 81.37,31.37 79.29,22.91 66.30,13.49 55.38,12.53" fill="none"/><polygon points="54.28,85.55 65.20,86.51 77.70,77.09 74.50,70.31 60.03,75.54" fill="url(#sd3)"/><polygon points="31.96,20.99 42.98,26.22 57.45,20.99 55.38,12.53 39.63,12.53" fill="url(#sd3)"/><polygon points="17.51,70.31 28.53,75.54 34.27,65.53 29.01,50.28 17.99,45.06 12.24,55.07" fill="none"/><polygon points="68.97,45.06 78.97,55.07 86.63,46.61 81.37,31.37 70.45,30.41" fill="url(#sd3)"/><polygon points="38.53,85.55 54.28,85.55 60.03,75.54 50.03,65.53 34.27,65.53 28.53,75.54" fill="none"/><polygon points="17.99,45.06 29.01,50.28 41.50,40.87 42.98,26.22 31.96,20.99 19.47,30.41" fill="none"/><polygon points="50.03,65.53 60.03,75.54 74.50,70.31 78.97,55.07 68.97,45.06 54.49,50.28" fill="none"/><polygon points="41.50,40.87 54.49,50.28 68.97,45.06 70.45,30.41 57.45,20.99 42.98,26.22" fill="none"/><polygon points="34.27,65.53 50.03,65.53 54.49,50.28 41.50,40.87 29.01,50.28" fill="url(#sd3)"/></g><ellipse cx="36" cy="26" rx="12" ry="6" fill="#fff" opacity=".28" transform="rotate(-32 36 26)"/><circle cx="50" cy="50" r="40" fill="none" stroke="#121a2e" stroke-width="2.6"/></g></svg><span><span class="nm">Calculadora<span class="rs">EV</span></span><small>Calculadora de Trade</small></span></h1>
+
+<style>
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:flex;align-items:center;justify-content:center;height:52px;border-radius:14px;border:2px solid var(--bd);background:var(--card);font-weight:800;font-size:18px;letter-spacing:.5px;cursor:pointer;color:var(--mut)}
+#tBack:checked+label{border-color:var(--back);color:var(--back);background:color-mix(in srgb,var(--back) 14%,var(--card))}
+#tLay:checked+label{border-color:var(--lay);color:var(--lay);background:color-mix(in srgb,var(--lay) 14%,var(--card))}
+.seg input:focus-visible+label{outline:2px solid var(--g);outline-offset:2px}
+.f{display:grid;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mut);font-weight:600}
+.box{display:flex;align-items:center;border:1px solid var(--bd);border-radius:12px;background:var(--bg);padding:0 12px;height:52px}
+.box:focus-within{border-color:var(--g);box-shadow:0 0 0 2px color-mix(in srgb,var(--g) 35%,transparent)}
+.box span{color:var(--mut);font-size:15px;flex:none}
+.box input,.box select{flex:1;width:100%;border:0;background:transparent;color:var(--ink);font:600 19px system-ui,-apple-system,"Segoe UI",sans-serif;outline:0;padding:0 6px;font-variant-numeric:tabular-nums}
+.box select{font-size:16px;padding:0}
+.box span+input{text-align:right}
+.fin{flex:none;height:32px;padding:0 10px;border-radius:9px;border:1px solid var(--bd);background:transparent;color:var(--mut);font:800 12px system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.5px;cursor:pointer}
+.fin[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#06241a}
+.fin:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gr[hidden]{display:none}
+.gr input{position:absolute;opacity:0;pointer-events:none}
+.gr label{display:flex!important;align-items:center;justify-content:center;height:44px;border-radius:12px;border:2px solid var(--bd);font-weight:800!important;font-size:15px!important;cursor:pointer;color:var(--mut)}
+#fG:checked+label{border-color:var(--g);color:var(--g);background:color-mix(in srgb,var(--g) 14%,var(--card))}
+#fR:checked+label{border-color:var(--r);color:var(--r);background:color-mix(in srgb,var(--r) 14%,var(--card))}
+.box input{caret-color:var(--g);accent-color:var(--g)}.box input::selection{background:var(--g);color:#06241a}.box input::-moz-selection{background:var(--g);color:#06241a}
+.aj{margin-top:8px;font-size:13px;color:var(--mut)}.aj summary{cursor:pointer;padding:8px 4px;font-weight:600;list-style:none;text-align:right}.aj summary::-webkit-details-marker{display:none}.aj summary::after{content:" ✎"}.aj .row{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;margin-top:4px}.aj label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mut);font-weight:600}
+</style>
+<div class="seg" role="radiogroup" aria-label="Tipo de entrada">
+  <input type="radio" name="tipo" id="tBack" value="back" checked><label for="tBack">BACK</label>
+  <input type="radio" name="tipo" id="tLay" value="lay"><label for="tLay">LAY</label>
+</div>
+<section class="res" id="res" aria-live="polite">
+  <small id="rt">Resultado</small>
+  <span id="rv">—</span>
+  <span id="rp"></span>
+  <div id="msg">Preencha o valor e as duas odds.</div>
+</section>
+<form class="f" id="frm" autocomplete="off">
+  <label><span id="lValor">Stake</span><div class="box"><span id="cur1">US$</span><input id="valor" inputmode="decimal" placeholder="0,00" value="100"></div></label>
+  <div class="row">
+    <label>Odd de Entrada<div class="box"><input id="odd" inputmode="decimal"></div></label>
+    <label>Odd de Saída<div class="box"><input id="saida" inputmode="decimal"><button type="button" class="fin" id="fin" aria-pressed="false">FINAL</button></div></label>
+  </div>
+  <div class="gr" id="gr" hidden role="radiogroup" aria-label="Resultado no final">
+    <input type="radio" name="fres" id="fG" value="green" checked><label for="fG">GREEN</label>
+    <input type="radio" name="fres" id="fR" value="red"><label for="fR">RED</label>
+  </div>
+</form>
+<details class="aj"><summary id="ajs">Taxa 5% · US$</summary>
+  <div class="row">
+    <label>Taxa da Exchange<div class="box"><input id="taxa" inputmode="decimal" value="5"><span>%</span></div></label>
+    <label>Moeda<div class="box"><select id="moeda"><option value="US$" selected>Dólar (US$)</option><option value="R$">Real (R$)</option></select></div></label>
+  </div>
+</details>
+
+<style>
+.res{margin:0 0 12px;border-radius:18px;padding:18px 16px;background:var(--card);border:1px solid var(--bd);text-align:center}
+.res.pos{background:color-mix(in srgb,var(--g) 14%,var(--card));border-color:var(--g)}
+.res.neg{background:color-mix(in srgb,var(--r) 14%,var(--card));border-color:var(--r)}
+.res small{display:block;font-size:13px;color:var(--mut);font-weight:700}
+#rv{display:block;font-size:clamp(28px,9.5vw,44px);white-space:nowrap;font-weight:800;line-height:1.1;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+#rp{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.pos #rv,.pos #rp{color:var(--g)}.neg #rv,.neg #rp{color:var(--r)}
+#msg{color:var(--mut);font-size:14px;margin-top:6px}
+.det{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.det div{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 12px}
+.det small{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.det b{font-size:17px;font-variant-numeric:tabular-nums}
+.clr{margin-top:14px;width:100%;height:46px;border-radius:12px;border:1px solid var(--bd);background:transparent;color:var(--mut);font:600 15px system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer}
+.clr:focus-visible{outline:2px solid var(--g)}
+.nota{font-size:12px;color:var(--mut);margin-top:14px;line-height:1.5}
+</style>
+
+<div class="det">
+  <div><small id="dl1">Stake de Saída</small><b id="d1">—</b></div>
+  <div><small>Taxa Cobrada</small><b id="d2">—</b></div>
+  <div><small id="dl3">Stake do Lay</small><b id="d3">—</b></div>
+  <div><small>Resultado sem Taxa</small><b id="d4">—</b></div>
+</div>
+<button type="button" class="clr" id="limpar">Limpar Valores</button>
+<p class="nota">Ferramenta de cálculo. Trading esportivo envolve risco de perda. Para maiores de 18 anos.</p>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const num=v=>{v=String(v||"").trim().replace(/\s/g,"");if(!v)return NaN;if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,"");if(v.includes(","))v=v.replace(/\./g,"").replace(",",".");return parseFloat(v)};
+const tipo=()=>$("tLay").checked?"lay":"back";
+const money=v=>{const c=$("moeda").value;return (v<0?"-":v>0?"+":"")+c+" "+Math.abs(v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})};
+const plain=v=>$("moeda").value+" "+v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(){
+  const fin=/^\s*fin/i.test($("saida").value);$("fin").setAttribute("aria-pressed",fin);$("gr").hidden=!fin;const t=tipo(),st=num($("valor").value),od=num($("odd").value),sa=fin?2:num($("saida").value);let tx=num($("taxa").value);if(!(tx>=0))tx=0;
+  $("lValor").textContent=t==="lay"?"Responsabilidade":"Stake";
+  $("cur1").textContent=$("moeda").value;$("ajs").textContent="Taxa "+((num($("taxa").value)>=0?num($("taxa").value):0).toLocaleString("pt-BR"))+"% · "+$("moeda").value;
+  $("dl1").textContent=t==="lay"?"Stake do Back de Saída":"Stake do Lay de Saída";
+  $("dl3").textContent=t==="lay"?"Stake do Lay":"Lucro se Green Cheio";
+  const res=$("res");res.className="res";
+  const set=(a,b,c,d)=>{$("d1").textContent=a;$("d2").textContent=b;$("d3").textContent=c;$("d4").textContent=d};
+  if(!(st>0)||!(od>1)||!(sa>1)){$("rv").textContent="—";$("rp").textContent="";$("msg").textContent=!(st>0)?"Preencha a "+(t==="lay"?"responsabilidade":"stake")+".":(od>1&&sa>1)?"":"As odds precisam ser maiores que 1,00.";if(!$("odd").value&&!$("saida").value)$("msg").textContent="Preencha as duas odds.";set("—","—","—","—");save();return}
+  let bruto,saidaSt,extra;
+  const won=$("fG").checked;
+  if(t==="back"){bruto=fin?(won?st*(od-1):-st):st*(od/sa-1);saidaSt=fin?null:st*od/sa;extra=plain(st*(od-1)*(1-tx/100))}
+  else{const ls=st/(od-1);bruto=fin?(won?ls:-st):ls*(1-od/sa);saidaSt=fin?null:ls*od/sa;extra=plain(ls)}
+  const taxa=bruto>0?bruto*tx/100:0,liq=bruto-taxa,pct=liq/st*100;
+  res.classList.add(liq>0.005?"pos":liq<-0.005?"neg":"zero");
+  $("rv").textContent=money(liq);
+  $("rp").textContent=(pct>0?"+":"")+pct.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+"%";
+  $("msg").textContent=liq>0.005?"Green":liq<-0.005?"Red":"Zerado";
+  set(saidaSt===null?"Até o final":plain(saidaSt),plain(taxa),extra,money(bruto));save();
+}
+function save(){try{localStorage.setItem("calcTrade",JSON.stringify({taxa:$("taxa").value,moeda:$("moeda").value}))}catch(e){}}
+try{const s=JSON.parse(localStorage.getItem("calcTrade")||"{}");if(s.taxa)$("taxa").value=s.taxa;$("moeda").value="US$"}catch(e){}
+function fmtMoney(v,pos,typed){
+  if(typed==="."||typed===",")v=v.slice(0,pos-1)+"§"+v.slice(pos);
+  v=v.replace(/,/g,"§");
+  let i=v.indexOf("§"),L=i<0?v:v.slice(0,i),R=i<0?null:v.slice(i+1);
+  const keep=s=>s.replace(/\D/g,"");
+  // caret: count meaningful chars left of pos
+  const left=v.slice(0,pos);const li=left.indexOf("§");
+  const cnt=li<0?keep(left).length:keep(left.slice(0,li)).length+1+keep(left.slice(li+1)).slice(0,2).length;
+  let ip=keep(L).replace(/^0+(?=\d)/,""),dp=R===null?null:keep(R).slice(0,2);
+  if(R!==null&&!ip)ip="0";
+  const g=ip.replace(/\B(?=(\d{3})+(?!\d))/g,".");
+  const out=g+(dp===null?"":","+dp);
+  let c=0,p=0;while(p<out.length&&c<cnt){if(/[\d,]/.test(out[p]))c++;p++}
+  return [out,p];
+}
+$("valor").addEventListener("input",e=>{const el=e.target,[o,p]=fmtMoney(el.value,el.selectionStart??el.value.length,e.data);if(o!==el.value){el.value=o;try{el.setSelectionRange(p,p)}catch(_){}}});
+document.addEventListener("input",calc);
+for(const i of["valor","odd","saida","taxa"])$(i).addEventListener("focus",e=>{const el=e.target;setTimeout(()=>{try{el.setSelectionRange(0,el.value.length)}catch(_){el.select()}},0)});document.addEventListener("change",calc);
+$("frm").addEventListener("submit",e=>e.preventDefault());
+$("fin").addEventListener("click",()=>{const el=$("saida"),on=/^\s*fin/i.test(el.value);el.value=on?"":"FINAL";if(on)el.focus();else el.blur();calc()});
+$("saida").addEventListener("input",e=>{const el=e.target;if(/^\s*fin/i.test(el.value))el.value="FINAL"});
+$("limpar").addEventListener("click",()=>{$("valor").value="100";for(const i of["odd","saida"])$(i).value="";calc();$("odd").focus()});
+window.__calc=calc;calc();
+}
+</script>
+</body>
+</html>
