@@ -83,6 +83,7 @@ section{padding:84px 0}
 /* telas */
 .emb[data-src="/ciclos/"]{position:relative;z-index:1;margin-top:-38px}
 .capac+.emb{position:relative;z-index:1;margin-top:-38px}
+@media(min-width:900px){.capac{zoom:.78}.capac h1{font-size:50px}.capac p{font-size:19px}.capac+.emb{margin-top:-42px}}
 .tit h1{font-size:clamp(28px,4.4vw,40px);line-height:1.12;letter-spacing:-.02em;font-weight:800;margin:0;color:var(--gt)}
 .tit{padding-top:34px;max-width:1320px}.cont{position:relative;z-index:1;margin-top:-38px;padding-bottom:48px}.caixa{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:24px 24px 10px}.capa.capag{padding-top:24px}@media(max-width:480px){.capa.capag p{font-size:15.5px}}.capa.capag h1{font-size:clamp(25px,7.4vw,42px);color:#fff}
 .emb{display:block;width:100%;height:80vh;border:0;opacity:0}.emb.ok{opacity:1}
@@ -206,7 +207,7 @@ const alt=()=>{R.style.setProperty("--topo",T.offsetHeight+"px");return T.offset
 const marca=()=>{if(q.offsetParent===null)return;const l=alt()+40;let k=-1;N.classList.toggle("on",!H||q.getBoundingClientRect().top+H.getBoundingClientRect().bottom<T.offsetHeight);A.forEach((a,i)=>{if(y(a)<=l)k=i});if(fixo>=0)k=fixo;if(k===atual)return;atual=k;B.forEach((b,i)=>i===k?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"));if(k>=0){const b=B[k];N.scrollLeft=b.offsetLeft-N.clientWidth/2+b.offsetWidth/2}};
 window.irCiclo=i=>{fixo=i;scrollTo(0,scrollY+y(A[i])-alt()-12);marca()};B.forEach((b,i)=>b.addEventListener("click",()=>irCiclo(i)));addEventListener("scroll",marca,{passive:true});addEventListener("resize",marca);marca()}
 // No computador, a calculadora cresce até o rodapé.
-const crescer=()=>{const q=document.querySelector('.emb[data-src="/calculadora/"]');if(!q||!q.offsetParent||!q.contentDocument||!q.classList.contains("ok"))return;const h=innerHeight-$("capac").getBoundingClientRect().bottom-scrollY+38-document.querySelector("footer").offsetHeight-10;q.contentDocument.documentElement.style.setProperty("--alt",Math.min(900,Math.max(0,h))+"px")};
+const crescer=()=>{const q=document.querySelector('.emb[data-src="/calculadora/"]');if(!q||!q.offsetParent||!q.contentDocument||!q.classList.contains("ok"))return;const h=innerHeight-q.getBoundingClientRect().top-scrollY-document.querySelector("footer").offsetHeight-10;q.contentDocument.documentElement.style.setProperty("--alt",Math.min(900,Math.max(0,Math.floor(h)-2))+"px")};
 addEventListener("resize",crescer);
 {const V=document.querySelector(".capa svg.v").outerHTML;document.querySelectorAll(".capac,.capag").forEach((e,n)=>e.insertAdjacentHTML("afterbegin",V.replace(/id="(\w+)"/g,`id="$1k${n}"`).replace(/url\(#(\w+)\)/g,`url(#$1k${n})`).replace(/href="#(\w+)"/g,`href="#$1k${n}"`)))}
 function ir(){let t=location.hash.slice(1);if(!TIT[t])t="inicio";telas.forEach(x=>{x.hidden=x.dataset.tela!==t;if(!x.hidden)x.querySelectorAll(".emb").forEach(abrir)});
