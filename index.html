@@ -75,32 +75,20 @@ p{margin:0 0 16px;text-wrap:pretty}
 @media(max-width:820px){.quadros{grid-template-columns:1fr}.q{padding:20px 16px}.mr{grid-template-columns:86px minmax(0,1fr) 136px;gap:8px}.dw{grid-template-columns:1fr}.dl{grid-template-columns:1fr}}
 /* ciclo */
 section{padding:84px 0}
-.duas{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 64px;align-items:center}
-@media(max-width:820px){section{padding:60px 0}.duas{grid-template-columns:1fr;gap:30px}}
-.passos{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+@media(max-width:820px){section{padding:60px 0}}
+.passos{margin:26px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px 36px}@media(max-width:820px){.passos{grid-template-columns:1fr}}
 .passos li{padding-left:18px;border-left:3px solid var(--gt)}.passos b{display:block}.passos span{color:var(--mut);font-size:16px}
-.rod{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.rod caption{text-align:left;font-weight:700;font-size:19px;padding-bottom:10px}
-.rod th{font-size:14.5px;font-weight:600;color:var(--mut);text-align:left;padding:8px 0;border-bottom:1px solid var(--bd)}
-.rod td{padding:6px 0;height:44px}
-.rod td:first-child{width:72px;font-weight:700}.rod :is(td,th):last-child{text-align:right;width:128px;white-space:nowrap}
-.rod td:last-child{font-weight:700;color:var(--gt)}
-.rod .b{position:relative;z-index:0;display:flex;align-items:center;height:30px;padding:0 10px;font-size:15px;font-weight:600;white-space:nowrap}
-.rod .b::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:var(--w);border-radius:0 6px 6px 0;background:var(--bar)}
-.rod tfoot td{border-top:1px solid var(--bd);font-weight:700}
 /* telas */
 .tit h1,.cont h1{font-size:clamp(28px,4.4vw,40px);line-height:1.12;letter-spacing:-.02em;font-weight:800;margin:0;color:var(--gt)}
 .tit{padding-top:34px;max-width:1108px}.cont{padding-top:44px;padding-bottom:64px}
 .emb{display:block;width:100%;height:80vh;border:0;opacity:0}.emb.ok{opacity:1}
 @media(min-width:1160px){.tit{max-width:1320px;padding-left:16px;padding-right:16px}}
 @media(max-width:760px){.tit{padding-top:24px}.cont{padding-top:30px}.tit h1,.cont h1{font-size:27px}}
-.pula{position:sticky;top:var(--topo,62px);z-index:4;background:var(--bg);border-bottom:1px solid var(--bd);margin-top:14px;overflow-x:auto;scrollbar-width:none}.pula[hidden]{display:none}
-.pula>div{display:flex;gap:8px;max-width:1108px;margin:0 auto;padding:10px 16px;width:max-content;min-width:min(100%,1108px)}
-.pula button{font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:42px;padding:0 16px;border-radius:10px;border:1px solid #2a6d55;background:#123d2f;color:#9be8c9;cursor:pointer;white-space:nowrap}
-.pula button:hover{border-color:var(--gt)}.pula button[aria-current]{background:#1f7f5e;border-color:#2f9c76;color:#fff}
-[data-theme=light] .pula button{background:#cdeedd;border-color:#a5dbc2;color:#0b5c3d}[data-theme=light] .pula button[aria-current]{background:#0f7d53;border-color:#0f7d53;color:#fff}
-@media(min-width:1160px){.pula>div{max-width:1320px;min-width:min(100%,1320px)}}
-@media(max-width:480px){.pula>div{gap:6px;padding:9px 14px}.pula button{font-size:14px;padding:0 10px;flex:1}}
+.pula{position:fixed;left:0;right:0;top:var(--topo,62px);z-index:4;background:#064038;border-top:1px solid #ffffff24;box-shadow:0 6px 16px #0003;overflow-x:auto;scrollbar-width:none;visibility:hidden}.pula.on{visibility:visible}
+.pula>div{display:flex;gap:8px;margin:0 auto;padding:9px 16px;width:max-content;min-width:min(100%,1320px)}
+.pula button{font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:40px;padding:0 18px;border-radius:10px;border:1px solid #ffffff40;background:#ffffff1c;color:#fff;cursor:pointer;white-space:nowrap}
+.pula button:hover{background:#ffffff33}.pula button:focus-visible{outline-color:#fff;outline-offset:-3px}.pula button[aria-current]{background:#e9f7f0;border-color:#e9f7f0;color:#06402f}
+@media(max-width:480px){.pula>div{gap:6px;padding:8px 14px}.pula button{font-size:14px;padding:0 10px;flex:1}}
 /* grupos */
 .grupos{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:26px}
 .grupos a{display:flex;align-items:center;gap:16px;padding:20px 0;border-top:1px solid var(--bd)}
@@ -147,18 +135,17 @@ footer{background:#05302a;color:#d8efe6;padding:22px 0}footer p{font-size:14.5px
 <div class="q"><h2>Lucro por Mês</h2><div id="pm"></div></div>
 <div class="q op"><h2>Entradas por Operação</h2><div class="dw"><svg id="dn" viewBox="0 0 200 200" role="img" aria-label="Entradas por operação"></svg><div class="dl" id="dl"></div></div></div>
 </div></div>
-<section><div class="w duas">
-<div><h2>Como Funciona um Ciclo de Alavancagem</h2>
+<section><div class="w">
+<h2>Como Funciona um Ciclo de Alavancagem</h2>
 <p class="lead">O ciclo é dividido em rodadas. A meta de cada rodada é dobrar a stake.</p>
 <ul class="passos">
 <li><b>Bateu a meta, a rodada termina.</b><span>O lucro da rodada chegou ao valor da stake.</span></li>
 <li><b>Uma parte é sacada.</b><span>O dinheiro do saque sai do ciclo.</span></li>
 <li><b>O que sobra vira a próxima stake.</b><span>E começa a rodada seguinte, até fechar o ciclo.</span></li>
-</ul></div>
-<table class="rod" id="rod"></table>
+</ul>
 </div></section>
 </div>
-<div data-tela="ciclos" hidden><div class="w tit"><h1>Ciclos de Alavancagem</h1></div><nav class="pula" id="pula" aria-label="Ir para o ciclo" hidden></nav><iframe class="emb" data-src="/ciclos/" title="Todos os ciclos com as entradas"></iframe></div>
+<div data-tela="ciclos" hidden><div class="w tit"><h1>Ciclos de Alavancagem</h1></div><nav class="pula" id="pula" aria-label="Ir para o ciclo"></nav><iframe class="emb" data-src="/ciclos/" title="Todos os ciclos com as entradas"></iframe></div>
 <div data-tela="calculadora" hidden><iframe class="emb" data-src="/calculadora/" title="Calculadora EV+"></iframe></div>
 <div data-tela="contato" hidden><div class="w cont"><h1>Grupos e Contato</h1>
 <div class="grupos">
@@ -192,8 +179,6 @@ $("dn").innerHTML=O.map(([n,v],i)=>{const l=v/t*C,h=`<circle cx="100" cy="100" r
 $("dl").innerHTML=O.map(([n,v],i)=>`<div class="di"><i style="background:${COR[i%10]}"></i><span>${esc(n)}</span><b>${f(v/t*100,1)}%</b><small>${v}</small></div>`).join("")}
 function mostra(){quadros();const T=D.T;$("lp").textContent=us(T.lp);$("acc").textContent=f(T.acc*100,1)+"%";$("n").textContent=T.n.toLocaleString("pt-BR");$("sq").textContent=us(T.saque);$("cc").textContent=T.completos+" de "+T.ciclos;
 $("upd").textContent="Valores em dólar (US$). Atualizado em "+new Date(D.upd).toLocaleDateString("pt-BR")+".";
-const C=D.C.filter(c=>c.status==="encerrado").pop();if(C){const m=Math.max(...C.R.map(r=>r.rs));
-$("rod").innerHTML=`<caption>${C.nome}, rodada por rodada</caption><thead><tr><th scope="col">Rodada</th><th scope="col">Stake</th><th scope="col">Saque</th></tr></thead><tbody>`+C.R.map(r=>`<tr><td>${r.n}</td><td><div class="b" style="--w:${(r.rs/m*100).toFixed(1)}%">${us(r.rs,0)}</div></td><td>${us(r.saque)}</td></tr>`).join("")+`</tbody><tfoot><tr><td>Total</td><td></td><td>${us(C.saque)}</td></tr></tfoot>`}
 curva()}
 mostra();new ResizeObserver(curva).observe($("cv").parentNode);
 fetch("/ciclos/",{cache:"no-cache"}).then(r=>r.text()).then(t=>{const m=t.match(/const D=(\{.*\});?\s*\n/);const N=m&&JSON.parse(m[1]);if(N&&N.T.n>0&&N.curve.length>1){D=N;mostra()}}).catch(()=>{});
@@ -208,10 +193,10 @@ const e=d.createElement("style");e.textContent="html{overflow-y:hidden}body{min-
 const h=()=>{const v=Math.ceil(d.body.getBoundingClientRect().height);if(v>50)q.style.height=v+"px"};new q.contentWindow.ResizeObserver(h).observe(d.body);h();q.classList.add("ok");if(q.dataset.src==="/ciclos/")pular(q)});q.src=q.dataset.src+"?v="+Math.floor(Date.now()/6e4)}
 // Botões para ir direto a cada ciclo, sempre visíveis abaixo do menu.
 function pular(q){const N=$("pula"),T=document.querySelector(".topo"),A=[...q.contentDocument.querySelectorAll(".cic")];if(A.length<2)return;
-N.innerHTML="<div>"+A.map(a=>`<button type="button">${esc(a.querySelector("h3").textContent)}</button>`).join("")+"</div>";N.hidden=false;const B=[...N.querySelectorAll("button")];
+N.innerHTML="<div>"+A.map(a=>`<button type="button">${esc(a.querySelector("h3").textContent)}</button>`).join("")+"</div>";const H=q.contentDocument.querySelector("#pulos");const B=[...N.querySelectorAll("button")];
 const alt=()=>{R.style.setProperty("--topo",T.offsetHeight+"px");return T.offsetHeight+N.offsetHeight},y=a=>q.getBoundingClientRect().top+a.getBoundingClientRect().top;let atual=-2;
-const marca=()=>{if(N.offsetParent===null)return;const l=alt()+40;let k=-1;A.forEach((a,i)=>{if(y(a)<=l)k=i});if(k===atual)return;atual=k;B.forEach((b,i)=>i===k?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"));if(k>=0){const b=B[k];N.scrollLeft=b.offsetLeft-N.clientWidth/2+b.offsetWidth/2}};
-B.forEach((b,i)=>b.addEventListener("click",()=>{scrollTo(0,scrollY+y(A[i])-alt()-12);marca()}));addEventListener("scroll",marca,{passive:true});addEventListener("resize",marca);marca()}
+const marca=()=>{if(q.offsetParent===null)return;const l=alt()+40;let k=-1;N.classList.toggle("on",!H||q.getBoundingClientRect().top+H.getBoundingClientRect().bottom<T.offsetHeight);A.forEach((a,i)=>{if(y(a)<=l)k=i});if(k===atual)return;atual=k;B.forEach((b,i)=>i===k?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"));if(k>=0){const b=B[k];N.scrollLeft=b.offsetLeft-N.clientWidth/2+b.offsetWidth/2}};
+window.irCiclo=i=>{scrollTo(0,scrollY+y(A[i])-alt()-12);marca()};B.forEach((b,i)=>b.addEventListener("click",()=>irCiclo(i)));addEventListener("scroll",marca,{passive:true});addEventListener("resize",marca);marca()}
 function ir(){let t=location.hash.slice(1);if(!TIT[t])t="inicio";telas.forEach(x=>{x.hidden=x.dataset.tela!==t;if(!x.hidden)x.querySelectorAll(".emb").forEach(abrir)});
 document.querySelectorAll(".menu a").forEach(a=>a.getAttribute("href")==="#"+t?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));document.title=TIT[t];scrollTo(0,0)}
 addEventListener("hashchange",ir);ir();

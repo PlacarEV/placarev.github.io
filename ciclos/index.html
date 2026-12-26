@@ -45,6 +45,7 @@ b,.n{font-variant-numeric:tabular-nums}
 <section class="hero" id="resumo">
   <div><small>Lucro Total dos Ciclos</small><div class="bv" id="hLp"></div><span class="pill" id="hSq"></span></div>
   <div class="st" id="hSt"></div>
+  <nav class="pulos" id="pulos" aria-label="Ir para o ciclo"></nav>
 </section>
 
 <style>
@@ -125,6 +126,10 @@ th:first-child,td:first-child{text-align:left}
 @media(min-width:1280px){main{max-width:1320px}.te{font-size:13.5px}.te th{white-space:normal;line-height:1.25;font-size:11px;letter-spacing:.3px}.te th,.te td{padding-left:5px;padding-right:5px}.te th:nth-child(-n+3){white-space:nowrap}.rs{min-width:64px}}
 :root:not([data-theme=light]) details:not([open]) summary{background:#17614a;color:#eafff6;box-shadow:none;border:1px solid #23805f}
 :root:not([data-theme=light]) details[open] summary{color:#7fd9b4;border:1px solid #2a6d55}
+.pulos{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid #ffffff2e;padding-top:16px}
+.pulos button{font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:42px;padding:0 18px;border-radius:10px;border:1px solid #ffffff40;background:#ffffff1c;color:#fff;cursor:pointer}
+.pulos button:hover{background:#ffffff33}.pulos button:focus-visible{outline:3px solid #fff;outline-offset:2px}.cic{scroll-margin-top:12px}
+@media(max-width:480px){.pulos{gap:6px}.pulos button{flex:0 1 calc(33.33% - 4px);padding:0 6px}}
 .foot{color:var(--mut);font-size:13px;text-align:center;margin-top:20px}
 </style>
 <style>
@@ -175,6 +180,8 @@ $("ciclos").innerHTML=[...D.C].reverse().map(c=>{const on=c.status==="ativo";
   <div class="cg">${k("Stake Inicial",U(c.stake),"g")}${k("Rodadas",c.rodadas)}${k("Entradas",c.n)}${k("Tx. de Acerto",P(c.acc))}${k("Greens / Reds",`<span class="g">✔︎ ${c.g}</span> <span class="r" style="margin-left:6px">✘ ${c.r}</span>`)}${k("ROI",(c.roi>0?"+":"")+P(c.roi),c.roi>=0?"g":"r")}${k("Saques",U(c.saque),"g")}${k("Taxa da Exchange",String(c.taxa).replace(".",",")+"%")}<div class="lc"><small>Lucro</small><b class="${c.lp>=0?"g":"r"}">${U(c.lp)}</b></div></div>
   <details open><summary data-o="Ocultar entradas do ${esc(c.nome)}" data-c="Ver as entradas do ${esc(c.nome)}">Ocultar entradas do ${esc(c.nome)}</summary>${rods}</details></article>`}).join("");
 
+{const A=[...document.querySelectorAll("#ciclos .cic")];$("pulos").innerHTML=A.map(a=>`<button type="button">${esc(a.querySelector("h3").textContent)}</button>`).join("");
+$("pulos").querySelectorAll("button").forEach((b,i)=>b.addEventListener("click",()=>{let f;try{f=parent!==window&&parent.irCiclo}catch(e){}f?f(i):A[i].scrollIntoView()}))}
 const svg=$("cv"),tip=$("tip"),C=D.curve;
 function draw(){const W=svg.clientWidth||600,H=240,L=58,R=10,Tp=12,B=26;svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
   if(C.length<2){svg.innerHTML="";return}
