@@ -19,6 +19,7 @@ main{max-width:520px;margin:0 auto;padding:0 16px 36px}
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </style>
+<script>try{if(localStorage.getItem("calcTema")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 </head>
 <body>
 <style>
@@ -39,7 +40,13 @@ header p{margin:8px auto 0;color:#e4f7ef;font-size:17px;text-shadow:0 1px 4px #0
 <img class="logo" src="logo.png" alt="Logo do PlacarEV+: bola de futebol sobre o gol com barras verdes e vermelhas" width="150" height="150">
 <h1>Placar<b>EV+</b></h1>
 <p>Análises e Dados sobre Futebol.</p>
-</header>
+<button type="button" id="tema" aria-label="Mudar para a versão clara"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sol"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300 7 7M17 17l1.700 1.700M5.300 18.700 7 17M17 7l1.700-1.700"/></g><path class="lua" d="M20 14.500A8.300 8.300 0 0 1 9.500 4 8.300 8.300 0 1 0 20 14.500z"/></svg></button></header>
+<style>
+#tema{position:absolute!important;right:14px;top:34px;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid #ffffff4d;background:#03302bb3;color:#fff;cursor:pointer;padding:0}
+#tema:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#tema svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tema .lua{display:none}[data-theme=light] #tema .lua{display:inline}[data-theme=light] #tema .sol{display:none}
+</style>
 <main>
 <style>
 nav{display:grid;gap:12px;margin-top:-40px;position:relative}
@@ -62,6 +69,14 @@ nav .vip em{color:#06241a;border-color:#06241a66}
 </style>
 <nav id="nav" aria-label="Links"></nav>
 </main>
+<style>
+:root[data-theme=light]{color-scheme:light;--bg:#eaf2ee;--card:#fff;--bd:#d3dfd9;--ink:#14201a;--mut:#56645c}
+header h1{color:#fff}header h1 b{color:#2ee6a0}
+[data-theme=light] nav :is(a,div.l):not(.vip,.dest){box-shadow:0 5px 16px #0b3d2a14}
+[data-theme=light] nav i{background:#d9f3e6;color:#0b6e49}
+[data-theme=light] nav a.dest{background:linear-gradient(110deg,#0d6b4d,#0a4a4a);border-color:#0d6b4d;box-shadow:0 8px 20px #0b3d2a33}[data-theme=light] nav .dest i{background:#2ee6a0;color:#06241a}
+[data-theme=light] nav :is(a,div).vip{background:#2ee6a0;border-color:#2ee6a0;box-shadow:0 8px 20px #12a06d33}[data-theme=light] nav .vip i{background:#06241a;color:#2ee6a0}
+</style>
 <script>
 {
 // Para ativar um botão, cole o endereço em "url". Vazio = aparece "Em breve".
@@ -77,6 +92,10 @@ document.getElementById('nav').innerHTML=LINKS.map(l=>{
 const c=`<i><svg viewBox="0 0 24 24" aria-hidden="true">${l.i}</svg></i><span><b>${l.t}</b><small>${l.s}</small></span>`;
 return l.url?`<a class="${l.vip?'vip':l.dest?'dest':''}" href="${l.url}" target="_blank" rel="noopener">${c}</a>`:`<div class="l ${l.vip?'vip':''}">${c}<em>Em breve</em></div>`}).join('');
 }
+</script>
+<script>
+{const b=document.getElementById("tema"),R=document.documentElement,p=()=>b.setAttribute("aria-label","Mudar para a versão "+(R.dataset.theme==="light"?"escura":"clara"));p();
+b.addEventListener("click",()=>{const c=R.dataset.theme==="light";if(c)delete R.dataset.theme;else R.dataset.theme="light";p();try{localStorage.setItem("calcTema",c?"dark":"light")}catch(e){}})}
 </script>
 </body>
 </html>
