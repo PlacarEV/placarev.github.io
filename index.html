@@ -194,7 +194,7 @@ const C=D.C.filter(c=>c.status==="encerrado").pop();if(C){const m=Math.max(...C.
 $("rod").innerHTML=`<caption>${C.nome}, rodada por rodada</caption><thead><tr><th scope="col">Rodada</th><th scope="col">Stake</th><th scope="col">Saque</th></tr></thead><tbody>`+C.R.map(r=>`<tr><td>${r.n}</td><td><div class="b" style="--w:${(r.rs/m*100).toFixed(1)}%">${us(r.rs,0)}</div></td><td>${us(r.saque)}</td></tr>`).join("")+`</tbody><tfoot><tr><td>Total</td><td></td><td>${us(C.saque)}</td></tr></tfoot>`}
 curva()}
 mostra();new ResizeObserver(curva).observe($("cv").parentNode);
-fetch("/ciclos/").then(r=>r.text()).then(t=>{const m=t.match(/const D=(\{.*\});?\s*\n/);const N=m&&JSON.parse(m[1]);if(N&&N.T.n>0&&N.curve.length>1){D=N;mostra()}}).catch(()=>{});
+fetch("/ciclos/",{cache:"no-cache"}).then(r=>r.text()).then(t=>{const m=t.match(/const D=(\{.*\});?\s*\n/);const N=m&&JSON.parse(m[1]);if(N&&N.T.n>0&&N.curve.length>1){D=N;mostra()}}).catch(()=>{});
 const b=$("tema"),R=document.documentElement,p=()=>b.setAttribute("aria-label","Mudar para a versão "+(R.dataset.theme==="light"?"escura":"clara"));p();
 b.addEventListener("click",()=>{const c=R.dataset.theme==="light";if(c)delete R.dataset.theme;else R.dataset.theme="light";p();try{localStorage.setItem("calcTema",c?"dark":"light")}catch(e){}document.querySelectorAll(".emb.ok").forEach(vestir)});
 
@@ -203,7 +203,7 @@ const telas=[...document.querySelectorAll("[data-tela]")],TIT={inicio:"PlacarEV+
 function vestir(q){const d=q.contentDocument;if(R.dataset.theme==="light")d.documentElement.dataset.theme="light";else if(q.dataset.src==="/calculadora/")d.documentElement.dataset.theme="dark";else delete d.documentElement.dataset.theme}
 function abrir(q){if(q.src)return;q.addEventListener("load",()=>{const d=q.contentDocument;
 const e=d.createElement("style");e.textContent="html{overflow-y:hidden}body{min-height:0!important;background:none!important}.top,#tema,.campo,#pciclo,#meses,#curva,#metodos{display:none!important}main{padding-top:20px!important}";d.head.append(e);vestir(q);
-const h=()=>{const v=Math.ceil(d.body.getBoundingClientRect().height);if(v>50)q.style.height=v+"px"};new q.contentWindow.ResizeObserver(h).observe(d.body);h();q.classList.add("ok");if(q.dataset.src==="/ciclos/")pular(q)});q.src=q.dataset.src}
+const h=()=>{const v=Math.ceil(d.body.getBoundingClientRect().height);if(v>50)q.style.height=v+"px"};new q.contentWindow.ResizeObserver(h).observe(d.body);h();q.classList.add("ok");if(q.dataset.src==="/ciclos/")pular(q)});q.src=q.dataset.src+"?v="+Math.floor(Date.now()/6e4)}
 // Botões para ir direto a cada ciclo, sempre visíveis abaixo do menu.
 function pular(q){const N=$("pula"),T=document.querySelector(".topo"),A=[...q.contentDocument.querySelectorAll(".cic")];if(A.length<2)return;
 N.innerHTML="<div>"+A.map(a=>`<button type="button">${esc(a.querySelector("h3").textContent)}</button>`).join("")+"</div>";N.hidden=false;const B=[...N.querySelectorAll("button")];
