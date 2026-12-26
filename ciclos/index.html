@@ -8,9 +8,9 @@
 <meta name="claude:search" content="Página de leitura com os resultados dos ciclos de alavancagem em trading esportivo na exchange: lucro total, taxa de acerto, ROI, saques, entradas por operação, curva de lucro acumulado, lucro por mês e cada ciclo com suas rodadas e a lista de entradas (jogo, operação, odds, resultado e lucro). Tema escuro com verde, no estilo de um painel de trader.">
 <script>{let t;try{t=localStorage.getItem("calcTema")}catch(e){}document.documentElement.dataset.theme=t==="dark"||t==="blue"?t:"light"}</script>
 <style>
-:root{color-scheme:dark;--bg:#0e1211;--card:#161b1a;--bd:#27302d;--ink:#edf2f0;--mut:#9fada7;--g:#35d79b;--r:#ff7583;--bt:#17614a;--bh:#1c7358;--fx:#1c2321;--trk:#242c2a;--gb:#173228;--gt:#8fd3b1;--rb:#351d24;--rt:#eb9aa8;--zb:#2c3532;--sb:none;--hr:linear-gradient(120deg,#075a40,#054a47 55%,#053a45);--pb:linear-gradient(120deg,#075a40,#05494a);--ph:#0c6b4d}
-:root[data-theme=blue]{color-scheme:dark;--bg:#111627;--card:#1a2033;--bd:#2c3549;--ink:#eef1f7;--mut:#a3adc0;--g:#35d79b;--r:#ff7583;--bt:#17614a;--bh:#1c7358;--fx:#222a3f;--trk:#2a3348;--gb:#17393a;--gt:#8fd3b1;--rb:#3b2236;--rt:#eb9aa8;--zb:#2f384d;--sb:none;--hr:#1a2033;--hb:#2c3549;--pb:#28334f;--ph:#33405f}
-:root[data-theme=light]{color-scheme:light;--bg:#f0f5f2;--card:#fff;--bd:#dbe4df;--ink:#13201a;--mut:#55645c;--g:#0b7049;--r:#c5303f;--bt:#0f7d53;--bh:#0c6b47;--fx:#f1f6f3;--trk:#e6edea;--gb:#dcf3e7;--gt:#0a6844;--rb:#fce5e8;--rt:#a82633;--zb:#e6ebe8;--sb:0 1px 2px #0b3d2a0d,0 12px 28px -18px #0b3d2a40;--hr:linear-gradient(120deg,#075a40,#054a47 55%,#053a45);--pb:linear-gradient(120deg,#075a40,#05494a);--ph:#0c6b4d}
+:root{color-scheme:dark;--bg:#0e1211;--card:#161b1a;--bd:#27302d;--ink:#edf2f0;--mut:#9fada7;--g:#35d79b;--r:#ff7583;--bt:#17614a;--bh:#1c7358;--fx:#1c2321;--trk:#242c2a;--gb:#173228;--gt:#8fd3b1;--rb:#351d24;--rt:#eb9aa8;--zb:#2c3532;--sb:none;--pb:linear-gradient(120deg,#075a40,#05494a);--ph:#0c6b4d}
+:root[data-theme=blue]{color-scheme:dark;--bg:#111627;--card:#1a2033;--bd:#2c3549;--ink:#eef1f7;--mut:#a3adc0;--g:#35d79b;--r:#ff7583;--bt:#17614a;--bh:#1c7358;--fx:#222a3f;--trk:#2a3348;--gb:#17393a;--gt:#8fd3b1;--rb:#3b2236;--rt:#eb9aa8;--zb:#2f384d;--sb:none;--pb:#28334f;--ph:#33405f}
+:root[data-theme=light]{color-scheme:light;--bg:#f0f5f2;--card:#fff;--bd:#dbe4df;--ink:#13201a;--mut:#55645c;--g:#0b7049;--r:#c5303f;--bt:#0f7d53;--bh:#0c6b47;--fx:#f1f6f3;--trk:#e6edea;--gb:#dcf3e7;--gt:#0a6844;--rb:#fce5e8;--rt:#a82633;--zb:#e6ebe8;--sb:0 1px 2px #0b3d2a0d,0 12px 28px -18px #0b3d2a40;--pb:linear-gradient(120deg,#075a40,#05494a);--ph:#0c6b4d}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--g);outline-offset:2px}
@@ -28,10 +28,10 @@ h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.01em}b{font-weight:600;font-v
 .opc button:hover,.opc [aria-pressed=true]{background:color-mix(in srgb,var(--g) 14%,transparent)}.opc [aria-pressed=true]{font-weight:600}
 .opc button:before{content:"";width:20px;height:20px;border-radius:50%;border:2px solid #35d79b;background:#fff}.opc [data-t=blue]:before{background:#2b4482}.opc [data-t=dark]:before{background:#0e1211}
 /* resumo */
-.hero{border-radius:14px;padding:22px 26px;margin-bottom:14px;color:#fff;background:var(--hr);box-shadow:inset 0 0 0 1px var(--hb,transparent);display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center}
-.hero small{color:#bfe0d3}.hero small,.cg small{font-size:12.5px}.hero .bv{font-size:clamp(22px,2.5vw,28px);font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:2px 0 6px;white-space:nowrap;font-variant-numeric:tabular-nums}#hSq{font-size:13.5px;color:#dff2ea}
-.st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:13px}.st div{padding:1px 18px;border-left:1px solid #ffffff26}.st b{display:block;font-size:15px;margin-top:2px;white-space:nowrap}
-.up{color:#5cf0b4}.dn{color:#ff9ba6}
+.hero{border-radius:14px;padding:22px 26px;margin-bottom:14px;background:var(--card);border:1px solid var(--bd);box-shadow:var(--sb);display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center}
+.hero small,.cg small{font-size:12.5px}.hero .bv{font-size:clamp(22px,2.5vw,28px);font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:2px 0 6px;white-space:nowrap;font-variant-numeric:tabular-nums}#hSq{font-size:13.5px}
+.st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:13px}.st div{padding:1px 18px;border-left:1px solid var(--bd)}.st b{display:block;font-size:15px;margin-top:2px;white-space:nowrap}
+.up{color:var(--g)}.dn{color:var(--r)}
 .pulos{display:flex;gap:10px;margin-bottom:14px}
 .pulos button{flex:1;font-weight:600;font-size:16px;line-height:1;min-height:48px;padding:0 10px;border-radius:10px;border:0;background:var(--pb);color:#fff}.pulos button:hover{background:var(--ph)}
 /* ciclos */
