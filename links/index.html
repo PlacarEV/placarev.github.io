@@ -15,20 +15,20 @@
 <script>{let t;try{t=localStorage.getItem("calcTema")}catch(e){}document.documentElement.dataset.theme=t==="dark"||t==="blue"?t:"light"}</script>
 <style>
 @font-face{font-family:Titulo;src:url(/titulo.woff2) format("woff2");font-display:swap}
-:root{color-scheme:dark;--bg:#0e1211;--card:#161b1a;--bd:#27302d;--ink:#edf2f0;--mut:#9fada7;--g:#35d79b;--ic:#12352a;--ici:#5fe0b0;--sb:none;--est:#054a45 url(/estadio.svg);--ds:linear-gradient(110deg,#0d6449,#0a4445);--db:#0d6449}
-:root[data-theme=blue]{color-scheme:dark;--bg:#111627;--card:#1a2033;--bd:#2c3549;--ink:#eef1f7;--mut:#a3adc0;--g:#35d79b;--ic:#16383a;--ici:#5fe0b0;--sb:none;--est:#131a33 url(/estadio-escuro.svg);--ds:#28334f;--db:#35415f}
-:root[data-theme=light]{color-scheme:light;--bg:#f0f5f2;--card:#fff;--bd:#dbe4df;--ink:#13201a;--mut:#55645c;--g:#0f7d53;--ic:#e0f3ea;--ici:#0b7049;--sb:0 1px 2px #0b3d2a0d,0 10px 24px -16px #0b3d2a4d;--est:#054a45 url(/estadio.svg);--ds:linear-gradient(110deg,#0d6449,#0a4445);--db:#0d6449}
+:root{color-scheme:dark;--bg:#0e1211;--card:#161b1a;--bd:#27302d;--ink:#edf2f0;--mut:#9fada7;--g:#35d79b;--ic:#12352a;--ici:#5fe0b0;--sb:none;--est:#054a45 url(/estadio.svg?5);--ds:linear-gradient(110deg,#0d6449,#0a4445);--db:#0d6449}
+:root[data-theme=blue]{color-scheme:dark;--bg:#111627;--card:#1a2033;--bd:#2c3549;--ink:#eef1f7;--mut:#a3adc0;--g:#35d79b;--ic:#16383a;--ici:#5fe0b0;--sb:none;--est:#131a33 url(/estadio-escuro.svg?5);--ds:#28334f;--db:#35415f}
+:root[data-theme=light]{color-scheme:light;--bg:#f0f5f2;--card:#fff;--bd:#dbe4df;--ink:#13201a;--mut:#55645c;--g:#0f7d53;--ic:#e0f3ea;--ici:#0b7049;--sb:0 1px 2px #0b3d2a0d,0 10px 24px -16px #0b3d2a4d;--est:#054a45 url(/estadio.svg?5);--ds:linear-gradient(110deg,#0d6449,#0a4445);--db:#0d6449}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}:focus-visible{outline:3px solid var(--g);outline-offset:3px}
-header{position:relative;height:264px;padding:21px 16px 0;text-align:center;color:#fff;background:var(--est) 0 0/100% 264px}
-header img{border-radius:50%;display:block;margin:0 auto 7px;box-shadow:0 4px 16px #0006}
+header{position:relative;height:220px;padding:10px 16px 0;text-align:center;color:#fff;background:var(--est) 0 0/100% 220px}
+header img{border-radius:50%;display:block;margin:0 auto 5px;box-shadow:0 4px 16px #0006}
 h1{margin:0;font:400 clamp(19px,5.3vw,29px)/1.15 Titulo,system-ui,sans-serif;letter-spacing:-.025em}h1 b{color:#2ee6a0;font-weight:400}
-header p{margin:6px 0 0;font-size:14px;line-height:1.3;color:#dcf3ea}
+header p{margin:4px 0 0;font-size:14px;line-height:1.3;color:#dcf3ea}
 #tema{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid #ffffff4d;background:#0b1f22b3;color:#fff;cursor:pointer;padding:0}#tema:focus-visible{outline-color:#fff}
 #tema svg,i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .sol,.lua,.gota{display:none}[data-theme=light] .sol,[data-theme=dark] .lua,[data-theme=blue] .gota{display:inline}
-.temas{position:absolute;right:14px;top:32px;z-index:2}
+.temas{position:absolute;right:14px;top:20px;z-index:2}
 .opc{position:absolute;right:0;top:calc(100% + 8px);z-index:9;width:158px;padding:6px;border-radius:12px;background:var(--card);border:1px solid var(--bd);box-shadow:0 12px 30px -8px #0008;text-align:left}
 .opc button{display:flex;align-items:center;gap:11px;width:100%;min-height:44px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--ink);font:500 15.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;cursor:pointer}
 .opc button:hover,.opc [aria-pressed=true]{background:color-mix(in srgb,var(--g) 14%,transparent)}.opc [aria-pressed=true]{font-weight:600}
@@ -46,7 +46,7 @@ em{flex:none;font-style:normal;font-size:13px;font-weight:500;border:1px solid c
 </style>
 </head>
 <body>
-<header><img src="/logo.webp" alt="" width="74" height="74"><h1>Placar<b>EV+</b></h1><p>Análises e Dados sobre Futebol.</p>
+<header><img src="/logo.webp" alt="" width="52" height="52"><h1>Placar<b>EV+</b></h1><p>Análises e Dados sobre Futebol.</p>
 <div class="temas"><button type="button" id="tema" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sol"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></g><path class="lua" d="M20 14.5A8.3 8.3 0 0 1 9.5 4 8.3 8.3 0 1 0 20 14.5z"/><path class="gota" d="M12 3c3.6 4.3 6 7.3 6 10.7a6 6 0 0 1-12 0C6 10.3 8.4 7.3 12 3z"/></svg></button><div class="opc" role="group" aria-label="Cor do site" hidden><button type="button" data-t="light">Claro</button><button type="button" data-t="blue">Azul</button><button type="button" data-t="dark">Escuro</button></div></div></header>
 <main><nav id="nav" aria-label="Links"></nav></main>
 <script>
