@@ -263,7 +263,7 @@ $("saida").addEventListener("input",e=>{const el=e.target;if(/^\s*fin/i.test(el.
 $("limpar").addEventListener("click",()=>{$("valor").value="100";for(const i of["odd","saida"])$(i).value="";calc();$("odd").focus()});
 const mq=matchMedia("(min-width:900px)"),ab=()=>{document.querySelector(".aj").open=mq.matches};ab();mq.addEventListener("change",ab);
 const tema=t=>{document.documentElement.dataset.theme=t;const c=t==="light";$("tema").setAttribute("aria-label","Mudar para a versão "+(c?"escura":"clara"));$("tema").querySelector("span").textContent=c?"Escuro":"Claro"};
-let tm="dark";try{tm=localStorage.getItem("calcTema")||tm}catch(e){}tema(tm==="light"?"light":"dark");
+let tm="light";try{tm=localStorage.getItem("calcTema")||tm}catch(e){}tema(tm==="light"?"light":"dark");
 $("tema").addEventListener("click",()=>{const n=document.documentElement.dataset.theme==="light"?"dark":"light";tema(n);try{localStorage.setItem("calcTema",n)}catch(e){}});
 window.__calc=calc;calc();
 }
