@@ -70,6 +70,11 @@ summary:after{content:"";width:8px;height:8px;border:solid;border-width:0 2px 2p
 /* encaixada no site */
 .emb{overflow-y:hidden}.emb body{background:none}.emb main{padding-top:0}.emb :is(.top,#pciclo,#meses,#curva,#metodos){display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* amarelo nos dados */
+:root{--am:#f3dc96}:root[data-theme=light]{--am:#8a6400}
+.hero small,.cg small{color:var(--am);font-weight:700;font-size:14.5px}
+.st b,.cg b{font-size:18.5px}
+@media(max-width:600px){.st b,.cg b{font-size:17.5px}}
 </style>
 </head>
 <body>
