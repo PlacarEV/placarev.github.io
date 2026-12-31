@@ -114,6 +114,7 @@ footer{background:var(--fo);color:var(--fi);padding:9px 16px;font-size:14px;text
 :root[data-theme=glass] .capa p{color:#f3f5fa}
 :root[data-theme=glass] .capa~div>:is(.sobe,.emb){margin-top:-84px}
 :root[data-theme=glass][data-tela=calculadora] .capa~div>.emb{margin-top:-106px}
+:root[data-theme=glass][data-tela=calculadora] #tons{opacity:.22}
 :root[data-theme=glass] .q,:root[data-theme=glass] .como{background:var(--luz),var(--vf);border:1px solid var(--vb);border-top-color:var(--vt);border-radius:20px;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
 :root[data-theme=glass] .como{width:calc(100% - 32px);max-width:1288px;margin:16px auto 32px;padding:28px 26px 30px;box-shadow:var(--sb)}
 :root[data-theme=glass] :is(.q h2,.como h2){color:var(--am)}
@@ -207,7 +208,7 @@ document.addEventListener("click",e=>{if(!e.target.closest(".temas"))abre(false)
 // Telas: cada item do menu mostra só a sua. Ciclos e Calculadora são as próprias páginas /ciclos e /calculadora, em modo encaixado (classe "emb").
 const TELA={inicio:["PlacarEV+ | Análises e Dados sobre Futebol",$("ct").innerHTML,$("cs").textContent],ciclos:["Ciclos | PlacarEV+","Ciclos de Alavancagem","Resultados e entradas de cada ciclo."],calculadora:["Calculadora EV+ | PlacarEV+","Calculadora<b>EV+</b>",""],contato:["Grupos e Contato | PlacarEV+","Grupos e Contato","Acompanhe o PlacarEV+."]},calcu=um('.emb[data-src="/calculadora/"]');
 // Mudou o visual de /ciclos ou /calculadora? Aumente este número, para ninguém ver a versão antiga guardada no aparelho.
-const VER=7;
+const VER=8;
 function abrir(q){if(q.src)return;q.addEventListener("load",()=>{const d=q.contentDocument;d.documentElement.classList.add("emb");vestir(q);
 const h=()=>{const v=Math.ceil(d.body.getBoundingClientRect().height);if(v>50)q.style.height=v+"px"};new q.contentWindow.ResizeObserver(h).observe(d.body);h();q.classList.add("ok");q===calcu?crescer():pular(q)});q.src=q.dataset.src+"?v="+VER}
 // Botões para ir direto a cada ciclo, sempre visíveis abaixo do menu.
