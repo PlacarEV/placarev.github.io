@@ -15,7 +15,7 @@ const faixa=(a,b,f)=>{c.fillStyle=f;c.beginPath();c.moveTo(0,a(0));for(let x=0;x
 const gy=Math.round(Math.max(H*.6,O+330)),r0=curva(128+O,-22),t0=curva(144+O,-22),t1=curva(250+O,-20),f1=curva(262+O,-20),b2=curva(gy-26,-14),g0=curva(gy,-10);
 faixa(r0,t0,"#0d1526");c.strokeStyle="#5d7197";c.lineWidth=.9;for(let x=0;x<=W;x+=14){c.beginPath();c.moveTo(x,r0(x));c.lineTo(x+7,t0(x+7));c.lineTo(x+14,r0(x+14));c.stroke()}
 const roupa=["#2d3d5e","#3b4f75","#4d638c","#6d82a8","#1f2c47","#8d9dbb","#3b4f75","#2d3d5e","#a58f6a","#c9d2e2"];
-const gente=(a,b)=>{faixa(a,b,"#0c1425");for(let r=0;r<120;r++){let ok=false;for(let x=(r%2)*2.5;x<W;x+=5){const y=a(x)+5+r*6;if(y>b(x)-2)continue;ok=true;if(R()<.07)continue;const j=R()*1.5;c.fillStyle=roupa[Math.floor(R()*10)];c.fillRect(x-1.9,y+j,3.9,4);c.fillStyle=R()<.5?"#94765f":"#6b5446";c.beginPath();c.arc(x,y-1+j,1.45,0,7);c.fill()}if(!ok)break}};
+const PS=[],gente=(a,b)=>{faixa(a,b,"#0c1425");for(let r=0;r<120;r++){let ok=false;for(let x=(r%2)*2.5;x<W;x+=5){const y=a(x)+5+r*6;if(y>b(x)-2)continue;ok=true;if(R()<.07)continue;const j=R()*1.5;c.fillStyle=roupa[Math.floor(R()*10)];c.fillRect(x-1.9,y+j,3.9,4);c.fillStyle=R()<.5?"#94765f":"#6b5446";PS.push([x,y+j]);c.beginPath();c.arc(x,y-1+j,1.45,0,7);c.fill()}if(!ok)break}};
 gente(t0,t1);faixa(t1,f1,"#18243d");c.strokeStyle="rgba(255,222,160,.55)";c.lineWidth=1.4;c.beginPath();for(let x=0;x<=W;x+=6)c.lineTo(x,t1(x)+1);c.stroke();gente(f1,b2);
 for(let i=-3;i<=3;i++){const x=W/2+i*W/6.2;c.strokeStyle="rgba(8,14,27,.75)";c.lineWidth=5;c.beginPath();c.moveTo(x,t0(x));c.lineTo(x+i*9,b2(x));c.stroke()}
 for(let i=0;i<60*Math.max(1,W/500);i++)halo(R()*W,O+175+R()*Math.max(40,gy-O-210),2.5+R()*4,[[0,"rgba(255,246,222,.85)"],[1,"rgba(255,246,222,0)"]]);
@@ -34,6 +34,9 @@ const bg=c.createRadialGradient(bx-6,by-9,2,bx,by,br);bg.addColorStop(0,"#fff");
 const pen=(x,y,r,a)=>{c.fillStyle="#141b2c";c.beginPath();for(let i=0;i<5;i++)c.lineTo(x+r*Math.cos(a+i*1.2566),y+r*Math.sin(a+i*1.2566));c.fill()};
 pen(bx,by,7,-1.57);for(let i=0;i<5;i++){const a=-1.57+i*1.2566;c.strokeStyle="#141b2c";c.lineWidth=1.2;c.beginPath();c.moveTo(bx+7*Math.cos(a),by+7*Math.sin(a));c.lineTo(bx+14*Math.cos(a),by+14*Math.sin(a));c.stroke();pen(bx+19*Math.cos(a),by+19*Math.sin(a),6.6,a+3.14)}c.restore();
 c.globalCompositeOperation="saturation";c.globalAlpha=.72;c.fillStyle="hsl(0,0%,50%)";c.fillRect(0,0,W,H);c.globalAlpha=1;c.globalCompositeOperation="source-over";
+/* camisas coloridas espalhadas na torcida, por cima do cinza */
+{const T=["#2ee6a0","#22b573","#f5cf5b","#f5cf5b","#ff5c6c","#4d8dff","#ffffff","#ff9f43"],V=(x,y)=>{for(let i=-3;i<=3;i++){const p=W/2+i*W/6.2,q=(y-t0(p))/(b2(p)-t0(p));if(Math.abs(x-p-i*9*q)<4.5)return true}return false};
+PS.forEach(([x,y])=>{const a=R(),k=Math.sin(x*.045+1.3)*Math.sin(y*.06+x*.012),n=.1+(k>.45?.16:0);if(a>n||V(x,y))return;c.globalAlpha=.72+R()*.28;c.fillStyle=T[Math.floor(R()*T.length)];c.fillRect(x-1.9,y,3.9,4)});c.globalAlpha=1}
 c.fillStyle=lg(0,H,[[0,"rgba(5,9,18,.35)"],[.16,"rgba(5,9,18,0)"],[.7,"rgba(5,9,18,0)"],[1,"rgba(5,9,18,.35)"]]);c.fillRect(0,0,W,H)}
 const ja=()=>{cena();new MutationObserver(cena).observe(DE,{attributeFilter:["data-theme"]});addEventListener("resize",()=>{clearTimeout(tm);tm=setTimeout(cena,150)})};
 document.body?ja():addEventListener("DOMContentLoaded",ja)})();
