@@ -12,7 +12,9 @@
 <link rel="icon" href="/logo.webp">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/titulo.woff2" as="font" type="font/woff2" crossorigin>
-<script>{let t;try{t=localStorage.getItem("calcTema")}catch(e){}document.documentElement.dataset.theme=t==="dark"||t==="blue"?t:"light"}</script>
+<script>{let t;try{t=localStorage.getItem("calcTema")}catch(e){}document.documentElement.dataset.theme=t==="dark"||t==="blue"||t==="glass"?t:"light"}</script>
+<link rel="stylesheet" href="/vidro.css?v=1">
+<script defer src="/vidro.js?v=1"></script>
 <style>
 @font-face{font-family:Titulo;src:url(/titulo.woff2) format("woff2");font-display:swap}
 :root{color-scheme:dark;--bg:#0e1211;--card:#161b1a;--bd:#27302d;--ink:#edf2f0;--mut:#9fada7;--g:#35d79b;--ic:#12352a;--ici:#5fe0b0;--sb:none;--est:#054a45 url(/estadio.svg?5);--ds:linear-gradient(110deg,#0d6449,#0a4445);--db:#0d6449}
@@ -27,7 +29,7 @@ h1{margin:0;font:400 clamp(19px,5.3vw,29px)/1.15 Titulo,system-ui,sans-serif;let
 header p{margin:4px 0 0;font-size:14px;line-height:1.3;color:#dcf3ea}
 #tema{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid #ffffff4d;background:#0b1f22b3;color:#fff;cursor:pointer;padding:0}#tema:focus-visible{outline-color:#fff}
 #tema svg,i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.sol,.lua,.gota{display:none}[data-theme=light] .sol,[data-theme=dark] .lua,[data-theme=blue] .gota{display:inline}
+.sol,.lua,.gota,.vid{display:none}[data-theme=glass] .vid,[data-theme=light] .sol,[data-theme=dark] .lua,[data-theme=blue] .gota{display:inline}
 .temas{position:absolute;right:14px;top:20px;z-index:2}
 .opc{position:absolute;right:0;top:calc(100% + 8px);z-index:9;width:158px;padding:6px;border-radius:12px;background:var(--card);border:1px solid var(--bd);box-shadow:0 12px 30px -8px #0008;text-align:left}
 .opc button{display:flex;align-items:center;gap:11px;width:100%;min-height:44px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--ink);font:500 15.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;cursor:pointer}
@@ -43,11 +45,23 @@ em{flex:none;font-style:normal;font-size:13px;font-weight:500;border:1px solid c
 .vip.vip{background:#2ee6a0;border-color:#2ee6a0;color:#06291d}.vip small{color:#0b4a34}.dest i{background:#2ee6a0;color:#06291d}.vip i{background:#06291d;color:#2ee6a0}
 @media(max-width:380px){nav a,.l{gap:11px;padding:12px}.l b{font-size:15.5px}.l small{font-size:13px}em{font-size:12px;padding:3px 8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root[data-theme=glass]{--bg:#22232a;--card:var(--vf);--bd:var(--vb);--ink:#f3f5fa;--mut:#d3dae7;--g:#4fe8b0;--ic:rgba(255,255,255,.1);--ici:#5cf0b8;--sb:0 14px 34px -18px #000a;--est:none;--ds:linear-gradient(125deg,rgba(28,140,100,.6),rgba(13,16,23,.5) 60%,rgba(45,105,185,.5));--db:#2ee6a0}
+:root[data-theme=glass] #fosco{display:none}
+:root[data-theme=glass] body{min-height:100vh}
+:root[data-theme=glass] header{z-index:1;text-shadow:0 1px 3px #000c,0 2px 16px #000c;background:radial-gradient(closest-side,rgba(8,11,18,.66),transparent) 50% 0/min(620px,130%) 190px no-repeat}
+:root[data-theme=glass] header p{color:#f3f5fa}
+:root[data-theme=glass] nav :is(a,.l){border-top-color:var(--vt);border-radius:18px;-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
+:root[data-theme=glass] nav b{color:var(--am)}
+:root[data-theme=glass] .dest b{color:#fff}
+:root[data-theme=glass] .vip b{color:#06291d}
+:root[data-theme=glass] .vip.vip{background:rgba(46,230,160,.9)}
+:root[data-theme=glass] .opc{text-shadow:none}
+@media(prefers-reduced-transparency:reduce){:root[data-theme=glass] nav :is(a,.l){-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 </head>
 <body>
 <header><img src="/logo.webp" alt="" width="52" height="52"><h1>Placar<b>EV+</b></h1><p>Análises e Dados sobre Futebol.</p>
-<div class="temas"><button type="button" id="tema" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sol"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></g><path class="lua" d="M20 14.5A8.3 8.3 0 0 1 9.5 4 8.3 8.3 0 1 0 20 14.5z"/><path class="gota" d="M12 3c3.6 4.3 6 7.3 6 10.7a6 6 0 0 1-12 0C6 10.3 8.4 7.3 12 3z"/></svg></button><div class="opc" role="group" aria-label="Cor do site" hidden><button type="button" data-t="light">Claro</button><button type="button" data-t="blue">Azul</button><button type="button" data-t="dark">Escuro</button></div></div></header>
+<div class="temas"><button type="button" id="tema" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sol"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></g><path class="lua" d="M20 14.5A8.3 8.3 0 0 1 9.5 4 8.3 8.3 0 1 0 20 14.5z"/><path class="gota" d="M12 3c3.6 4.3 6 7.3 6 10.7a6 6 0 0 1-12 0C6 10.3 8.4 7.3 12 3z"/><g class="vid"><rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M8 13l5-5M11 16l5-5"/></g></svg></button><div class="opc" role="group" aria-label="Cor do site" hidden><button type="button" data-t="light">Claro</button><button type="button" data-t="blue">Azul</button><button type="button" data-t="dark">Escuro</button><button type="button" data-t="glass">Vidro</button></div></div></header>
 <main><nav id="nav" aria-label="Links"></nav></main>
 <script>
 {
@@ -65,7 +79,7 @@ return l.url?`<a class="${l.vip?'vip':l.dest?'dest':''}" href="${l.url}" target=
 }
 </script>
 <script>
-{const TM={light:"Claro",blue:"Azul",dark:"Escuro"},TB=document.getElementById("tema"),TO=TB.nextElementSibling,
+{const TM={light:"Claro",blue:"Azul",dark:"Escuro",glass:"Vidro"},TB=document.getElementById("tema"),TO=TB.nextElementSibling,
 abre=v=>{TO.hidden=!v;TB.setAttribute("aria-expanded",v)},
 pinta=()=>{const t=document.documentElement.dataset.theme,s=TB.querySelector("span");if(s)s.textContent=TM[t];TB.setAttribute("aria-label","Cor do site: "+TM[t]);TO.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t))};pinta();
 TB.addEventListener("click",()=>abre(TO.hidden));
