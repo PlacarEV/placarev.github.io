@@ -208,7 +208,7 @@ document.addEventListener("click",e=>{if(!e.target.closest(".temas"))abre(false)
 // Telas: cada item do menu mostra só a sua. Ciclos e Calculadora são as próprias páginas /ciclos e /calculadora, em modo encaixado (classe "emb").
 const TELA={inicio:["PlacarEV+ | Análises e Dados sobre Futebol",$("ct").innerHTML,$("cs").textContent],ciclos:["Ciclos | PlacarEV+","Ciclos de Alavancagem","Resultados e entradas de cada ciclo."],calculadora:["Calculadora EV+ | PlacarEV+","Calculadora<b>EV+</b>",""],contato:["Grupos e Contato | PlacarEV+","Grupos e Contato","Acompanhe o PlacarEV+."]},calcu=um('.emb[data-src="/calculadora/"]');
 // Mudou o visual de /ciclos ou /calculadora? Aumente este número, para ninguém ver a versão antiga guardada no aparelho.
-const VER=9;
+const VER=10;
 function abrir(q){if(q.src)return;q.addEventListener("load",()=>{const d=q.contentDocument;d.documentElement.classList.add("emb");vestir(q);
 const h=()=>{const v=Math.ceil(d.body.getBoundingClientRect().height);if(v>50)q.style.height=v+"px"};new q.contentWindow.ResizeObserver(h).observe(d.body);h();q.classList.add("ok");q===calcu?crescer():pular(q)});q.src=q.dataset.src+"?v="+VER}
 // Botões para ir direto a cada ciclo, sempre visíveis abaixo do menu.

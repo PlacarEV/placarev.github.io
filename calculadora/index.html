@@ -54,7 +54,7 @@ h1{display:flex;align-items:center;gap:12px;margin:4px 0;font-size:22px;line-hei
 #msg{font-size:13.5px;font-weight:500;color:var(--mut)}
 #rv{font-size:clamp(24px,7.4vw,30px);white-space:nowrap;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:0;font-variant-numeric:tabular-nums}
 #rp{font-size:15.5px;line-height:1.3;font-weight:600;font-variant-numeric:tabular-nums}
-.res.pos{--cr:var(--g);border-color:var(--g)}.res.neg{--cr:var(--rd,var(--r));border-color:var(--rd,var(--r))}
+.res.pos{--cr:#7dffc8;background:linear-gradient(150deg,#107552,#0a5640);border-color:#2fae80}.res.neg{--cr:#ffb1b8;background:linear-gradient(150deg,#a02a38,#7a1c29);border-color:#d2596a}
 :is(.pos,.neg) :is(#rv,#rp,#msg){color:var(--cr)}:is(.pos,.neg) #msg{font-size:15.5px;font-weight:700;letter-spacing:.03em}
 .det{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
 .det div{background:var(--card);padding:10px 14px;align-content:center}.det small{display:block;font-size:13px;line-height:1.3;color:var(--mut)}.det b{font-size:17px;line-height:1.3;font-weight:600;font-variant-numeric:tabular-nums}
@@ -99,7 +99,6 @@ h1{position:relative;z-index:2;gap:20px;margin:0;padding:20px 28px;border-radius
 :root[data-theme=glass] #tons{opacity:.22}
 :root[data-theme=glass] main{background:var(--luz),var(--cx);border-top-color:var(--vt);border-radius:20px}
 :root[data-theme=glass] :is(.f label,.det small,.ir){color:var(--am)}
-:root[data-theme=glass]{--rd:#ff6f78}
 :root[data-theme=glass] .gr label{color:var(--mut)}
 :root[data-theme=glass] .gr :checked+label{color:#fff}
 :root[data-theme=glass] .esc h2{color:var(--am)}
