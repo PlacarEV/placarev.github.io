@@ -186,7 +186,7 @@ footer{background:var(--fo);color:var(--fi);padding:9px 16px;font-size:14px;text
 <div class="q fm"><h2>Fale com o PlacarEV+</h2><p class="fmd">Dúvidas, parcerias ou interesse no Grupo VIP? Mande sua mensagem que eu respondo por e-mail.</p>
 <form id="fctt" novalidate>
 <div class="fg"><label>Nome<input name="nome" required autocomplete="name" placeholder="Seu nome"></label><label>E-mail<input name="email" type="email" required autocomplete="email" placeholder="voce@email.com"></label></div>
-<div class="fg"><label><span>WhatsApp <small>(opcional)</small></span><input name="whatsapp" type="tel" autocomplete="tel" placeholder="+55 11 99999-9999"></label><div class="fas"><span class="fal">Assunto</span><div class="fpills"><label><input type="radio" name="assunto" value="Dúvida" checked><span>Dúvida</span></label><label><input type="radio" name="assunto" value="Grupo VIP"><span>Grupo VIP</span></label><label><input type="radio" name="assunto" value="Parceria"><span>Parceria</span></label><label><input type="radio" name="assunto" value="Outro"><span>Outro</span></label></div></div></div>
+<div class="fg"><label><span>WhatsApp <small>(opcional)</small></span><input name="whatsapp" type="tel" autocomplete="tel" placeholder="+55 11 99999-9999"></label><label>Assunto<input name="assunto" placeholder="Sobre o que é a mensagem?"></label></div>
 <label>Mensagem<textarea name="mensagem" required rows="5" placeholder="Escreva sua mensagem…"></textarea></label>
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
 <div class="fa"><button type="submit" id="fenv">Enviar Mensagem</button><span id="fst" role="status" aria-live="polite"></span></div>
@@ -255,8 +255,8 @@ addEventListener("hashchange",ir);ir();
 f.addEventListener("submit",async e=>{e.preventDefault();st.className="";const d=Object.fromEntries(new FormData(f));
 if(d._honey)return;if(!d.nome.trim()||!/^\S+@\S+\.\S+$/.test(d.email)||!d.mensagem.trim()){st.className="er";st.textContent="Preencha nome, um e-mail válido e a mensagem.";return}
 bt.disabled=true;st.textContent="Enviando…";
-try{const r=await fetch("https://formsubmit.co/ajax/contato@placarev.com.br",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({Nome:d.nome,"E-mail":d.email,WhatsApp:d.whatsapp||"—",Assunto:d.assunto,Mensagem:d.mensagem,_replyto:d.email,_subject:"Contato pelo site PlacarEV+ · "+d.assunto,_template:"table",_captcha:"false"})});
-const j=await r.json().catch(()=>({}));if(r.ok&&String(j.success)!=="false"){f.reset();st.className="ok";st.textContent="Mensagem enviada! Vou te responder por e-mail em breve."}else throw 0}
+try{const r=await fetch("https://formsubmit.co/ajax/contato@placarev.com.br",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({Nome:d.nome,"E-mail":d.email,WhatsApp:d.whatsapp||"—",Assunto:(d.assunto||"").trim()||"—",Mensagem:d.mensagem,_replyto:d.email,_subject:"Contato pelo site PlacarEV+"+((d.assunto||"").trim()?" · "+d.assunto.trim():""),_template:"table",_captcha:"false"})});
+const j=await r.json().catch(()=>({}));if(r.ok&&String(j.success)!=="false"){f.reset();st.className="ok";st.textContent="Mensagem enviada! Vou te responder por e-mail em breve."}else if(/activat/i.test(j.message||"")){st.className="ok";st.textContent="Formulário quase pronto: falta confirmar a ativação no e-mail contato@placarev.com.br."}else throw 0}
 catch(x){st.className="er";st.textContent="Não foi possível enviar agora. Tente de novo ou mande para contato@placarev.com.br."}
 bt.disabled=false})})();
 </script>
