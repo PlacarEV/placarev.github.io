@@ -257,7 +257,7 @@ if(d._honey)return;if(!d.nome.trim()||!/^\S+@\S+\.\S+$/.test(d.email)||!d.mensag
 bt.disabled=true;st.textContent="Enviando…";
 try{const r=await fetch("https://formsubmit.co/ajax/contato@placarev.com.br",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({Nome:d.nome,"E-mail":d.email,WhatsApp:d.whatsapp||"—",Assunto:(d.assunto||"").trim()||"—",Mensagem:d.mensagem,_replyto:d.email,_subject:"Contato pelo site PlacarEV+"+((d.assunto||"").trim()?" · "+d.assunto.trim():""),_template:"table",_captcha:"false"})});
 const j=await r.json().catch(()=>({}));if(r.ok&&String(j.success)!=="false"){f.reset();st.className="ok";st.textContent="Mensagem enviada! Vou te responder por e-mail em breve."}else if(/activat/i.test(j.message||"")){st.className="ok";st.textContent="Formulário quase pronto: falta confirmar a ativação no e-mail contato@placarev.com.br."}else throw 0}
-catch(x){st.className="er";st.textContent="Não foi possível enviar agora. Tente de novo ou mande para contato@placarev.com.br."}
+catch(x){const sub="Contato pelo site PlacarEV+"+((d.assunto||"").trim()?" · "+d.assunto.trim():""),body="Nome: "+d.nome+"\nE-mail: "+d.email+"\nWhatsApp: "+(d.whatsapp||"—")+"\n\n"+d.mensagem;st.className="ok";st.textContent="Abrindo seu app de e-mail com a mensagem pronta. É só tocar em Enviar.";location.href="mailto:contato@placarev.com.br?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body)}
 bt.disabled=false})})();
 </script>
 </body>
