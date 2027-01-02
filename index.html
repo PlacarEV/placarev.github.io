@@ -136,6 +136,11 @@ footer{background:var(--fo);color:var(--fi);padding:9px 16px;font-size:14px;text
 #fctt .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .fa{display:flex;align-items:center;gap:14px;flex-wrap:wrap}#fenv{border:0;border-radius:10px;background:#2ee6a0;color:#062018;font:700 15.5px system-ui,-apple-system,"Segoe UI",sans-serif;padding:13px 26px;cursor:pointer}#fenv:disabled{opacity:.6;cursor:default}#fst{font-size:14.5px;color:var(--mut)}#fst.ok{color:#2ee6a0;font-weight:600}#fst.er{color:#ff7583;font-weight:600}
 @media(max-width:640px){#fctt .fg{grid-template-columns:1fr}.fm{padding:16px!important}#fenv{width:100%}}
+.fas{display:flex;flex-direction:column;gap:6px}.fal{font-size:13.5px;font-weight:600;color:var(--am,var(--mut))}.fpills{display:flex;flex-wrap:wrap;gap:8px}
+#fctt .fpills label{display:block;flex:1 1 0;min-width:90px}#fctt .fpills input{position:absolute;opacity:0;width:1px;height:1px;padding:0;border:0}
+.fpills span{display:flex;align-items:center;justify-content:center;height:46px;border-radius:10px;border:1px solid var(--bd);background:rgba(0,0,0,.22);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background .15s,border-color .15s}
+.fpills span:hover{border-color:#2ee6a0}.fpills :checked+span{background:#2ee6a0;border-color:#2ee6a0;color:#062018;font-weight:700}.fpills :focus-visible+span{box-shadow:0 0 0 3px rgba(46,230,160,.3)}
+[data-theme=light] .fpills span{background:#fff}
 </style>
 </head>
 <body>
@@ -181,7 +186,7 @@ footer{background:var(--fo);color:var(--fi);padding:9px 16px;font-size:14px;text
 <div class="q fm"><h2>Fale com o PlacarEV+</h2><p class="fmd">Dúvidas, parcerias ou interesse no Grupo VIP? Mande sua mensagem que eu respondo por e-mail.</p>
 <form id="fctt" novalidate>
 <div class="fg"><label>Nome<input name="nome" required autocomplete="name" placeholder="Seu nome"></label><label>E-mail<input name="email" type="email" required autocomplete="email" placeholder="voce@email.com"></label></div>
-<div class="fg"><label><span>WhatsApp <small>(opcional)</small></span><input name="whatsapp" type="tel" autocomplete="tel" placeholder="+55 11 99999-9999"></label><label>Assunto<select name="assunto"><option>Dúvida</option><option>Grupo VIP</option><option>Parceria</option><option>Outro</option></select></label></div>
+<div class="fg"><label><span>WhatsApp <small>(opcional)</small></span><input name="whatsapp" type="tel" autocomplete="tel" placeholder="+55 11 99999-9999"></label><div class="fas"><span class="fal">Assunto</span><div class="fpills"><label><input type="radio" name="assunto" value="Dúvida" checked><span>Dúvida</span></label><label><input type="radio" name="assunto" value="Grupo VIP"><span>Grupo VIP</span></label><label><input type="radio" name="assunto" value="Parceria"><span>Parceria</span></label><label><input type="radio" name="assunto" value="Outro"><span>Outro</span></label></div></div></div>
 <label>Mensagem<textarea name="mensagem" required rows="5" placeholder="Escreva sua mensagem…"></textarea></label>
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
 <div class="fa"><button type="submit" id="fenv">Enviar Mensagem</button><span id="fst" role="status" aria-live="polite"></span></div>
