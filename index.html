@@ -184,10 +184,10 @@ footer{background:var(--fo);color:var(--fi);padding:9px 16px;font-size:14px;text
 <a href="mailto:contato@placarev.com.br"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 6 8-6"/></svg></i><span><b>E-mail</b><small>contato@placarev.com.br</small></span></a>
 </div></div>
 <div class="q fm"><h2>Fale com o PlacarEV+</h2><p class="fmd">Dúvidas, parcerias ou interesse no Grupo VIP? Mande sua mensagem que eu respondo por e-mail.</p>
-<form id="fctt" method="POST" action="https://formsubmit.co/contato@placarev.com.br" novalidate><input type="hidden" name="_subject" value="Contato pelo site PlacarEV+"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://placarev.com.br/?enviado=1#contato">
-<div class="fg"><label>Nome<input name="Nome" required autocomplete="name" placeholder="Seu nome"></label><label>E-mail<input name="E-mail" type="email" required autocomplete="email" placeholder="voce@email.com"></label></div>
-<div class="fg"><label><span>WhatsApp <small>(opcional)</small></span><input name="WhatsApp" type="tel" autocomplete="tel" placeholder="+55 11 99999-9999"></label><label>Assunto<input name="Assunto" placeholder="Sobre o que é a mensagem?"></label></div>
-<label>Mensagem<textarea name="Mensagem" required rows="5" placeholder="Escreva sua mensagem…"></textarea></label>
+<form id="fctt" novalidate>
+<div class="fg"><label>Nome<input name="nome" required autocomplete="name" placeholder="Seu nome"></label><label>E-mail<input name="email" type="email" required autocomplete="email" placeholder="voce@email.com"></label></div>
+<div class="fg"><label><span>WhatsApp <small>(opcional)</small></span><input name="whatsapp" type="tel" autocomplete="tel" placeholder="+55 11 99999-9999"></label><label>Assunto<input name="assunto" placeholder="Sobre o que é a mensagem?"></label></div>
+<label>Mensagem<textarea name="mensagem" required rows="5" placeholder="Escreva sua mensagem…"></textarea></label>
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
 <div class="fa"><button type="submit" id="fenv">Enviar Mensagem</button><span id="fst" role="status" aria-live="polite"></span></div>
 </form></div></div></div>
@@ -252,13 +252,13 @@ addEventListener("hashchange",ir);ir();
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a7b36492e41c4be1b3a10778b4ec17b1"}'></script><!-- End Cloudflare Web Analytics -->
 <script>
 (()=>{const f=document.getElementById("fctt");if(!f)return;const st=document.getElementById("fst"),bt=document.getElementById("fenv");
-if(/[?&]enviado=1/.test(location.search)){st.className="ok";st.textContent="Mensagem enviada! Vou te responder por e-mail em breve.";history.replaceState(null,"",location.pathname+location.hash)}
-f.addEventListener("submit",e=>{st.className="";const g=n=>(f.elements[n]&&f.elements[n].value||"").trim();
-if(f.elements._honey.value){e.preventDefault();return}
-if(!g("Nome")||!/^\S+@\S+\.\S+$/.test(g("E-mail"))||!g("Mensagem")){e.preventDefault();st.className="er";st.textContent="Preencha nome, um e-mail válido e a mensagem.";return}
-const a=g("Assunto");f.elements._subject.value="Contato pelo site PlacarEV+"+(a?" · "+a:"");
-let r=f.querySelector('input[name="_replyto"]');if(!r){r=document.createElement("input");r.type="hidden";r.name="_replyto";f.appendChild(r)}r.value=g("E-mail");
-bt.disabled=true;st.textContent="Enviando…"})})();
+f.addEventListener("submit",async e=>{e.preventDefault();st.className="";const d=Object.fromEntries(new FormData(f));
+if(d._honey)return;if(!d.nome.trim()||!/^\S+@\S+\.\S+$/.test(d.email)||!d.mensagem.trim()){st.className="er";st.textContent="Preencha nome, um e-mail válido e a mensagem.";return}
+bt.disabled=true;st.textContent="Enviando…";
+try{const r=await fetch("https://formsubmit.co/ajax/contato@placarev.com.br",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({Nome:d.nome,"E-mail":d.email,WhatsApp:d.whatsapp||"—",Assunto:(d.assunto||"").trim()||"—",Mensagem:d.mensagem,_replyto:d.email,_subject:"Contato pelo site PlacarEV+"+((d.assunto||"").trim()?" · "+d.assunto.trim():""),_template:"table",_captcha:"false"})});
+const j=await r.json().catch(()=>({}));if(r.ok&&String(j.success)!=="false"){f.reset();st.className="ok";st.textContent="Mensagem enviada! Vou te responder por e-mail em breve."}else if(/activat/i.test(j.message||"")){st.className="ok";st.textContent="Formulário quase pronto: falta confirmar a ativação no e-mail contato@placarev.com.br."}else throw 0}
+catch(x){const sub="Contato pelo site PlacarEV+"+((d.assunto||"").trim()?" · "+d.assunto.trim():""),body="Nome: "+d.nome+"\nE-mail: "+d.email+"\nWhatsApp: "+(d.whatsapp||"—")+"\n\n"+d.mensagem;st.className="ok";st.textContent="Abrindo seu app de e-mail com a mensagem pronta. É só tocar em Enviar.";location.href="mailto:contato@placarev.com.br?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body)}
+bt.disabled=false})})();
 </script>
 </body>
 </html>
